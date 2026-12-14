@@ -44,6 +44,7 @@ button,input,select{font:inherit;color:inherit}
    <rect x="6" y="11" width="7" height="7" fill="#3b1e08"/><rect x="8" y="13" width="3" height="3" fill="#f2c23a"/><rect x="16" y="11" width="7" height="7" fill="#3b1e08"/><rect x="18" y="13" width="3" height="3" fill="#f2c23a"/>
   </svg>
   <h1 class="px">КАНОНИЛЛИОН</h1>
+  <button id="sndBtn" class="snd" aria-pressed="true" aria-label="Звук"></button>
   <div id="dayChip" class="chip">ДЕНЬ 1/15</div>
  </div>
 </header>
@@ -92,6 +93,22 @@ button,input,select{font:inherit;color:inherit}
 .sum div{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:24px;border-bottom:2px dashed #d8cfbf;padding-bottom:6px}
 .sum i{width:20px;height:20px;border:3px solid #000;display:block}
 .sum span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.comm{display:flex;gap:12px;align-items:center;margin-top:14px;background:#000;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:10px 14px;min-height:64px}
+.comm svg{width:30px;height:36px;flex:none}
+.comm p{font:700 24px/1.2 Handjet,"Arial Narrow",sans-serif;color:var(--gold);letter-spacing:.03em}
+.comm p::after{content:"_";animation:blink .8s steps(2) infinite}
+.snd{cursor:pointer;border:0;background:#000;color:#fff;padding:8px 12px;min-height:44px;font:700 22px/1.1 Handjet,"Arial Narrow",sans-serif;display:flex;gap:8px;align-items:center}
+.snd svg{width:22px;height:20px}.snd[aria-pressed="false"]{color:#9aa3b5}
+.lga{margin-top:22px;border-top:6px solid #000;padding-top:16px;display:grid;gap:14px}
+.lga h3{font-size:30px;line-height:1.1}
+.lga .hint{font-size:22px;color:#5a4f45}
+.lgq{display:grid;gap:4px}
+.lgq p{font-size:21px;color:#5a4f45;line-height:1.15}
+.lgq div{display:grid;grid-template-columns:18px minmax(0,.9fr) minmax(0,1.3fr) 2.6em;gap:8px;align-items:center;font-size:23px;border-bottom:2px dashed #d8cfbf;padding-bottom:4px}
+.lgq i{width:16px;height:16px;border:3px solid #000;display:block}
+.lgq b,.lgq span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgq em{font-style:normal;text-align:right;font-weight:700}
+.lgq .me b{color:var(--red)}
 .sub{font-size:26px;color:#5a4f45;margin:8px 0 16px}
 .nick{display:grid;gap:8px;margin:0 0 20px;padding:16px;border:4px solid #000;background:#ffe27a;box-shadow:6px 6px 0 #000}.nick label{font:800 30px/1.1 Handjet,"Arial Narrow",sans-serif;color:#000;text-transform:uppercase}.nick input{font:700 36px/1.2 Handjet,"Arial Narrow",sans-serif;padding:12px 14px;min-height:72px;width:100%;box-sizing:border-box;border:4px solid #000;background:#fff;color:var(--ink)}.nick input:focus{outline:4px solid #db0007;outline-offset:2px}.nick.err input{border-color:#db0007;background:#ffe9e9}
 </style>
@@ -101,6 +118,7 @@ button,input,select{font:inherit;color:inherit}
    <canvas id="cv" width="192" height="108" aria-label="Стадион Эмирейтс: ворота, вратарь и мяч на точке"></canvas>
    <div id="shout" class="px off" aria-hidden="true"></div>
   </div>
+  <div class="comm"><svg viewBox="0 0 10 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="0" width="4" height="7" fill="#9aa3b5"/><rect x="4" y="1" width="2" height="1" fill="#4a5470"/><rect x="4" y="3" width="2" height="1" fill="#4a5470"/><rect x="1" y="4" width="1" height="3" fill="#f2c23a"/><rect x="8" y="4" width="1" height="3" fill="#f2c23a"/><rect x="2" y="7" width="6" height="1" fill="#f2c23a"/><rect x="4" y="8" width="2" height="3" fill="#f2c23a"/><rect x="2" y="11" width="6" height="1" fill="#f2c23a"/></svg><p id="comm" aria-live="polite"></p></div>
   <section class="card" id="card" aria-live="polite"></section>
  </div>
 </main>
@@ -1006,13 +1024,84 @@ window.kanonCloud=async(api,err)=>{
   ownLoaded=true;dbState="ok";
   try{localStorage.setItem("kanon3",JSON.stringify(S))}catch(e){}
   push();
-  api.listen(list=>{players={};list.forEach(v=>{if(v&&typeof v.u==="string")players[v.u]=v});buildCounts();renderLeague()},e=>{console.warn(e);dbState="err";renderLeague()});
+  api.listen(list=>{players={};list.forEach(v=>{if(v&&typeof v.u==="string")players[v.u]=v});buildCounts();renderLeague();if(!cur)renderLgAns(sel)},e=>{console.warn(e);dbState="err";renderLeague()});
   if(!cur)renderCard();renderDays();renderLeague();
  }catch(e){console.warn(e);dbState="err";renderLeague()}
 };
 setTimeout(()=>{if(dbState==="wait"){dbState="slow";renderLeague()}},12000);
 
 /* ---------- сцена «Эмирейтс» ---------- */
+/* ---------- 8-битный звук (тихий) ---------- */
+const SFX=(()=>{
+ let ac=null,mg=null,nb=null;
+ const on=()=>S.snd!==false;
+ function ctx(){
+  if(!on())return null;
+  try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();mg=ac.createGain();mg.gain.value=.045;mg.connect(ac.destination)}
+  if(ac.state==="suspended")ac.resume();}catch(e){return null}
+  return ac;
+ }
+ function tone(f,t,d,type,v,f2){const a=ctx();if(!a)return;const t0=a.currentTime+t,o=a.createOscillator(),g=a.createGain();o.type=type||"square";o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v==null?1:v,t0+.008);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(mg);o.start(t0);o.stop(t0+d+.03)}
+ function noise(t,d,v,fq,q){const a=ctx();if(!a)return;if(!nb){nb=a.createBuffer(1,a.sampleRate,a.sampleRate);const c=nb.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+  const t0=a.currentTime+t,src=a.createBufferSource(),bf=a.createBiquadFilter(),g=a.createGain();src.buffer=nb;src.loop=true;bf.type="bandpass";bf.frequency.value=fq||900;bf.Q.value=q||.6;
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+Math.min(.25,d/3));g.gain.linearRampToValueAtTime(v*.7,t0+d*.6);g.gain.exponentialRampToValueAtTime(.001,t0+d);src.connect(bf);bf.connect(g);g.connect(mg);src.start(t0);src.stop(t0+d+.05)}
+ const N=n=>440*Math.pow(2,(n-69)/12);
+ const arp=(notes,step,len,t,v)=>notes.forEach((n,i)=>tone(N(n),(t||0)+i*step,len,"square",v==null?.7:v));
+ return{
+  unlock(){ctx()},
+  whistle(){tone(2100,0,.12,"square",.35);tone(2100,.18,.45,"square",.35,2000)},
+  kick(){tone(170,0,.12,"triangle",1,55);noise(0,.08,.5,400,1)},
+  tick(){tone(1250,0,.05,"square",.35)},
+  miss(){tone(330,0,.1,"square",.6);tone(220,.11,.18,"square",.6)},
+  post(){tone(1320,0,.5,"square",.35,1250);tone(1975,0,.35,"square",.2);arp([64,62,60,55],.13,.16,.35,.5)},
+  goal(t){
+   const seq=[[60,64,67],[60,64,67,72],[60,64,67,72,76,79],[62,66,69,74,78,81,86],[60,64,67,72,67,72,76,79,84]][t];
+   arp(seq,t===4?.09:.075,.12,0,.7);
+   const end=seq.length*(t===4?.09:.075);
+   if(t>=2)tone(N(seq[seq.length-1]),end,t===4?.9:.45,"square",.6);
+   if(t===4){arp([72,76,79,84],.11,.14,end+.9,.6);tone(N(88),end+1.35,1,"square",.55)}
+   noise(.05,[.7,1.1,1.6,2.2,3.4][t],[.12,.18,.24,.3,.36][t],700,.5);
+  },
+  end(){arp([67,72,76,79],.12,.14,0,.6);tone(N(84),.5,.6,"square",.5)}
+ };
+})();
+function sndUI(){const b=$("sndBtn"),o=S.snd!==false;b.setAttribute("aria-pressed",String(o));b.innerHTML=`<svg viewBox="0 0 11 10" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="3" width="3" height="4" fill="currentColor"/><rect x="3" y="2" width="1" height="6" fill="currentColor"/><rect x="4" y="1" width="1" height="8" fill="currentColor"/>${o?'<rect x="7" y="3" width="1" height="4" fill="currentColor"/><rect x="9" y="1" width="1" height="8" fill="currentColor"/>':'<rect x="7" y="3" width="1" height="1" fill="currentColor"/><rect x="8" y="4" width="1" height="2" fill="currentColor"/><rect x="9" y="6" width="1" height="1" fill="currentColor"/><rect x="9" y="3" width="1" height="1" fill="currentColor"/><rect x="7" y="6" width="1" height="1" fill="currentColor"/>'}</svg>${o?"ЗВУК":"ТИХО"}`}
+$("sndBtn").addEventListener("click",()=>{S.snd=S.snd===false;try{localStorage.setItem("kanon3",JSON.stringify(S))}catch(e){}sndUI();if(S.snd!==false){SFX.unlock();SFX.tick()}});
+sndUI();
+
+/* ---------- комментатор ---------- */
+const COMM=(()=>{
+ let tid=0;
+ const pick=a=>a[(Math.random()*a.length)|0];
+ const L={
+  hello:["Добрый вечер! Мы на «Эмирейтс», трибуны полные. Впиши ник — и на поле!","Вечер, «Эмирейтс», прожекторы горят. Ждём только тебя."],
+  ready:["Добрый вечер с «Эмирейтс»! День {d}: семь ударов, двадцать пять секунд на каждый.","Команды на поле, судья смотрит на часы. День {d}, поехали!","Стадион гудит. Сегодня день {d} — посмотрим, кто тут знает Арсенал."],
+  start:["Свисток! Первый удар дня {d}.","Начали! Мяч на точке, первый вопрос.","Игра пошла! Удивляй — редкий ответ стоит дороже."],
+  next:["Вопрос {q}. Мяч снова на точке.","Удар номер {q}. Вратарь переминается с ноги на ногу.","Вопрос {q}. Трибуны затихли.","Вопрос {q}. Думай быстрее, бей точнее!"],
+  wrong:["«{w}»? Вратарь даже не прыгал!","Отбито! «{w}» не проходит.","«{w}» — мимо. Ищи другой угол!","Сейв! Вратарь прочитал «{w}».","Нет-нет, «{w}» тут не засчитают!"],
+  hurry:["Время уходит!","Пять секунд! Бей уже!","Часы тикают, трибуны свистят!"],
+  t0:["{a}. Самый очевидный вариант, но гол есть гол.","{a} — классика. Пенальти реализован.","{a}! Так ответил бы каждый второй, но очки твои."],
+  t1:["{a}! Аккуратно, с игры, в сетку!","{a}! Хороший гол, вратарь не дотянулся.","{a}! Чисто сработано."],
+  t2:["{a}! В девятку! Вратарь только проводил взглядом!","{a}! Паутину из угла выбил!","{a}! Красота, прямо под перекладину!"],
+  t3:["{a}?! Ножницами! Трибуны встают!","{a}! Акробатика! Такого никто не ждал!","{a}! Это в подборку лучших голов сезона!"],
+  t4:["{A}!!! ОДИН НА МИЛЛИОН! Такого «Эмирейтс» ещё не видел!","{A}!!! Пушка выстрелила! Хайбери аплодирует стоя!","{A}!!! Это гол века, господа!"],
+  post:["Штанга! Время вышло…","Ох, звон металла! Не успел.","Время! Мяч от штанги — и в аут."],
+  endLo:["Финальный свисток. {s} очков — тяжёлый матч, завтра реванш.","Свисток. {s} очков. Бывают и такие вечера."],
+  endMid:["Финальный свисток! {s} очков — достойная игра.","Всё! {s} очков, болельщики уходят довольными."],
+  endHi:["ФИНАЛЬНЫЙ СВИСТОК! {s} очков — это было шоу!","Конец матча! {s} очков, про это будут петь на трибунах!"],
+  done:["Матч дня {d} сыгран: {s} очков. Смотри, что ответили друзья.","День {d} в истории: {s} очков. Следующий матч — завтра."],
+  locked:["Этот день ещё не наступил. Терпение, сезон длинный."]
+ };
+ function fill(t,v){return t.replace(/\{(\w)\}/g,(m,k)=>v&&v[k]!=null?v[k]:"")}
+ function say(key,v){
+  const e=$("comm");if(!e||!L[key])return;
+  const t=fill(pick(L[key]),v);clearInterval(tid);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){e.textContent=t;return}
+  let i=0;e.textContent="";tid=setInterval(()=>{i+=2;e.textContent=t.slice(0,i);if(i>=t.length)clearInterval(tid)},28);
+ }
+ return {say};
+})();
+
 const scene=(()=>{
  const cv=$("cv"),g=cv.getContext("2d"),W=192,H=108,RM=matchMedia("(prefers-reduced-motion: reduce)").matches,shout=$("shout");
  const FONT={A:"010101111101101",R:"110101110101101",S:"011100010001110",E:"111100110100111",N:"101111111111101",L:"100100100100111",C:"011100100100011",O:"010101101101010",Y:"101101010010010",G:"011100101101011",V:"101101101101010",0:"111101101101111",1:"010110010010111",2:"110001010100111",3:"110001010001110",4:"101101111001001",5:"111100110001110",6:"011100111101111",7:"111001010010010",8:"111101111101111",9:"111101111001110","-":"000000111000000",":":"000010000010000"," ":"000000000000000"};
@@ -1043,13 +1132,13 @@ const scene=(()=>{
  function goal(tier,cb){
   hush();reset();const T=PARAMS[tier],side=Math.random()<.5?-1:1;
   const tg=[[96+side*14,40],[96+side*22,35],[96+side*27,27],[96+side*24,28],[96+side*26,27]][tier];
-  if(RM){ball.x=tg[0];ball.y=tg[1];ball.gold=tier===4;netAmp=4;netX=tg[0];netY=tg[1];say("ГОЛ!",TIERS[tier].n,"t"+tier);setTimeout(()=>{hush();reset();cb&&cb()},1400);return}
+  if(RM){SFX.goal(tier);ball.x=tg[0];ball.y=tg[1];ball.gold=tier===4;netAmp=4;netX=tg[0];netY=tg[1];say("ГОЛ!",TIERS[tier].n,"t"+tier);setTimeout(()=>{hush();reset();cb&&cb()},1400);return}
   const run=T.cannon?1000:T.bike?520:380,start=T.cannon?[24,84]:T.bike?[96,64]:[96,79];
   A={k:"goal",t0:performance.now(),run,T,tg,start,tier,side,cb,launched:false,impact:false};
   if(T.cannon){can={x:-22};ball.gold=true}
  }
  function save(){if(A&&A.k==="goal")return;hush();reset();const side=Math.random()<.5?-1:1;A={k:"save",t0:performance.now(),run:160,T:{fl:420,cel:420,curve:6,arc:8},tg:[96+side*17,33],start:[96,79],side,launched:false};say("СЕЙВ!","мимо","miss")}
- function post(cb){hush();reset();const side=Math.random()<.5?-1:1;if(RM){say("ШТАНГА!","время вышло","miss");setTimeout(()=>{hush();cb&&cb()},1200);return}A={k:"post",t0:performance.now(),run:300,T:{fl:520,cel:900,curve:4,arc:10},tg:[side<0?65:127,32],start:[96,79],side,cb,launched:false,impact:false}}
+ function post(cb){hush();reset();const side=Math.random()<.5?-1:1;if(RM){SFX.post();say("ШТАНГА!","время вышло","miss");setTimeout(()=>{hush();cb&&cb()},1200);return}A={k:"post",t0:performance.now(),run:300,T:{fl:520,cel:900,curve:4,arc:10},tg:[side<0?65:127,32],start:[96,79],side,cb,launched:false,impact:false}}
  function update(now,dt){
   const f=dt/16;
   parts=parts.filter(p=>{p.x+=p.vx*f;p.y+=p.vy*f;p.vy+=p.g*f;p.l-=dt;return p.l>0&&p.y<H+4});
@@ -1061,7 +1150,7 @@ const scene=(()=>{
    else if(A.k==="goal"&&T.bike){st.y=83-u*22;st.flip=u>.55;ball.x=96;ball.y=Math.min(79,60+(1-u)*14);A.start=[96,st.y-2]}
    else{st.y=86-u*3;st.kick=((t/90)|0)%2===1}
    return}
-  if(!A.launched){A.launched=true;st.kick=true;if(A.k==="goal"&&T.cannon){smoke(can.x+18,82,26);shake=2;flashA=.25;flashC="#fff"}}
+  if(!A.launched){A.launched=true;st.kick=true;SFX.kick();if(A.k==="save")setTimeout(SFX.miss,A.T.fl*.8);if(A.k==="goal"&&T.cannon){smoke(can.x+18,82,26);shake=2;flashA=.25;flashC="#fff"}}
   const tf=t-A.run,u=Math.min(1,tf/T.fl),e=A.k==="goal"&&A.tier===4?(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2):u;
   const s=A.start,tg=A.tg,ctrl=[(s[0]+tg[0])/2-A.side*T.curve,Math.min(s[1],tg[1])-T.arc];
   if(u<1||A.k==="save"){
@@ -1075,14 +1164,14 @@ const scene=(()=>{
    else{kp.x=96-A.side*10*dive;kp.rot=dive>.2?-A.side:0;kp.y=30}
   }
   if(A.k==="goal"&&u>=1){
-   if(!A.impact){A.impact=true;const tr=A.tier;netAmp=[4,5,6,7,9][tr];netX=tg[0];netY=tg[1];confetti([0,25,70,120,240][tr]);shake=[0,0,1,2,4][tr];flashA=[0,.15,.3,.5,.85][tr];flashC=tr===4?"#ffd23f":"#ffffff";excite=1;
+   if(!A.impact){A.impact=true;const tr=A.tier;SFX.goal(tr);netAmp=[4,5,6,7,9][tr];netX=tg[0];netY=tg[1];confetti([0,25,70,120,240][tr]);shake=[0,0,1,2,4][tr];flashA=[0,.15,.3,.5,.85][tr];flashC=tr===4?"#ffd23f":"#ffffff";excite=1;
     say(tr===4?"ГОЛ ВЕКА!":tr===3?"ГОООЛ!":"ГОЛ!",TIERS[tr].n,"t"+tr);if(tr===4)burst(tg[0],tg[1],60,["#ffd23f","#ffffff","#db0007"])}
    if(ball.y<42)ball.y+=.12*f;
    if(A.tier>=2&&Math.random()<[0,0,.025,.05,.11][A.tier]*f)burst(14+Math.random()*164,4+Math.random()*16,18+A.tier*6,A.tier===4?["#ffd23f","#fff2a8","#ffffff"]:["#db0007","#ffffff","#f2c23a","#4fa3ff"]);
    if(A.tier===4&&Math.random()<.08*f)flashA=Math.max(flashA,.25);
    if(tf>T.fl+T.cel){const cb=A.cb;hush();reset();cb&&cb()}
   }
-  if(A&&A.k==="post"&&u>=1){if(!A.impact){A.impact=true;say("ШТАНГА!","время вышло","miss");shake=1}const v=(tf-T.fl)/T.cel;ball.x=tg[0]+A.side*v*40;ball.y=tg[1]-Math.sin(Math.min(1,v)*3)*10+v*20;if(tf>T.fl+T.cel){const cb=A.cb;hush();reset();cb&&cb()}}
+  if(A&&A.k==="post"&&u>=1){if(!A.impact){A.impact=true;say("ШТАНГА!","время вышло","miss");shake=1;SFX.post()}const v=(tf-T.fl)/T.cel;ball.x=tg[0]+A.side*v*40;ball.y=tg[1]-Math.sin(Math.min(1,v)*3)*10+v*20;if(tf>T.fl+T.cel){const cb=A.cb;hush();reset();cb&&cb()}}
   if(A&&A.k==="save"&&tf>T.fl+T.cel){hush();reset()}
  }
  function draw(now){
@@ -1141,13 +1230,14 @@ function startDay(d){
  if(nk){const v=nk.value.trim().slice(0,24);if(!v){const bx=$("nickBox");if(bx)bx.classList.add("err");nk.focus();nk.placeholder="Впиши ник!";nk.scrollIntoView({block:"center"});return}S.nick=v}
  const D=S.days[d]||(S.days[d]={a:[],p:[],s:0,done:false});
  if(D.cur!=null&&D.cur===D.a.length){D.a.push(-1);D.p.push(0)}
- D.cur=null;store();nextQ(d);
+ D.cur=null;store();SFX.unlock();SFX.whistle();cur=null;nextQ(d,true);
 }
-function nextQ(d){
+function nextQ(d,first){
  const D=S.days[d],q=D.a.length;scene.setScore(D.s);
  if(q>=NQ){D.done=true;D.cur=null;store();cur=null;scene.reset();renderAll();return}
+ if(first&&q===0)COMM.say("start",{d});else COMM.say("next",{q:q+1});
  D.cur=q;store();
- cur={d,q,list:ans(d,q),t0:performance.now(),wrong:[],state:"ask"};
+ cur={d,q,list:ans(d,q),t0:performance.now(),wrong:[],state:"ask",lastSec:99};
  scene.reset();renderCard();renderDays();
  clearInterval(timerId);timerId=setInterval(tick,100);tick();
  const i=$("inp");if(i)i.focus({preventScroll:true});
@@ -1157,6 +1247,7 @@ function tick(){
  if(!cur||cur.state!=="ask")return;
  const left=leftOf(),el=$("tm"),bar=$("tbar");
  if(el)el.textContent=Math.max(0,Math.ceil(left))+" с";
+ const sec=Math.ceil(left);if(sec!==cur.lastSec){if(sec<=5&&sec>0){SFX.tick();if(sec===5)COMM.say("hurry")}cur.lastSec=sec}
  if(bar){const on=Math.max(0,Math.ceil(left));[...bar.children].forEach((c,i)=>c.className=i<on?"":"off");bar.className="timer"+(left<=6?" low":"")}
  if(left<=0)resolve(-1);
 }
@@ -1166,7 +1257,7 @@ function guess(){
  const i=findAns(cur.list,v);
  if(i>=0){resolve(i);return}
  const lv=v.toLowerCase();if(!cur.wrong.includes(lv))cur.wrong.push(lv);
- renderWrong();inp.value="";fb("Мимо! Пробуй ещё, пока идёт время");scene.save();
+ renderWrong();inp.value="";fb("Мимо! Пробуй ещё, пока идёт время");scene.save();COMM.say("wrong",{w:v.slice(0,30)});
 }
 function renderWrong(){const w=$("wrong");if(w)w.innerHTML=cur.wrong.map(x=>"<s>"+esc(x)+"</s>").join("")}
 function resolve(a){
@@ -1175,10 +1266,11 @@ function resolve(a){
  if(a!==-1){share=shareOf(d,q,a);pts=points(share);tier=tierOf(pts)}
  D.a.push(a);D.p.push(pts);D.s=D.p.reduce((x,y)=>x+y,0);D.cur=null;if(D.a.length>=NQ)D.done=true;
  store();cur.res={a,pts,tier,share};renderCard();scene.setScore(D.s);
+ if(a!==-1){const nm=ansName(d,q,a);COMM.say("t"+tier,{a:nm,A:nm.toUpperCase()})}else COMM.say("post");
  const go=()=>{if(!cur)return;cur.state="reveal";renderCard();renderDays();renderLeague();const b=$("nextBtn");if(b)b.focus({preventScroll:true})};
  if(a!==-1)scene.goal(tier,go);else scene.post(go);
 }
-function afterReveal(){const d=cur.d;if(S.days[d].done){cur=null;scene.reset();renderAll()}else nextQ(d)}
+function afterReveal(){const d=cur.d;if(S.days[d].done){cur=null;scene.reset();renderAll();const s=S.days[d].s;SFX.end();COMM.say(s>=400?"endHi":s>=200?"endMid":"endLo",{s})}else nextQ(d)}
 
 /* ---------- карточка ---------- */
 const pct=s=>{const v=s*100;return(v<1?v.toFixed(1):Math.round(v))+"%"};
@@ -1223,10 +1315,11 @@ function renderCard(){
   <p class="big" style="margin-top:14px">${D.s} <span style="font-size:.45em">очк.</span></p>
   <div class="sum">${rows}</div>
   <div class="row"><button class="btn gold" id="shareBtn">Скопировать результат</button>${unplayed.length?`<button class="btn alt" id="goUn">День ${unplayed[0]}</button>`:""}</div>
-  <p id="copyMsg" style="margin-top:8px"></p>${d===openMax()&&dayNow()<NDAYS?'<p id="cd" style="color:#5a4f45"></p>':""}`;
+  <p id="copyMsg" style="margin-top:8px"></p>${d===openMax()&&dayNow()<NDAYS?'<p id="cd" style="color:#5a4f45"></p>':""}<div class="lga" id="lgAns"></div>`;
   $("shareBtn").addEventListener("click",()=>copyShare(d));
   const gu=$("goUn");if(gu)gu.addEventListener("click",()=>{sel=unplayed[0];renderCard();renderDays()});
-  countdown();scene.setScore(D.s);return;
+  countdown();scene.setScore(D.s);renderLgAns(d);
+  if(!/свисток|Конец|Всё!/i.test($("comm").textContent))COMM.say("done",{d,s:D.s});return;
  }
  const inProg=D&&D.a.length>0;
  card.innerHTML=`${!locked&&!S.nick?`<div class="nick" id="nickBox"><label for="nick">1. Впиши свой ник</label><input id="nick" maxlength="24" autocomplete="nickname" placeholder="Ганнер"></div>`:""}<div class="qmeta"><span>${esc(fmtD(d))}</span><span>${locked?"Закрыт":inProg?"В игре":""}</span></div>
@@ -1236,6 +1329,7 @@ function renderCard(){
  const gb=$("goBtn");if(gb)gb.addEventListener("click",()=>startDay(d));
  const nk=$("nick");if(nk)nk.addEventListener("keydown",e=>{if(e.key==="Enter")startDay(d)});
  scene.setScore(D?D.s:0);
+ COMM.say(locked?"locked":!S.nick?"hello":"ready",{d});
 }
 let cdT=0;
 function countdown(){clearInterval(cdT);if(!$("cd"))return;const f=()=>{const e=$("cd");if(!e){clearInterval(cdT);return}const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,(m-n)/1000|0);e.textContent="Следующий день через "+String(s/3600|0).padStart(2,"0")+":"+String((s%3600)/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");if(s<=0){clearInterval(cdT);sel=openMax();renderAll()}};f();cdT=setInterval(f,1000)}
@@ -1305,6 +1399,21 @@ $("lbar").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const m={newI
 $("ltabs").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;const m=b.dataset.m;if(m==="all")lgAll=!lgAll;else lgMode=m;renderLeague()});
 $("ltabs").addEventListener("change",e=>{if(e.target.id==="lgSel"){lgDay=+e.target.value;lgMode="day";renderLeague()}});
 
+function renderLgAns(d){
+ const box=$("lgAns");if(!box)return;
+ const L=normL(S.league),D=DY(d);if(!D)return;
+ if(!L){box.innerHTML=`<h3>Ответы друзей</h3><p class="hint">Создай лигу или вступи по коду друга — после матча здесь будет видно, кто что ответил.</p>`;return}
+ const fr=Object.values(players).filter(p=>p&&p.u!==me&&normL(p.league)===L&&p.days&&p.days[d]&&Array.isArray(p.days[d].a)&&p.days[d].a.length);
+ if(!fr.length){box.innerHTML=`<h3>Ответы лиги</h3><p class="hint">Из лиги этот день ещё никто не сыграл. Как только друзья сыграют, их ответы появятся здесь.</p>`;return}
+ const all=[{me:1,nick:myDisplay(),v:D}].concat(fr.map(p=>({nick:String(p.nick||"Игрок").slice(0,24),v:p.days[d]})));
+ let h=`<h3>Ответы лиги</h3>`;
+ for(let q=0;q<NQ;q++){
+  const n=ans(d,q).length;
+  const rows=all.filter(x=>q<x.v.a.length).map(x=>{const a=x.v.a[q],ok=Number.isInteger(a)&&a>=0&&a<n,pt=ok?Math.max(0,Math.min(100,(x.v.p||[])[q]|0)):0;return {me:x.me,nick:x.nick,ok,pt,name:ok?ans(d,q)[a].d:"мимо"}}).sort((a,b)=>b.pt-a.pt);
+  h+=`<div class="lgq"><p>${q+1}. ${esc(promptOf(d,q))}</p>${rows.map(r=>`<div class="${r.me?"me":""}"><i style="background:${r.ok?TIERS[tierOf(r.pt)].hex:"#2a2a2a"}"></i><b>${esc(r.nick)}</b><span>${esc(r.name)}</span><em>${r.ok?"+"+r.pt:"0"}</em></div>`).join("")}</div>`;
+ }
+ box.innerHTML=h;
+}
 function renderAll(){renderCard();renderDays();renderLeague()}
 renderAll();
 window.__kanon={PLAN,ans,findAns,qobj,ALLQ,PL,stats,points};
