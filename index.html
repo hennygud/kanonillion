@@ -1174,18 +1174,43 @@ const scene=(()=>{
  const S1=["...ddd...","...ddd...","...sss...",".WrrrrrW.","WWrrrrrWW","s.rrrrr.s","..rrrrr..","..WWWWW..","..WW.WW..","..ss.ss..","..WW.WW..","..WW.WW..","..bb.bb.."];
  const S2=["...ddd...","...ddd...","...sss...",".WrrrrrW.","WWrrrrrWW","s.rrrrr.s","..rrrrr..","..WWWWW..","..WW..WW.","..ss...ss","..WW....W","..WW.....","..bb....."];
  const SC={d:"#2b1a10",s:"#c98d5f",r:"#db0007",W:"#f4f4f4",b:"#111111"};
- const CN=["......GGGGGGGGGGG.","....GGGGGGGGGGGGGG","..GGGGGGGGGGGGGGG.",".GGGGGGGGGGG......","GGGGGGG...........","..bbb...bbb.......",".bbbbb.bbbbb......",".bb.bb.bb.bb......","..bbb...bbb......."];
- const CC={G:"#e8b638",b:"#5a2f10"};
  let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
  const edge=x=>7+Math.round(((x-96)/96)**2*4);
  const CROWD=[],CP=["#db0007","#db0007","#ffffff","#db0007","#f2f2f2","#9c0d10","#ffffff","#1c2f66"];
  for(let x=0;x<W;x+=2){for(let y=edge(x)+2;y<19;y+=3)CROWD.push({x,y,c:CP[(rnd()*CP.length)|0],p:rnd()*6});for(let y=28;y<39;y+=3)CROWD.push({x,y,c:CP[(rnd()*CP.length)|0],p:rnd()*6})}
  let zoom=1,zx=96,zy=34,sv=0,pendS=null,sbT=0,ptsT=0;
  let A=null,parts=[],netAmp=0,netX=96,netY=34,flashA=0,flashC="#fff",shake=0,excite=0,trail=[],score=0;
- const ball={x:96,y:79,gold:false},kp={x:96,y:31,rot:0},st={x:96,y:83,flip:false,kick:false};let can=null;
+ const ball={x:96,y:79,gold:false},kp={x:96,y:31,rot:0},st={x:80,y:99,flip:false,kick:false};let can=null;
  const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
- function spr(m,cols,x,y,rot,flipY){const h=m.length,w=m[0].length;for(let r=0;r<h;r++)for(let c=0;c<w;c++){const ch=m[r][c];if(ch===".")continue;let px=c,py=r;if(rot===1){px=h-1-r;py=c}else if(rot===-1){px=r;py=w-1-c}if(flipY)py=(rot?w:h)-1-py;g.fillStyle=cols[ch];g.fillRect(Math.round(x+px),Math.round(y+py),1,1)}}
- function reset(){zoom=1;A=null;ball.x=96;ball.y=79;ball.gold=false;kp.x=96;kp.y=31;kp.rot=0;st.x=96;st.y=83;st.flip=false;st.kick=false;can=null;trail=[]}
+ function spr(m,cols,x,y,rot,flipY,sc){sc=sc||1;const h=m.length,w=m[0].length;for(let r=0;r<h;r++)for(let c=0;c<w;c++){const ch=m[r][c];if(ch===".")continue;let px=c,py=r;if(rot===1){px=h-1-r;py=c}else if(rot===-1){px=r;py=w-1-c}if(flipY)py=(rot?w:h)-1-py;g.fillStyle=cols[ch];g.fillRect(Math.round(x)+px*sc,Math.round(y)+py*sc,sc,sc)}}
+ function reset(){zoom=1;A=null;ball.x=96;ball.y=79;ball.gold=false;kp.x=96;kp.y=31;kp.rot=0;st.x=80;st.y=99;st.flip=false;st.kick=false;can=null;trail=[]}
+ function drawBall(){if(A&&A.T&&A.T.cannon&&!A.launched)return;const gy=A&&A.launched?Math.max(44,ball.y):ball.y+1;R(ball.x-2,gy+(ball.y>62?3:1),ball.y>62?5:3,1,"rgba(0,0,0,.35)");
+  const bc=ball.gold?"#ffd23f":"#ffffff",dk=ball.gold?"#b88a12":"#555";
+  if(ball.y>62){R(ball.x-1,ball.y-2,3,1,bc);R(ball.x-2,ball.y-1,5,3,bc);R(ball.x-1,ball.y+2,3,1,bc);R(ball.x,ball.y,1,1,dk);R(ball.x-1,ball.y-1,1,1,dk);R(ball.x+1,ball.y+1,1,1,dk)}
+  else if(ball.y>46){R(ball.x,ball.y-1,2,1,bc);R(ball.x-1,ball.y,4,2,bc);R(ball.x,ball.y+2,2,1,bc);R(ball.x,ball.y,1,1,dk);R(ball.x+1,ball.y+1,1,1,dk)}
+  else{R(ball.x,ball.y-1,1,1,bc);R(ball.x-1,ball.y,3,1,bc);R(ball.x,ball.y+1,1,1,bc);R(ball.x,ball.y,1,1,dk)}
+ }
+ /* пушка: рисуется попиксельно — бронзовый ствол, лафет, колесо со спицами */
+ const CA=-.5,CD=[Math.cos(CA),Math.sin(CA)],CN2=[CD[1],-CD[0]];
+ const trun=()=>[can.x-CD[0]*can.rec,93-CD[1]*can.rec];
+ const muzzle=()=>{const p=trun();return [p[0]+CD[0]*17,p[1]+CD[1]*17]};
+ function drawCannon(){
+  const ax=Math.round(can.x),ay=96,tp=trun(),wa=can.x/6,O="#2a1a06";
+  const L=Math.hypot(13,7);
+  for(let y=ay-4;y<=ay+9;y++)for(let x=ax-17;x<=ax+3;x++){const px=x+.5-ax,py=y+.5-ay,s2=(px*-13+py*7)/L,t2=Math.abs((px*7+py*13)/L);
+   if(s2>=-1.5&&s2<=L+.5){if(t2<=1.6)R(x,y,1,1,t2<.6?"#9a5a22":"#7a4318");else if(t2<=2.5)R(x,y,1,1,O)}}
+  const rr=s=>{let r=3.3-(s+9)/25*1.1;if(s>13)r+=.8;if(Math.abs(s+2.5)<.9||Math.abs(s-6)<.6)r+=.55;return r};
+  for(let y=Math.floor(tp[1]-15);y<=tp[1]+9;y++)for(let x=Math.floor(tp[0]-15);x<=tp[0]+19;x++){
+   const vx=x+.5-tp[0],vy=y+.5-tp[1],sx=vx*CD[0]+vy*CD[1],tx=vx*CN2[0]+vy*CN2[1],kb=Math.hypot(sx+10.6,tx);
+   if(sx>=-9&&sx<=15.6){const r=rr(sx);if(Math.abs(tx)<=r){R(x,y,1,1,tx>r*.45?"#ffe58a":tx>-r*.25?"#e0aa35":"#9a6514");continue}if(Math.abs(tx)<=r+1){R(x,y,1,1,O);continue}}
+   if(sx>15.6&&sx<=16.6&&Math.abs(tx)<=rr(15)+1){R(x,y,1,1,O);continue}
+   if(kb<=1.5){R(x,y,1,1,kb<.8?"#ffe58a":"#c08a2a");continue}
+   if(kb<=2.4&&sx<-9)R(x,y,1,1,O)}
+  for(let y=ay-8;y<=ay+8;y++)for(let x=ax-8;x<=ax+8;x++){const vx=x+.5-ax,vy=y+.5-ay,dd=Math.hypot(vx,vy);if(dd>7.2)continue;
+   if(dd>6.3)R(x,y,1,1,O);else if(dd>4.9)R(x,y,1,1,dd>5.6?"#6b3a12":"#9a5a22");
+   else if(dd<1.4)R(x,y,1,1,dd<.7?"#ffe58a":"#c08a2a");
+   else{const th=Math.atan2(vy,vx)-wa;let best=9;for(let k=0;k<6;k++)best=Math.min(best,Math.abs(Math.sin(th-k*Math.PI/3))*dd);if(best<.75)R(x,y,1,1,"#8a4f1c")}}
+ }
  function confetti(n){for(let i=0;i<n;i++)parts.push({x:Math.random()*W,y:-Math.random()*30,vx:(Math.random()-.5)*.5,vy:.35+Math.random()*.6,g:.004,l:2600+Math.random()*1800,c:["#db0007","#ffffff","#f2c23a","#ff4d4d"][(Math.random()*4)|0]})}
  function burst(x,y,n,cols){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=.4+Math.random()*1.3;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.02,l:900+Math.random()*600,c:cols[(Math.random()*cols.length)|0]})}}
  function smoke(x,y,n){for(let i=0;i<n;i++)parts.push({x,y,vx:Math.random()*.8,vy:-Math.random()*.6,g:-.002,l:700+Math.random()*500,c:["#d8d8d8","#a8a8a8","#ffffff"][(Math.random()*3)|0],s:2})}
@@ -1205,7 +1230,7 @@ const scene=(()=>{
   if(RM){SFX.goal(tier);ball.x=tg[0];ball.y=tg[1];ball.gold=tier===4;netAmp=4;netX=tg[0];netY=tg[1];say("ГОЛ!",TIERS[tier].n,"t"+tier,pts);if(pendS!=null){showScore(pendS,true);pendS=null}setTimeout(()=>{hush();reset();cb&&cb()},1800);return}
   const run=T.cannon?1000:T.bike?520:380,start=T.cannon?[24,84]:T.bike?[96,64]:[96,79];
   A={k:"goal",t0:performance.now(),run,T,tg,start,tier,side,cb,pts,launched:false,impact:false};
-  if(T.cannon){can={x:-22};ball.gold=true}
+  if(T.cannon){can={x:-20,rec:0};ball.gold=true}
  }
  function save(){if(A&&A.k==="goal")return;hush();reset();const side=Math.random()<.5?-1:1;A={k:"save",t0:performance.now(),run:160,T:{fl:420,cel:420,curve:6,arc:8},tg:[96+side*17,33],start:[96,79],side,launched:false};say("СЕЙВ!","мимо","miss")}
  function post(cb){hush();reset();const side=Math.random()<.5?-1:1;if(RM){SFX.post();say("ШТАНГА!","время вышло","miss");setTimeout(()=>{hush();cb&&cb()},1200);return}A={k:"post",t0:performance.now(),run:300,T:{fl:520,cel:900,curve:4,arc:10},tg:[side<0?65:127,32],start:[96,79],side,cb,launched:false,impact:false}}
@@ -1216,11 +1241,12 @@ const scene=(()=>{
   if(!A){kp.x=96+Math.sin(now/600)*3;st.kick=false;return}
   const t=now-A.t0,T=A.T;
   if(t<A.run){const u=t/A.run;
-   if(A.k==="goal"&&T.cannon){can.x=-22+Math.min(1,u/.7)*28;ball.x=can.x+17;ball.y=84;A.start=[ball.x,ball.y]}
-   else if(A.k==="goal"&&T.bike){st.y=83-u*22;st.flip=u>.55;ball.x=96;ball.y=Math.min(79,60+(1-u)*14);A.start=[96,st.y-2]}
-   else{st.y=86-u*3;st.kick=((t/90)|0)%2===1}
+   if(A.k==="goal"&&T.cannon){can.x=-20+Math.min(1,u/.75)*46;can.rec=0;const m=muzzle();ball.x=m[0];ball.y=m[1];A.start=m}
+   else if(A.k==="goal"&&T.bike){st.x=96;st.y=101-u*15;st.flip=u>.55;ball.x=96;ball.y=79-u*17;A.start=[96,ball.y]}
+   else{st.x=80+u*9;st.y=99-u*3;st.kick=((t/90)|0)%2===1}
    return}
-  if(!A.launched){A.launched=true;st.kick=true;SFX.kick();if(A.k==="save")setTimeout(SFX.miss,A.T.fl*.8);if(A.k==="goal"&&T.cannon){smoke(can.x+18,82,26);shake=2;flashA=.25;flashC="#fff"}}
+  if(!A.launched){A.launched=true;st.kick=true;SFX.kick();if(A.k==="save")setTimeout(SFX.miss,A.T.fl*.8);if(A.k==="goal"&&T.cannon){const m=muzzle();smoke(m[0],m[1],30);burst(m[0],m[1],18,["#fff2a8","#ffd23f","#ff8a1f"]);shake=2;flashA=.25;flashC="#fff"}}
+  if(can&&A.launched){const tf0=t-A.run;can.rec=tf0<50?tf0/50*4:4*Math.exp(-(tf0-50)/260)}
   const tf=t-A.run,u=Math.min(1,tf/T.fl),e=A.k==="goal"&&A.tier===4?(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2):u;
   const s=A.start,tg=A.tg,ctrl=[(s[0]+tg[0])/2-A.side*T.curve,Math.min(s[1],tg[1])-T.arc];
   if(u<1||A.k==="save"){
@@ -1271,7 +1297,7 @@ const scene=(()=>{
   /* газон */
   for(let y=44;y<H;y+=8)R(0,y,W,8,((y-44)/8)%2?"#2a8c36":"#33a042");
   const L="#eef8ee";R(0,44,W,1,L);R(28,44,1,52,L);R(164,44,1,52,L);R(28,96,137,1,L);R(62,44,1,12,L);R(130,44,1,12,L);R(62,56,69,1,L);R(95,79,2,1,L);
-  for(let a=0;a<=1;a+=.07){R(96+Math.cos(Math.PI*a)*20,96+Math.sin(Math.PI*a)*6,1,1,L)}
+  for(let a=0;a<=1;a+=.004){R(96+Math.cos(Math.PI*a)*20,96.5+Math.sin(Math.PI*a)*6,1,1,L)}
   R(66,24,62,20,"rgba(10,20,40,.35)");
   g.fillStyle="rgba(232,238,255,.6)";
   const off=(x,y)=>{const dd=((x-netX)**2+(y-netY)**2),o=netAmp*Math.exp(-dd/70);return [x+(x-netX)*o*.06,y-o]};
@@ -1279,14 +1305,11 @@ const scene=(()=>{
   for(let y=24;y<=43;y+=3)for(let x=66;x<=127;x++){const p=off(x,y);g.fillRect(Math.round(p[0]),Math.round(p[1]),1,1)}
   if(kp.rot)spr(K1,KC,kp.x-6,kp.y,kp.rot,false);else spr(K1,KC,kp.x-4,31,0,false);
   trail.forEach((t,i)=>{g.globalAlpha=(i+1)/trail.length*.6;R(t[0]-1,t[1]-1,ball.gold?3:2,ball.gold?3:2,ball.gold?"#ffd23f":"#ffffff")});g.globalAlpha=1;
-  const gy=A&&A.launched?Math.max(44,ball.y):ball.y+1;R(ball.x-1,gy+1,3,1,"rgba(0,0,0,.35)");
-  const bc=ball.gold?"#ffd23f":"#ffffff",dk=ball.gold?"#b88a12":"#555";
-  if(ball.y>62){R(ball.x-1,ball.y-2,3,1,bc);R(ball.x-2,ball.y-1,5,3,bc);R(ball.x-1,ball.y+2,3,1,bc);R(ball.x,ball.y,1,1,dk);R(ball.x-1,ball.y-1,1,1,dk);R(ball.x+1,ball.y+1,1,1,dk)}
-  else if(ball.y>46){R(ball.x,ball.y-1,2,1,bc);R(ball.x-1,ball.y,4,2,bc);R(ball.x,ball.y+2,2,1,bc);R(ball.x,ball.y,1,1,dk);R(ball.x+1,ball.y+1,1,1,dk)}
-  else{R(ball.x,ball.y-1,1,1,bc);R(ball.x-1,ball.y,3,1,bc);R(ball.x,ball.y+1,1,1,bc);R(ball.x,ball.y,1,1,dk)}
+  const near=ball.y>58;if(!near)drawBall();
   R(64,22,2,22,"#ffffff");R(128,22,2,22,"#ffffff");R(64,22,66,2,"#ffffff");R(66,24,62,1,"#c9d3e6");
-  if(!(A&&A.k==="goal"&&A.T.cannon)){if(st.flip)spr(S1,SC,st.x-4,st.y-8,0,true);else spr(st.kick?S2:S1,SC,st.x-4,st.y,0,false)}
-  if(can)spr(CN,CC,can.x,80,0,false);
+  if(!(A&&A.k==="goal"&&A.T.cannon)){R(st.x-7,(st.flip?101:st.y)-1,15,2,"rgba(0,0,0,.28)");if(st.flip)spr(S1,SC,st.x-9,st.y-26,0,true,2);else spr(st.kick?S2:S1,SC,st.x-9,st.y-26,0,false,2)}
+  if(can)drawCannon();
+  if(near)drawBall();
   parts.forEach(p=>{g.globalAlpha=Math.min(1,p.l/400);const s=p.s||1;R(p.x,p.y,s,s,p.c)});g.globalAlpha=1;
   if(flashA>.02){g.globalAlpha=flashA;R(0,0,W,H,flashC);g.globalAlpha=1}
   cv.style.transformOrigin=`${zx/W*100}% ${zy/H*100}%`;
