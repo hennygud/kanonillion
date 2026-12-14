@@ -53,7 +53,17 @@ button,input,select{font:inherit;color:inherit}
 .stage{background:linear-gradient(var(--navy2),var(--navy));padding:18px 0 26px}
 .scene{position:relative;border:6px solid #000;box-shadow:6px 6px 0 #000;background:#050b1f;overflow:hidden;aspect-ratio:16/9}
 #cv{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
-#shout{position:absolute;left:0;right:0;top:12%;text-align:center;pointer-events:none;opacity:0}
+#shout{position:absolute;left:0;right:0;top:41%;text-align:center;pointer-events:none;opacity:0}
+#shout i{display:block;font-style:normal;font-weight:800;line-height:.95;font-size:clamp(46px,13.5vw,120px);color:#fff;text-shadow:5px 5px 0 #000,-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000}
+#shout.t0 i{color:#e6ebf5}#shout.t1 i{color:#7ee08a}#shout.t2 i{color:#8cc8ff}#shout.t3 i{color:#ffab55}#shout.t4 i{color:#ffd23f;animation:blink .3s steps(2) infinite}
+#shout.ph2{animation:pts .45s steps(6) forwards}
+#shout.ph2 span{margin-top:4px}
+@keyframes pts{0%{opacity:0;transform:scale(2.2)}60%{opacity:1;transform:scale(.9)}100%{opacity:1;transform:scale(1)}}
+#sb{position:absolute;left:2.2%;top:4%;display:flex;align-items:baseline;gap:.35em;background:#000;border:3px solid #fff;box-shadow:3px 3px 0 #000;padding:2px 10px 0;font:800 clamp(17px,4.2vw,34px)/1.1 Handjet,"Arial Narrow",sans-serif;letter-spacing:.04em;pointer-events:none}
+#sb em{font-style:normal;color:#ff2a2a}#sb b{color:var(--gold);min-width:2.1em;text-align:right}
+#sb small{font-size:.6em;color:#fff;opacity:0;transition:opacity .2s}#sb.up small{opacity:1}
+#sb.up{animation:sbp .5s steps(4) 2}@keyframes sbp{50%{transform:scale(1.18);border-color:var(--gold)}}
+#cv{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 #shout b{display:block;font-weight:800;color:#fff;font-size:clamp(44px,13vw,96px);line-height:1;text-shadow:4px 4px 0 #000,-2px -2px 0 #000}
 #shout span{display:inline-block;margin-top:10px;background:#000;padding:6px 14px;font:700 clamp(20px,4vw,28px)/1.1 Handjet,"Arial Narrow",sans-serif;color:var(--gold)}
 #shout.on{animation:pop .5s steps(5) forwards}
@@ -128,6 +138,7 @@ button,input,select{font:inherit;color:inherit}
   <div class="scene" id="scene">
    <canvas id="cv" width="192" height="108" aria-label="Стадион Эмирейтс: ворота, вратарь и мяч на точке"></canvas>
    <div id="shout" class="px off" aria-hidden="true"></div>
+   <div id="sb" aria-label="Очки за день"><em>ARS</em><b id="sbv">0</b><small id="sbd"></small></div>
   </div>
   <div class="comm"><svg viewBox="0 0 10 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="0" width="4" height="7" fill="#9aa3b5"/><rect x="4" y="1" width="2" height="1" fill="#4a5470"/><rect x="4" y="3" width="2" height="1" fill="#4a5470"/><rect x="1" y="4" width="1" height="3" fill="#f2c23a"/><rect x="8" y="4" width="1" height="3" fill="#f2c23a"/><rect x="2" y="7" width="6" height="1" fill="#f2c23a"/><rect x="4" y="8" width="2" height="3" fill="#f2c23a"/><rect x="2" y="11" width="6" height="1" fill="#f2c23a"/></svg><p id="comm" aria-live="polite"></p></div>
   <section class="card" id="card" aria-live="polite"></section>
@@ -1169,24 +1180,31 @@ const scene=(()=>{
  const edge=x=>7+Math.round(((x-96)/96)**2*4);
  const CROWD=[],CP=["#db0007","#db0007","#ffffff","#db0007","#f2f2f2","#9c0d10","#ffffff","#1c2f66"];
  for(let x=0;x<W;x+=2){for(let y=edge(x)+2;y<19;y+=3)CROWD.push({x,y,c:CP[(rnd()*CP.length)|0],p:rnd()*6});for(let y=28;y<39;y+=3)CROWD.push({x,y,c:CP[(rnd()*CP.length)|0],p:rnd()*6})}
+ let zoom=1,zx=96,zy=34,sv=0,pendS=null,sbT=0,ptsT=0;
  let A=null,parts=[],netAmp=0,netX=96,netY=34,flashA=0,flashC="#fff",shake=0,excite=0,trail=[],score=0;
  const ball={x:96,y:79,gold:false},kp={x:96,y:31,rot:0},st={x:96,y:83,flip:false,kick:false};let can=null;
  const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
  function spr(m,cols,x,y,rot,flipY){const h=m.length,w=m[0].length;for(let r=0;r<h;r++)for(let c=0;c<w;c++){const ch=m[r][c];if(ch===".")continue;let px=c,py=r;if(rot===1){px=h-1-r;py=c}else if(rot===-1){px=r;py=w-1-c}if(flipY)py=(rot?w:h)-1-py;g.fillStyle=cols[ch];g.fillRect(Math.round(x+px),Math.round(y+py),1,1)}}
- function reset(){A=null;ball.x=96;ball.y=79;ball.gold=false;kp.x=96;kp.y=31;kp.rot=0;st.x=96;st.y=83;st.flip=false;st.kick=false;can=null;trail=[]}
+ function reset(){zoom=1;A=null;ball.x=96;ball.y=79;ball.gold=false;kp.x=96;kp.y=31;kp.rot=0;st.x=96;st.y=83;st.flip=false;st.kick=false;can=null;trail=[]}
  function confetti(n){for(let i=0;i<n;i++)parts.push({x:Math.random()*W,y:-Math.random()*30,vx:(Math.random()-.5)*.5,vy:.35+Math.random()*.6,g:.004,l:2600+Math.random()*1800,c:["#db0007","#ffffff","#f2c23a","#ff4d4d"][(Math.random()*4)|0]})}
  function burst(x,y,n,cols){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=.4+Math.random()*1.3;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.02,l:900+Math.random()*600,c:cols[(Math.random()*cols.length)|0]})}}
  function smoke(x,y,n){for(let i=0;i<n;i++)parts.push({x,y,vx:Math.random()*.8,vy:-Math.random()*.6,g:-.002,l:700+Math.random()*500,c:["#d8d8d8","#a8a8a8","#ffffff"][(Math.random()*3)|0],s:2})}
- function say(big,small,cls){shout.className="px off";void shout.offsetWidth;shout.innerHTML="<b>"+esc(big)+"</b>"+(small?"<span>"+esc(small)+"</span>":"");shout.className="px on "+(cls||"")}
- function hush(){shout.className="px off"}
+ function say(big,small,cls,pts){clearTimeout(ptsT);shout.className="px off";void shout.offsetWidth;shout.innerHTML="<b>"+esc(big)+"</b>"+(small&&pts==null?"<span>"+esc(small)+"</span>":"");shout.className="px on "+(cls||"");
+  if(pts!=null)ptsT=setTimeout(()=>{shout.className="px off";void shout.offsetWidth;shout.innerHTML="<i>+"+pts+"</i><span>"+esc(small||"")+"</span>";shout.className="px on ph2 "+(cls||"")},RM?0:750)}
+ function hush(){clearTimeout(ptsT);shout.className="px off"}
+ const sbv=$("sbv"),sbd=$("sbd"),sbx=$("sb");
+ function showScore(v,anim){clearInterval(sbT);const from=sv;sv=v;if(!anim||v<=from||RM){sbv.textContent=v;return}
+  sbd.textContent="+"+(v-from);sbx.classList.remove("up");void sbx.offsetWidth;sbx.classList.add("up");
+  const t0=performance.now();sbT=setInterval(()=>{const u=Math.min(1,(performance.now()-t0)/700);sbv.textContent=Math.round(from+(v-from)*u);if(u>=1){clearInterval(sbT);setTimeout(()=>sbx.classList.remove("up"),1400)}},30)}
+ function setScore(v){v=v|0;score=v;if(A&&(A.k==="goal"||A.k==="post")&&!A.impact){pendS=v;return}showScore(v,false)}
  const bez=(a,c,b,u)=>[(1-u)*(1-u)*a[0]+2*(1-u)*u*c[0]+u*u*b[0],(1-u)*(1-u)*a[1]+2*(1-u)*u*c[1]+u*u*b[1]];
- const PARAMS=[{fl:650,cel:1300,curve:0,arc:4},{fl:760,cel:1700,curve:10,arc:10},{fl:900,cel:2300,curve:24,arc:18},{fl:1100,cel:2900,curve:12,arc:42,bike:1},{fl:1800,cel:4300,curve:0,arc:50,cannon:1}];
- function goal(tier,cb){
+ const PARAMS=[{fl:650,cel:1900,curve:0,arc:4},{fl:760,cel:2100,curve:10,arc:10},{fl:900,cel:2500,curve:24,arc:18},{fl:1100,cel:2900,curve:12,arc:42,bike:1},{fl:1500,cel:4300,curve:0,arc:-6,cannon:1}];
+ function goal(tier,cb,pts){
   hush();reset();const T=PARAMS[tier],side=Math.random()<.5?-1:1;
   const tg=[[96+side*14,40],[96+side*22,35],[96+side*27,27],[96+side*24,28],[96+side*26,27]][tier];
-  if(RM){SFX.goal(tier);ball.x=tg[0];ball.y=tg[1];ball.gold=tier===4;netAmp=4;netX=tg[0];netY=tg[1];say("ГОЛ!",TIERS[tier].n,"t"+tier);setTimeout(()=>{hush();reset();cb&&cb()},1400);return}
+  if(RM){SFX.goal(tier);ball.x=tg[0];ball.y=tg[1];ball.gold=tier===4;netAmp=4;netX=tg[0];netY=tg[1];say("ГОЛ!",TIERS[tier].n,"t"+tier,pts);if(pendS!=null){showScore(pendS,true);pendS=null}setTimeout(()=>{hush();reset();cb&&cb()},1800);return}
   const run=T.cannon?1000:T.bike?520:380,start=T.cannon?[24,84]:T.bike?[96,64]:[96,79];
-  A={k:"goal",t0:performance.now(),run,T,tg,start,tier,side,cb,launched:false,impact:false};
+  A={k:"goal",t0:performance.now(),run,T,tg,start,tier,side,cb,pts,launched:false,impact:false};
   if(T.cannon){can={x:-22};ball.gold=true}
  }
  function save(){if(A&&A.k==="goal")return;hush();reset();const side=Math.random()<.5?-1:1;A={k:"save",t0:performance.now(),run:160,T:{fl:420,cel:420,curve:6,arc:8},tg:[96+side*17,33],start:[96,79],side,launched:false};say("СЕЙВ!","мимо","miss")}
@@ -1217,13 +1235,15 @@ const scene=(()=>{
   }
   if(A.k==="goal"&&u>=1){
    if(!A.impact){A.impact=true;const tr=A.tier;SFX.goal(tr);netAmp=[4,5,6,7,9][tr];netX=tg[0];netY=tg[1];confetti([0,25,70,120,240][tr]);shake=[0,0,1,2,4][tr];flashA=[0,.15,.3,.5,.85][tr];flashC=tr===4?"#ffd23f":"#ffffff";excite=1;
-    say(tr===4?"ГОЛ ВЕКА!":tr===3?"ГОООЛ!":"ГОЛ!",TIERS[tr].n,"t"+tr);if(tr===4)burst(tg[0],tg[1],60,["#ffd23f","#ffffff","#db0007"])}
+    say(tr===4?"ГОЛ ВЕКА!":tr===3?"ГОООЛ!":"ГОЛ!",TIERS[tr].n,"t"+tr,A.pts);zoom=[1.2,1.25,1.3,1.35,1.4][tr];zx=tg[0];zy=tg[1];
+    if(pendS!=null){showScore(pendS,true);pendS=null}if(tr===4)burst(tg[0],tg[1],60,["#ffd23f","#ffffff","#db0007"])}
    if(ball.y<42)ball.y+=.12*f;
    if(A.tier>=2&&Math.random()<[0,0,.025,.05,.11][A.tier]*f)burst(14+Math.random()*164,4+Math.random()*16,18+A.tier*6,A.tier===4?["#ffd23f","#fff2a8","#ffffff"]:["#db0007","#ffffff","#f2c23a","#4fa3ff"]);
    if(A.tier===4&&Math.random()<.08*f)flashA=Math.max(flashA,.25);
+   if(tf>T.fl+T.cel-350)zoom=1;
    if(tf>T.fl+T.cel){const cb=A.cb;hush();reset();cb&&cb()}
   }
-  if(A&&A.k==="post"&&u>=1){if(!A.impact){A.impact=true;say("ШТАНГА!","время вышло","miss");shake=1;SFX.post()}const v=(tf-T.fl)/T.cel;ball.x=tg[0]+A.side*v*40;ball.y=tg[1]-Math.sin(Math.min(1,v)*3)*10+v*20;if(tf>T.fl+T.cel){const cb=A.cb;hush();reset();cb&&cb()}}
+  if(A&&A.k==="post"&&u>=1){if(!A.impact){A.impact=true;say("ШТАНГА!","время вышло · 0 очков","miss");shake=1;SFX.post();if(pendS!=null){showScore(pendS,false);pendS=null}}const v=(tf-T.fl)/T.cel;ball.x=tg[0]+A.side*v*40;ball.y=tg[1]-Math.sin(Math.min(1,v)*3)*10+v*20;if(tf>T.fl+T.cel){const cb=A.cb;hush();reset();cb&&cb()}}
   if(A&&A.k==="save"&&tf>T.fl+T.cel){hush();reset()}
  }
  function draw(now){
@@ -1244,7 +1264,6 @@ const scene=(()=>{
   const ex=excite>0;
   for(const p of CROWD){let dy=0;if(ex)dy=((p.x+((now/110)|0))%4<2)?-1:0;else if(Math.sin(now/700+p.p*3)>.97)dy=-1;R(p.x,p.y+dy,2,2,p.c);if((p.x+p.y)%4===0)R(p.x,p.y+dy-1,1,1,"#e2b48c")}
   /* большой экран и часы */
-  R(4,9,26,11,"#ffffff");R(5,10,24,9,"#000");txt("ARS",7,12,"#ff2a2a");txt(String(Math.min(999,score)).padStart(3,"0"),19,12,"#f2c23a");
   const cx=182,cy=14;R(cx-5,cy-4,11,9,"#ffffff");R(cx-4,cy-5,9,11,"#ffffff");R(cx-4,cy-3,9,7,"#f4f4f4");R(cx-3,cy-4,7,9,"#f4f4f4");R(cx-1,cy-7,3,2,"#c9d4e8");const d=new Date(),hA=((d.getHours()%12)+d.getMinutes()/60)/12*6.283,mA=d.getMinutes()/60*6.283;
   for(let i=0;i<4;i++)R(cx+Math.round(Math.sin(mA)*i),cy-Math.round(Math.cos(mA)*i),1,1,"#111");for(let i=0;i<3;i++)R(cx+Math.round(Math.sin(hA)*i),cy-Math.round(Math.cos(hA)*i),1,1,"#db0007");
   /* рекламные щиты */
@@ -1261,18 +1280,23 @@ const scene=(()=>{
   if(kp.rot)spr(K1,KC,kp.x-6,kp.y,kp.rot,false);else spr(K1,KC,kp.x-4,31,0,false);
   trail.forEach((t,i)=>{g.globalAlpha=(i+1)/trail.length*.6;R(t[0]-1,t[1]-1,ball.gold?3:2,ball.gold?3:2,ball.gold?"#ffd23f":"#ffffff")});g.globalAlpha=1;
   const gy=A&&A.launched?Math.max(44,ball.y):ball.y+1;R(ball.x-1,gy+1,3,1,"rgba(0,0,0,.35)");
-  const bc=ball.gold?"#ffd23f":"#ffffff";R(ball.x,ball.y-1,1,1,bc);R(ball.x-1,ball.y,3,1,bc);R(ball.x,ball.y+1,1,1,bc);R(ball.x,ball.y,1,1,ball.gold?"#b88a12":"#555");
+  const bc=ball.gold?"#ffd23f":"#ffffff",dk=ball.gold?"#b88a12":"#555";
+  if(ball.y>62){R(ball.x-1,ball.y-2,3,1,bc);R(ball.x-2,ball.y-1,5,3,bc);R(ball.x-1,ball.y+2,3,1,bc);R(ball.x,ball.y,1,1,dk);R(ball.x-1,ball.y-1,1,1,dk);R(ball.x+1,ball.y+1,1,1,dk)}
+  else if(ball.y>46){R(ball.x,ball.y-1,2,1,bc);R(ball.x-1,ball.y,4,2,bc);R(ball.x,ball.y+2,2,1,bc);R(ball.x,ball.y,1,1,dk);R(ball.x+1,ball.y+1,1,1,dk)}
+  else{R(ball.x,ball.y-1,1,1,bc);R(ball.x-1,ball.y,3,1,bc);R(ball.x,ball.y+1,1,1,bc);R(ball.x,ball.y,1,1,dk)}
   R(64,22,2,22,"#ffffff");R(128,22,2,22,"#ffffff");R(64,22,66,2,"#ffffff");R(66,24,62,1,"#c9d3e6");
   if(!(A&&A.k==="goal"&&A.T.cannon)){if(st.flip)spr(S1,SC,st.x-4,st.y-8,0,true);else spr(st.kick?S2:S1,SC,st.x-4,st.y,0,false)}
   if(can)spr(CN,CC,can.x,80,0,false);
   parts.forEach(p=>{g.globalAlpha=Math.min(1,p.l/400);const s=p.s||1;R(p.x,p.y,s,s,p.c)});g.globalAlpha=1;
   if(flashA>.02){g.globalAlpha=flashA;R(0,0,W,H,flashC);g.globalAlpha=1}
-  cv.style.transform=shake>.1?`translate(${(Math.random()-.5)*shake*4}px,${(Math.random()-.5)*shake*4}px)`:"";
+  cv.style.transformOrigin=`${zx/W*100}% ${zy/H*100}%`;
+  const sx=shake>.1?(Math.random()-.5)*shake*4:0,sy=shake>.1?(Math.random()-.5)*shake*4:0;
+  cv.style.transform=zoom>1.001||sx||sy?`translate(${sx}px,${sy}px) scale(${zoom})`:"";
  }
  let last=performance.now();
  function frame(now){const dt=Math.min(50,now-last);last=now;update(now,dt);draw(now);requestAnimationFrame(frame)}
  requestAnimationFrame(frame);
- return {goal,save,post,reset,setScore:v=>{score=v|0}};
+ return {goal,save,post,reset,setScore};
 })();
 
 /* ---------- игра ---------- */
@@ -1317,10 +1341,11 @@ function resolve(a){
  const D=S.days[d];let pts=0,tier=-1,share=0;
  if(a!==-1){share=shareOf(d,q,a);pts=ptsOf(d,q,a);tier=tierOf(pts)}
  D.a.push(a);D.p.push(pts);D.s=D.p.reduce((x,y)=>x+y,0);D.cur=null;if(D.a.length>=NQ)D.done=true;
- store();cur.res={a,pts,tier,share};renderCard();scene.setScore(D.s);
+ store();cur.res={a,pts,tier,share};renderCard();
  if(a!==-1){const nm=ansName(d,q,a);COMM.say("t"+tier,{a:nm,A:nm.toUpperCase()})}else COMM.say("post");
  const go=()=>{if(!cur)return;cur.state="reveal";renderCard();renderDays();renderLeague();const b=$("nextBtn");if(b)b.focus({preventScroll:true})};
- if(a!==-1)scene.goal(tier,go);else scene.post(go);
+ if(a!==-1)scene.goal(tier,go,pts);else scene.post(go);
+ scene.setScore(D.s);
 }
 function afterReveal(){const d=cur.d;if(S.days[d].done){cur=null;scene.reset();renderAll();const s=S.days[d].s;SFX.end();COMM.say(s>=400?"endHi":s>=200?"endMid":"endLo",{s})}else nextQ(d)}
 
@@ -1480,7 +1505,7 @@ function renderLgAns(d){
 }
 function renderAll(){renderCard();renderDays();renderLeague()}
 renderAll();
-window.__kanon={KANON,rawList,PLAN,ans,findAns,qobj,ALLQ,PL,stats,points,ptsOf,ptsList,NDAYS,NQ};
+window.__scene=scene;window.__kanon={KANON,rawList,PLAN,ans,findAns,qobj,ALLQ,PL,stats,points,ptsOf,ptsList,NDAYS,NQ};
 }
 </script>
 <script type="module">
