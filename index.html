@@ -93,7 +93,7 @@ button,input,select{font:inherit;color:inherit}
 .sum i{width:20px;height:20px;border:3px solid #000;display:block}
 .sum span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub{font-size:26px;color:#5a4f45;margin:8px 0 16px}
-.nick{display:grid;gap:6px;margin:0 0 16px;max-width:380px}.nick label{font-size:22px;color:#5a4f45}.nick input{font:600 24px/1.2 Handjet,"Arial Narrow",sans-serif;padding:10px 12px;min-height:50px;border:4px solid #000;background:#fff;color:var(--ink)}
+.nick{display:grid;gap:8px;margin:0 0 20px;padding:16px;border:4px solid #000;background:#ffe27a;box-shadow:6px 6px 0 #000}.nick label{font:800 30px/1.1 Handjet,"Arial Narrow",sans-serif;color:#000;text-transform:uppercase}.nick input{font:700 36px/1.2 Handjet,"Arial Narrow",sans-serif;padding:12px 14px;min-height:72px;width:100%;box-sizing:border-box;border:4px solid #000;background:#fff;color:var(--ink)}.nick input:focus{outline:4px solid #db0007;outline-offset:2px}.nick.err input{border-color:#db0007;background:#ffe9e9}
 </style>
 <main class="stage">
  <div class="wrap">
@@ -1138,7 +1138,7 @@ const scene=(()=>{
 const fb=(t,cls)=>{const e=$("fb");if(e){e.textContent=t;e.className="fb"+(cls?" "+cls:"")}};
 function startDay(d){
  const nk=$("nick");
- if(nk){const v=nk.value.trim().slice(0,24);if(!v){nk.focus();nk.placeholder="Сначала впиши ник";return}S.nick=v}
+ if(nk){const v=nk.value.trim().slice(0,24);if(!v){const bx=$("nickBox");if(bx)bx.classList.add("err");nk.focus();nk.placeholder="Впиши ник!";nk.scrollIntoView({block:"center"});return}S.nick=v}
  const D=S.days[d]||(S.days[d]={a:[],p:[],s:0,done:false});
  if(D.cur!=null&&D.cur===D.a.length){D.a.push(-1);D.p.push(0)}
  D.cur=null;store();nextQ(d);
@@ -1229,11 +1229,10 @@ function renderCard(){
   countdown();scene.setScore(D.s);return;
  }
  const inProg=D&&D.a.length>0;
- card.innerHTML=`<div class="qmeta"><span>${esc(fmtD(d))}</span><span>${locked?"Закрыт":inProg?"В игре":""}</span></div>
+ card.innerHTML=`${!locked&&!S.nick?`<div class="nick" id="nickBox"><label for="nick">1. Впиши свой ник</label><input id="nick" maxlength="24" autocomplete="nickname" placeholder="Ганнер"></div>`:""}<div class="qmeta"><span>${esc(fmtD(d))}</span><span>${locked?"Закрыт":inProg?"В игре":""}</span></div>
  <h2 style="margin-top:10px">День ${d}</h2>
  <p class="sub">${locked?"Откроется "+esc(fmtD(d)):inProg?`Вопрос ${D.a.length+1} из ${NQ}`:"7 вопросов · 25 секунд"}</p>
- ${!locked&&!S.nick?`<div class="nick"><label for="nick">Твой ник в таблице лиги</label><input id="nick" maxlength="24" autocomplete="nickname" placeholder="Например, Ганнер"></div>`:""}
- ${locked?"":`<button class="btn" id="goBtn">${inProg?"Продолжить":"Начать матч"}</button>`}`;
+  ${locked?"":`<button class="btn" id="goBtn">${inProg?"Продолжить":"Начать матч"}</button>`}`;
  const gb=$("goBtn");if(gb)gb.addEventListener("click",()=>startDay(d));
  const nk=$("nick");if(nk)nk.addEventListener("keydown",e=>{if(e.key==="Enter")startDay(d)});
  scene.setScore(D?D.s:0);
