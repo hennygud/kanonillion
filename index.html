@@ -89,6 +89,16 @@ button,input,select{font:inherit;color:inherit}
 .bar2 b{height:14px;background:var(--navy3);display:block}
 .bar2 small{font-size:22px;text-align:right}
 .bar2.me em{color:var(--red)}
+.allv{grid-column:1/-1;margin:-4px 0 12px}
+.allv summary{cursor:pointer;font-size:19px;color:#5a4f45;list-style:none;user-select:none}
+.allv summary::-webkit-details-marker{display:none}
+.allv summary::before{content:"▸ "}.allv[open] summary::before{content:"▾ "}
+.allv summary small{font-size:16px;opacity:.75}
+.allv ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px;padding:0;max-height:260px;overflow:auto}
+.allv li{display:flex;gap:5px;align-items:center;font-size:17px;line-height:1;padding:3px 6px 3px 4px;background:#fff;border:2px solid #000;border-left-width:7px;white-space:nowrap}
+.allv li b{font-size:14px;opacity:.7}
+.allv li.me{background:var(--gold,#f2c230);font-weight:700}
+.allv li.me b{opacity:1}
 .sum{display:grid;gap:6px;margin:14px 0}
 .sum div{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:24px;border-bottom:2px dashed #d8cfbf;padding-bottom:6px}
 .sum i{width:20px;height:20px;border:3px solid #000;display:block}
@@ -1303,10 +1313,15 @@ function afterReveal(){const d=cur.d;if(S.days[d].done){cur=null;scene.reset();r
 /* ---------- карточка ---------- */
 const pct=s=>{const v=s*100;return(v<1?v.toFixed(1):Math.round(v))+"%"};
 function dotsHTML(d,qc){const D=DY(d)||{a:[],p:[]};let h="";for(let q=0;q<NQ;q++){let st="";if(q<D.a.length)st=D.a[q]===-1?"background:#2a2a2a":"background:"+TIERS[tierOf(D.p[q])].hex;h+=`<i style="${st}" class="${q===qc?"cur":""}"></i>`}return `<div class="dots" aria-hidden="true">${h}</div>`}
+function allHTML(d,q,mine){
+ const P=ptsList(d,q),st=stats(d,q).sort((a,b)=>b.s-a.s||P[a.k]-P[b.k]);
+ const li=x=>`<li class="${x.k===mine?"me":""}" style="border-left-color:${TIERS[tierOf(P[x.k])].hex}">${esc(x.d)}<b>${P[x.k]}</b></li>`;
+ return `<details class="allv"><summary>Все ответы · ${st.length} <small>от частых к редким →</small></summary><ol>${st.map(li).join("")}</ol></details>`;
+}
 function revealHTML(d,q,mine){
  const st=stats(d,q).sort((a,b)=>b.s-a.s),top=st.slice(0,5),rare=st.slice(5).slice(-4).reverse();
  const row=x=>`<div class="bar2${x.k===mine?" me":""}"><em>${esc(x.d)}</em><b style="width:${Math.max(2,Math.round(x.s/top[0].s*100))}%"></b><small>${pct(x.s)}</small></div>`;
- return `<div class="list"><h3>Чаще всего называют</h3>${top.map(row).join("")}${rare.length?`<h3>Редкие ответы</h3>${rare.map(row).join("")}`:""}</div>`;
+ return `<div class="list"><h3>Чаще всего называют</h3>${top.map(row).join("")}${rare.length?`<h3>Редкие ответы</h3>${rare.map(row).join("")}`:""}${allHTML(d,q,mine)}</div>`;
 }
 function renderCard(){
  const card=$("card");
@@ -1337,7 +1352,7 @@ function renderCard(){
  card.dataset.q="";
  const d=sel,D=DY(d),locked=d>openMax();
  if(D&&D.done){
-  const rows=D.a.map((a,q)=>{const t=a!==-1?TIERS[tierOf(D.p[q])]:null;return `<div><i style="background:${t?t.hex:"#2a2a2a"}"></i><p class="sq">${q+1}. ${esc(promptOf(d,q))}</p><span>${esc(ansName(d,q,a))}</span><b>${a!==-1?"+"+D.p[q]:"0"}</b></div>`}).join("");
+  const rows=D.a.map((a,q)=>{const t=a!==-1?TIERS[tierOf(D.p[q])]:null;return `<div><i style="background:${t?t.hex:"#2a2a2a"}"></i><p class="sq">${q+1}. ${esc(promptOf(d,q))}</p><span>${esc(ansName(d,q,a))}</span><b>${a!==-1?"+"+D.p[q]:"0"}</b></div>${allHTML(d,q,a)}`}).join("");
   const unplayed=[];for(let x=1;x<=openMax();x++)if(!(DY(x)&&DY(x).done))unplayed.push(x);
   card.innerHTML=`<div class="qmeta"><span>День ${d} · ${esc(fmtD(d))}</span><span>Матч завершён</span></div>
   <p class="big" style="margin-top:14px">${D.s} <span style="font-size:.45em">очк.</span></p>
