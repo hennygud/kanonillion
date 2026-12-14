@@ -971,13 +971,20 @@ const tierOf=p=>{let t=0;TIERS.forEach((x,i)=>{if(p>=x.min)t=i});return t};
 const points=s=>Math.max(5,Math.min(100,Math.round(100-30*Math.log10(Math.max(s,1e-6)*1000))));
 let cnt={};
 /* ответ хранится как индекс в списке вариантов */
-function stats(d,q){
- const L=ans(d,q),c=cnt[d+"-"+q]||{n:0,c:{}},W=L.reduce((s,a)=>s+a.w,0);
- const out=L.map((a,i)=>({k:i,d:a.d,s:(a.w/W*K+(c.c[i]||0))/(K+c.n)}));
- for(const k in c.c)if(k.startsWith("x:"))out.push({k,d:k.slice(2),s:(c.c[k])/(K+c.n)});
- return out;
+/* очки фиксированы: зависят только от ответа, а не от того, что ответили другие */
+function stats(d,q){const L=ans(d,q),W=L.reduce((x,a)=>x+a.w,0);return L.map((a,i)=>({k:i,d:a.d,s:a.w/W}))}
+function shareOf(d,q,a){return Number.isInteger(a)&&a>=0?stats(d,q)[a].s:0}
+const PTS={};
+function ptsList(d,q){
+ const k=d+"-"+q;if(PTS[k])return PTS[k];
+ const sh=stats(d,q).map(x=>x.s),mx=Math.max(...sh),mn=Math.min(...sh),pmx=points(mx),lr=Math.log10(mx/mn);
+ /* самый популярный ответ — как раньше, самые редкие в вопросе — 95 («Один на миллион») */
+ return PTS[k]=sh.map(x=>lr<1e-9?points(x):Math.max(5,Math.min(100,Math.round(pmx+(95-pmx)*Math.log10(mx/x)/lr))));
 }
-function shareOf(d,q,a){const c=cnt[d+"-"+q]||{n:0,c:{}};if(typeof a==="number")return stats(d,q)[a].s;const L=ans(d,q),W=L.reduce((s,x)=>s+x.w,0);return (0.4/W*K+(c.c[a]||0))/(K+c.n)}
+const ptsOf=(d,q,a)=>{if(!Number.isInteger(a)||a<0)return 0;const P=ptsList(d,q);return a<P.length?P[a]:0};
+/* пересчитать очки дня по ответам */
+function rescore(d,v){if(!v||!Array.isArray(v.a))return 0;const a=v.a.slice(0,NQ);v.p=a.map((x,q)=>ptsOf(+d,q,x));v.s=v.p.reduce((x,y)=>x+y,0);return v.s}
+const dayScore=(d,v)=>{if(!v||!Array.isArray(v.a))return 0;let t=0;v.a.slice(0,NQ).forEach((x,q)=>t+=ptsOf(+d,q,x));return t};
 const ansName=(d,q,a)=>typeof a==="number"?(a>=0?ans(d,q)[a].d:"мимо"):String(a).slice(2);
 
 /* ---------- дни ---------- */
@@ -989,6 +996,7 @@ const fmtD=d=>{const x=new Date(START);x.setDate(x.getDate()+d-1);return x.toLoc
 /* ---------- состояние ---------- */
 let S={nick:"",league:"",lname:"",days:{}};
 try{const r=JSON.parse(localStorage.getItem("kanon3")||"null");if(r&&r.days)S=Object.assign(S,r)}catch(e){}
+for(const k in S.days){if(+k>=1&&+k<=NDAYS)rescore(k,S.days[k]);else delete S.days[k]}
 function store(){try{localStorage.setItem("kanon3",JSON.stringify(S))}catch(e){}push()}
 const DY=d=>S.days[d];
 let sel=openMax(),cur=null,timerId=0;
@@ -1002,7 +1010,7 @@ async function push(){
  catch(e){console.warn(e);dbState="err";renderLeague()}
  writing=false;if(pend){pend=false;push()}
 }
-function buildCounts(){
+function buildCounts(){return;
  cnt={};
  Object.values(players).forEach(p=>{
   if(!p||p.u===me||!p.days||typeof p.days!=="object")return;
@@ -1019,7 +1027,7 @@ window.kanonCloud=async(api,err)=>{
   if(r){
    if(!S.nick&&r.nick)S.nick=String(r.nick).slice(0,24);
    if(!S.league&&r.league){S.league=String(r.league).slice(0,16);S.lname=String(r.lname||"").slice(0,32)}
-   const rd=r.days||{};for(const k in rd){const v=rd[k],l=S.days[k];if(v&&Array.isArray(v.a)&&(!l||v.a.length>l.a.length))S.days[k]={a:v.a.slice(),p:(v.p||[]).slice(),s:v.s|0,done:!!v.done}}
+   const rd=r.days||{};for(const k in rd){const v=rd[k],l=S.days[k];if(v&&Array.isArray(v.a)&&(!l||v.a.length>l.a.length))S.days[k]={a:v.a.slice(),p:[],s:0,done:!!v.done};rescore(k,S.days[k])}
   }
   ownLoaded=true;dbState="ok";
   try{localStorage.setItem("kanon3",JSON.stringify(S))}catch(e){}
@@ -1263,7 +1271,7 @@ function renderWrong(){const w=$("wrong");if(w)w.innerHTML=cur.wrong.map(x=>"<s>
 function resolve(a){
  clearInterval(timerId);const {d,q}=cur;cur.state="anim";
  const D=S.days[d];let pts=0,tier=-1,share=0;
- if(a!==-1){share=shareOf(d,q,a);pts=points(share);tier=tierOf(pts)}
+ if(a!==-1){share=shareOf(d,q,a);pts=ptsOf(d,q,a);tier=tierOf(pts)}
  D.a.push(a);D.p.push(pts);D.s=D.p.reduce((x,y)=>x+y,0);D.cur=null;if(D.a.length>=NQ)D.done=true;
  store();cur.res={a,pts,tier,share};renderCard();scene.setScore(D.s);
  if(a!==-1){const nm=ansName(d,q,a);COMM.say("t"+tier,{a:nm,A:nm.toUpperCase()})}else COMM.say("post");
@@ -1377,8 +1385,8 @@ function renderLeague(){
  let list=Object.values(players).filter(p=>p&&p.u!==me);
  if(L&&!lgAll)list=list.filter(p=>normL(p.league)===L);
  list.push({u:"__me",days:S.days});
- const rows=list.map(p=>{const ds=p.days&&typeof p.days==="object"?p.days:{};let tot=0,n=0;for(const k in ds){const v=ds[k];if(v&&+k>=1&&+k<=NDAYS){tot+=Math.min(700,Math.max(0,+v.s||0));if(v.done)n++}}const dv=ds[lgDay];
-  const nm=p.u==="__me"?myDisplay():(p.nick?String(p.nick):"Игрок");return {me:p.u==="__me",nick:nm.slice(0,24),day:dv?Math.min(700,Math.max(0,+dv.s||0)):null,tot,n}});
+ const rows=list.map(p=>{const ds=p.days&&typeof p.days==="object"?p.days:{};let tot=0,n=0;for(const k in ds){const v=ds[k];if(v&&+k>=1&&+k<=NDAYS){tot+=dayScore(k,v);if(v.done)n++}}const dv=ds[lgDay];
+  const nm=p.u==="__me"?myDisplay():(p.nick?String(p.nick):"Игрок");return {me:p.u==="__me",nick:nm.slice(0,24),day:dv?dayScore(lgDay,dv):null,tot,n}});
  rows.sort((a,b)=>lgMode==="day"?((b.day??-1)-(a.day??-1)||b.tot-a.tot):(b.tot-a.tot||b.n-a.n));
  $("ltbody").innerHTML=rows.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${i+1}</td><td>${esc(r.nick)}</td><td class="n">${r.day==null?"—":r.day}</td><td class="n">${r.tot}</td><td class="n">${r.n}</td></tr>`).join("");
  $("lerr").textContent=dbState==="err"?"Нет связи с таблицей — очки сохранены на этом устройстве и отправятся позже.":dbState==="none"?"Общая таблица ещё не подключена — очки сохраняются на этом устройстве.":dbState==="slow"?"Подключаемся к таблице…":"";
@@ -1416,14 +1424,14 @@ function renderLgAns(d){
  let h=`<h3>Ответы лиги</h3>`;
  for(let q=0;q<NQ;q++){
   const n=ans(d,q).length;
-  const rows=all.filter(x=>q<x.v.a.length).map(x=>{const a=x.v.a[q],ok=Number.isInteger(a)&&a>=0&&a<n,pt=ok?Math.max(0,Math.min(100,(x.v.p||[])[q]|0)):0;return {me:x.me,nick:x.nick,ok,pt,name:ok?ans(d,q)[a].d:"мимо"}}).sort((a,b)=>b.pt-a.pt);
+  const rows=all.filter(x=>q<x.v.a.length).map(x=>{const a=x.v.a[q],ok=Number.isInteger(a)&&a>=0&&a<n,pt=ok?ptsOf(d,q,a):0;return {me:x.me,nick:x.nick,ok,pt,name:ok?ans(d,q)[a].d:"мимо"}}).sort((a,b)=>b.pt-a.pt);
   h+=`<div class="lgq"><p>${q+1}. ${esc(promptOf(d,q))}</p>${rows.map(r=>`<div class="${r.me?"me":""}"><i style="background:${r.ok?TIERS[tierOf(r.pt)].hex:"#2a2a2a"}"></i><b>${esc(r.nick)}</b><span>${esc(r.name)}</span><em>${r.ok?"+"+r.pt:"0"}</em></div>`).join("")}</div>`;
  }
  box.innerHTML=h;
 }
 function renderAll(){renderCard();renderDays();renderLeague()}
 renderAll();
-window.__kanon={PLAN,ans,findAns,qobj,ALLQ,PL,stats,points};
+window.__kanon={PLAN,ans,findAns,qobj,ALLQ,PL,stats,points,ptsOf,ptsList,NDAYS,NQ};
 }
 </script>
 <script type="module">
