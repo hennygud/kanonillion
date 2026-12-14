@@ -180,7 +180,7 @@ adams|Тони Адамс|Tony *Adams||75
 wright|Ян Райт|Ian *Wright|иан райт,йен райт|70
 pires|Робер Пирес|Robert *Pires||70
 ljungberg|Фредрик Льюнгберг|Freddie *Ljungberg|fredrik ljungberg,люнгберг,фредди|65
-campbell|Сол Кэмпбелл|Sol *Campbell|кемпбелл,кэмпбел|60
+campbell|Сол Кэмпбелл|Sol *Campbell|кемпбелл,кэмпбел,-джоэл кэмпбелл,-joel campbell,-кевин кэмпбелл,-kevin campbell|60
 cole|Эшли Коул|Ashley *Cole||60
 seaman|Дэвид Симэн|David *Seaman||60
 lehmann|Йенс Леманн|Jens *Lehmann|леман|55
@@ -217,7 +217,7 @@ richardson|Кевин Ричардсон|Kevin *Richardson||5
 davis|Пол Дэвис|Paul *Davis|дейвис|6
 marwood|Брайан Марвуд|Brian *Marwood||3
 limpar|Андерс Лимпар|Anders *Limpar||8
-kcampbell|Кевин Кэмпбелл|Kevin *Campbell|кевин кемпбелл|8
+kcampbell|Кевин Кэмпбелл|Kevin *Campbell|кевин кемпбелл,-сол кэмпбелл,-sol campbell,-джоэл кэмпбелл,-joel campbell|8
 linighan|Энди Линиган|Andy *Linighan|линигэн|4
 jensen|Джон Йенсен|John *Jensen|йенсен,дженсен|10
 morrow|Стив Морроу|Steve *Morrow||4
@@ -262,7 +262,7 @@ bastin|Клифф Бастин|Cliff *Bastin||6
 james|Алекс Джеймс|Alex *James||4
 hapgood|Эдди Хэпгуд|Eddie *Hapgood|хапгуд|3
 lambert|Джек Ламберт|Jack *Lambert||2
-jack|Дэвид Джек|David *Jack||2
+jack|Дэвид Джек|David *Jack|джек,jack|2
 hulme|Джо Халм|Joe *Hulme||2
 mercer|Джо Мерсер|Joe *Mercer||4
 lewisreg|Рег Льюис|Reg *Lewis||2
@@ -366,7 +366,7 @@ ospina|Давид Оспина|David *Ospina||10
 bellerin|Эктор Беллерин|Héctor *Bellerín||25
 coquelin|Франсис Коклен|Francis *Coquelin||8
 paulista|Габриэл Паулиста|Gabriel *Paulista|паулиста|4
-jcampbell|Джоэл Кэмпбелл|Joel *Campbell|джоэль кэмпбелл|3
+jcampbell|Джоэл Кэмпбелл|Joel *Campbell|джоэль кэмпбелл,-сол кэмпбелл,-sol campbell,-кевин кэмпбелл,-kevin campbell|3
 cech|Петр Чех|Petr *Čech||25
 elneny|Мохамед Эльнени|Mohamed *Elneny|эль-нени,эльнени|12
 xhaka|Гранит Джака|Granit *Xhaka|granit xhaka|30
@@ -498,7 +498,7 @@ goring|Питер Горинг|Peter *Goring||1
 roper|Дон Ропер|Don *Roper||1
 milton|Артур Милтон|Arthur *Milton||1
 tapscott|Дерек Тапскотт|Derek *Tapscott||1
-vgroves|!Вик Гроувз|Vic *Groves|vic groves,вик гроувз|1
+vgroves|!Вик Гроувз|Vic *Groves|vic groves,вик гроувз,вик гроувс|1
 docherty|Томми Дохерти|Tommy *Docherty|доэрти|2
 bloomfield|Джимми Блумфилд|Jimmy *Bloomfield||1
 clapton|Дэнни Клэптон|Danny *Clapton||1
@@ -558,7 +558,15 @@ knighton|Лесли Найтон|Leslie *Knighton||1|m
 shaw|Джо Шоу|Joe *Shaw|шоу|1
 crayston|Джек Крейстон|Jack *Crayston||1
 bwright|!Билли Райт|Billy *Wright|billy wright,билли райт|2|m
-burtenshaw|Стив Бертеншоу|Steve *Burtenshaw||1|m`;
+burtenshaw|Стив Бертеншоу|Steve *Burtenshaw||1|m
+blyth|Билли Блайт|Billy *Blyth|блайс|2|n
+cjones|Чарли Джонс|Charlie *Jones|-чарли джордж,-charlie george|2|n
+devans|Деннис Эванс|Dennis *Evans||2|n
+ashcroft|Джимми Эшкрофт|Jimmy *Ashcroft|ашкрофт|1|n
+mceachrane|Родди Макикрейн|Roddy *McEachrane|макичрейн,маккикрейн,макэкрейн|1|n
+sands|Перси Сэндс|Percy *Sands|сандс|1|n
+alfbaker|Алф Бейкер|Alf *Baker|альф бейкер|2|n
+grondin|Давид Гронден|David *Grondin|грондин|1|n`;
 
 /* ===== КЛУБЫ: key|Название|алиасы|известность ===== */
 const C_RAW=`ars|Арсенал|arsenal,арс|40
@@ -802,8 +810,8 @@ const QS=[
 /* 2 */ ["Назови француза, игравшего за Арсенал (до сезона 2026/27)","P:henry vieira saliba pires giroud lacazette koscielny petit anelka nasri gallas clichy sagna guendouzi wiltord flamini coquelin diaby silvestre cygan grimandi squillaci debuchy diarra sanogo aliadiere garde"],
 /* 3 */ ["Назови испанца или португальца, игравшего за Арсенал (до сезона 2026/27)","P:fabregas cazorla arteta raya merino zubimendi bellerin monreal reyes almunia kepa ceballos mari perez dsuarez mosquera merida miquel mendez cedric fvieira tavares boamorte"],
 /* 4 */ ["Назови игрока Арсенала из Германии, Нидерландов, Бельгии, Швейцарии, Австрии или Италии (до сезона 2026/27)","P:ozil mertesacker havertz podolski lehmann leno mustafi gnabry malz eisfeld bergkamp vanpersie overmars timber vanbronckhorst helder vermaelen trossard lokonga xhaka senderos djourou lichtsteiner manninger jorginho calafiori"],
-/* 5 */ ["Назови игрока сборной южноамериканской страны, игравшего за Арсенал (до сезона 2026/27)","P:martinelli gabriel jesus gilberto edu luiz willian denilson baptista silvinho santos paulista marquinhos sanchez martinez vivas torreira ospina hincapie"],
-/* 6 */ ["Назови игрока сборной африканской страны, игравшего за Арсенал (до сезона 2026/27)","P:kanu iwobi lauren song toure eboue gervinho pepe adebayor aubameyang elneny partey chamakh wreh diawara frimpong owusu traore"],
+/* 5 */ ["Назови южноамериканца (по рождению или гражданству), игравшего за Арсенал (до сезона 2026/27)","P:martinelli gabriel jesus gilberto edu luiz willian denilson baptista silvinho santos paulista marquinhos sanchez martinez vivas torreira ospina hincapie juan eduardo:3"],
+/* 6 */ ["Назови игрока сборной африканской страны, игравшего за Арсенал (до сезона 2026/27)","P:kanu iwobi lauren song toure eboue gervinho pepe adebayor aubameyang elneny partey chamakh wreh diawara frimpong owusu traore bennacer"],
 /* 7 */ ["Назови игрока Арсенала из Скандинавии, Исландии или Восточной Европы, включая бывший СССР, Балканы и Грецию (до сезона 2026/27)","P:ljungberg gyokeres limpar schwarz kallstrom larsson shaaban bendtner jensen norgaard odegaard lydersen jonsson runarsson szczesny fabianski kiwior rosicky cech arshavin zinchenko mkhitaryan hleb luzhny stepanovs suker eduardo kolasinac sokratis mavropanos"],
 /* 8 */ ["Назови игрока сборной Шотландии, Уэльса, Ирландии или Северной Ирландии, игравшего за Арсенал","P:ramsey tierney oleary brady stapleton jennings ricepat nicholas mclintock graham hartson quinn devine mcgoldrick nelsons neill morrow bwilson young ure james logie wood kelsey dickov"],
 /* 9 */ ["Назови игрока сборной Англии, который когда-либо играл за Арсенал","P:adams seaman wright saka rice cole campbell walcott wilshere dixon winterburn keown bould parlour platt merson smith thomas rocastle sansom anderson rix woodcock ball kennedy radford george storey hapgood bastin drake mercer hulme jack baker eastham upson jeffers bentley gibbs jenkinson oxlade welbeck sterling white ramsdale smithrowe lewisskelly madueke eze hollins talbot sunderland kidd richardson marwood"],
@@ -813,15 +821,15 @@ const QS=[
 /* 13 */ ["Назови игрока стартового состава Арсенала в победных финалах Кубка Англии 1998, 2002 или 2003","P:henry vieira bergkamp seaman adams pires overmars anelka petit ljungberg parlour campbell cole lauren dixon winterburn keown wiltord gilberto luzhny wreh"],
 /* 14 */ ["Назови игрока стартового состава Арсенала в победных финалах Кубка Англии 2014, 2015, 2017 или 2020","P:aubameyang sanchez ozil ramsey cazorla giroud mertesacker koscielny walcott arteta podolski xhaka bellerin monreal fabianski szczesny ospina martinez sagna gibbs coquelin welbeck oxlade holding luiz tierney ceballos maitland pepe lacazette"],
 /* 15 */ ["Назови игрока, забивавшего за Арсенал в финале Кубка Англии, Кубка лиги или еврокубка (до 2025 года)","P:aubameyang:55 ramsey:40 sanchez:32 campbell:30 vanpersie:25 walcott:22 pires:18 ljungberg:18 overmars:18 cazorla:18 anelka:14 parlour:14 giroud:14 mertesacker:14 koscielny:14 wright:14 iwobi:14 smith:12 merson:8 nicholas:8 hartson:5 george:3 linighan:2 talbot:2 stapleton:2 sunderland:2 hayes:2 morrow:2 kennedy:2 radford:2 kelly:1 sammels:1 gould:1 lewisreg:1 drake:1 lambert:1 james:1"],
-/* 16 */ ["Назови игрока, который играл и за Арсенал, и за Челси","P:cole giroud fabregas cech luiz willian gallas petit havertz jorginho kepa madueke sterling anelka diarra aubameyang graham hollins baldwin lawton"],
+/* 16 */ ["Назови игрока, который играл и за Арсенал, и за Челси","P:cole giroud fabregas cech luiz willian gallas petit havertz jorginho kepa madueke sterling anelka diarra aubameyang graham hollins baldwin lawton benayoun docherty hudson pates"],
 /* 17 */ ["Назови игрока, который играл и за Арсенал, и за Манчестер Сити или Манчестер Юнайтед","P:vanpersie sanchez mkhitaryan welbeck silvestre stapleton anderson ure herd rimmer kidd graham adebayor toure nasri clichy sagna seaman zinchenko jesus sterling vieira anelka silvinho dickov quinn"],
-/* 18 */ ["Назови игрока, который играл и за Арсенал, и за Ливерпуль или Тоттенхэм","P:campbell adebayor gallas jennings toure oxlade anelka sterling pennant kennedy thomas benayoun carter young robertson jenkins brownl ricketts"],
+/* 18 */ ["Назови игрока, который играл и за Арсенал, и за Ливерпуль или Тоттенхэм","P:campbell adebayor gallas jennings toure oxlade anelka sterling pennant kennedy thomas benayoun carter young robertson jenkins brownl ricketts bentley"],
 /* 19 */ ["Назови игрока, который играл и за Арсенал, и за «Барселону» или «Реал Мадрид»","P:henry fabregas ozil overmars petit hleb song vermaelen aubameyang vanbronckhorst bellerin sanchez silvinho szczesny dsuarez anelka baptista ceballos odegaard reyes diarra kepa suker"],
-/* 20 */ ["Назови игрока, который играл и за Арсенал, и за «Ювентус», «Милан» или «Интер»","P:henry vieira bergkamp kanu ramsey giroud szczesny sanchez mkhitaryan flamini senderos podolski cedric lichtsteiner bendtner brady platt"],
+/* 20 */ ["Назови игрока, который играл и за Арсенал, и за «Ювентус», «Милан», «Интер», «Рому» или «Наполи»","P:henry vieira bergkamp kanu ramsey giroud szczesny sanchez mkhitaryan flamini senderos podolski cedric lichtsteiner bendtner brady platt cole gervinho calafiori jorginho ospina"],
 /* 21 */ ["Назови игрока, забивавшего за Арсенал в АПЛ при Арсене Венгере","P:henry vanpersie bergkamp pires wright anelka overmars kanu wiltord ljungberg vieira petit parlour adams keown gilberto edu reyes campbell toure lauren cole fabregas hleb adebayor walcott rosicky eduardo bendtner arshavin nasri vermaelen gallas song diaby flamini ramsey wilshere sagna koscielny mertesacker giroud podolski cazorla ozil sanchez oxlade welbeck gibbs monreal bellerin iwobi lacazette aubameyang xhaka mustafi mkhitaryan merson platt wreh silvinho suker winterburn dixon"],
 /* 22 */ ["Назови игрока, забивавшего за Арсенал в АПЛ при Микеле Артете (сезоны 2019/20–2024/25)","P:saka martinelli odegaard havertz trossard jesus rice gabriel saliba white nketiah lacazette aubameyang smithrowe pepe partey xhaka merino calafiori nwaneri lewisskelly nelson willian ozil"],
 /* 23 */ ["Назови игрока, перешедшего из Арсенала напрямую в другой клуб АПЛ (2000–2025, без аренд)","P:cole adebayor toure nasri clichy sagna vanpersie sanchez giroud oxlade walcott wilshere ramsdale smithrowe nketiah iwobi chambers martinez leno willock gibbs upson bentley senderos fabianski seaman pennant welbeck holding jeffers hoyte taylor rwright kanu lauren chamakh"],
-/* 24 */ ["Назови игрока Арсенала, игравшего под номером 7 (с 2000), 8 (с 1993), 10 (с 1995) или 14 (с 1999)","P:henry bergkamp saka odegaard pires rosicky sanchez mkhitaryan wright ljungberg nasri arteta ramsey ceballos gallas vanpersie wilshere ozil smithrowe eze walcott aubameyang nketiah gyokeres"],
+/* 24 */ ["Назови игрока Арсенала, игравшего под номером 7 (с 2000), 8 (с 1993), 9 (с 1993), 10 (с 1995) или 14 (с 1999)","P:henry bergkamp saka odegaard pires rosicky sanchez mkhitaryan wright ljungberg nasri arteta ramsey ceballos gallas vanpersie wilshere ozil smithrowe eze walcott aubameyang nketiah gyokeres smith merson anelka suker jeffers reyes baptista eduardo park podolski perez lacazette jesus kcampbell"],
 /* 25 */ ["Назови игрока, игравшего за Арсенал при Джордже Грэме (1986–1995)","P:adams wright seaman dixon winterburn bould merson smith thomas rocastle oleary lukic davis richardson groves hayes marwood limpar kcampbell linighan keown jensen morrow selley parlour hillier sansom nicholas quinn caesar hartson schwarz dickov helder kiwomya anderson rix williams carter pates mcgoldrick miller bartram lydersen"],
 /* 26 */ ["Назови игрока, игравшего за Арсенал при Унаи Эмери (2018–2019)","P:aubameyang lacazette ozil xhaka torreira guendouzi ramsey leno cech bellerin sokratis mustafi koscielny holding monreal kolasinac lichtsteiner maitland jenkinson mavropanos elneny mkhitaryan iwobi welbeck smithrowe nketiah willock saka martinez pepe ceballos tierney luiz martinelli chambers nelson"],
 /* 27 */ ["Назови игрока, сыгравшего за Арсенал в АПЛ в чемпионском сезоне 1997/98, 2001/02 или 2003/04","P:henry vieira bergkamp pires campbell lehmann cole ljungberg gilberto toure lauren parlour edu reyes kanu wiltord keown cygan clichy aliadiere bentley hoyte seaman dixon winterburn adams bould petit overmars wright anelka platt manninger grimandi garde hughes upson wreh boamorte vanbronckhorst luzhny taylor rwright jeffers stepanovs"],
@@ -888,7 +896,17 @@ const QS=[
 /* 88 */ ["Назови игрока, сыгравшего за Арсенал в сезоне 2001/02 — сезоне «золотого дубля»","P:henry vieira bergkamp pires ljungberg seaman taylor rwright lauren campbell adams keown cole luzhny upson stepanovs grimandi parlour edu vanbronckhorst wiltord kanu jeffers dixon inamoto"],
 /* 89 */ ["Назови игрока, сыгравшего за Арсенал в 1970-е годы","P:brady jennings ricepat mclintock bwilson mcnab simpson storey kelly armstrong george radford kennedy graham sammels ball stapleton sunderland talbot rix young oleary nelsons rimmer howard ross gatting price macdonald hudson kidd devine vaessen hollins"],
 /* 90 */ ["Назови игрока, сыгравшего за Арсенал в 1980-е годы","P:adams rocastle thomas oleary brady jennings sansom woodcock nicholas rix talbot sunderland stapleton devine hollins mcdermott meade lchapman robson caton mariner allinson williams davis anderson quinn hayes groves caesar merson smith marwood richardson dixon winterburn bould lukic jonsson pnicholas hawley wood young price"],
-/* 91 */ ["Назови игрока, сыгравшего за Арсенал до 1939 года","P:bastin drake james hapgood buchan parker hulme jack lambert bowden moss kirchen bjohn copping male roberts joy crayston swindin dcompton lcompton brain scott lewisreg shaw whittaker"]
+/* 91 */ ["Назови игрока, сыгравшего за Арсенал до 1939 года","P:bastin drake james hapgood buchan parker hulme jack lambert bowden moss kirchen bjohn copping male roberts joy crayston swindin dcompton lcompton brain scott lewisreg shaw whittaker"],
+/* 92 */ ["Назови клубного капитана Арсенала с 1925 года","P:adams:60 vieira:50 henry:45 odegaard:45 fabregas:35 arteta:30 mclintock:22 vanpersie:28 mertesacker:20 koscielny:18 aubameyang:18 xhaka:15 gallas:15 vermaelen:12 lacazette:12 mercer:10 oleary:8 hapgood:8 ball:8 ricepat:6 james:6 sansom:5 rix:4 buchan:4 parker:3 neill:3 eastham:3 howe:2 mcnab:2 kelly:2 male:2 logie:2 barnes:2 roper:1 holton:1 goring:1 bowen:1 vgroves:1 blyth:1 cjones:1 devans:1"],
+/* 93 */ ["Назови игрока, сыгравшего за Арсенал 300 и более официальных матчей","P:adams:40 henry:40 oleary:20 dixon:25 winterburn:20 seaman:30 bergkamp:35 vieira:35 saka:30 walcott:20 parlour:20 ljungberg:18 ramsey:18 keown:18 bould:12 merson:15 fabregas:25 koscielny:12 toure:12 smith:10 rix:6 davis:6 sansom:6 brady:8 ricepat:5 storey:4 radford:5 simpson:3 armstrong:4 mclintock:6 bwilson:4 jennings:6 talbot:3 stapleton:4 nelsons:2 mcnab:2 graham:5 bastin:4 hapgood:3 hulme:2 bjohn:1 roberts:1 male:1 logie:1 roper:1 kelsey:2 alfbaker:1 blyth:1 shaw:1 sands:1 mceachrane:1 ashcroft:1"],
+/* 94 */ ["Назови игрока, забившего за Арсенал 100 и более голов в официальных матчах","P:henry:60 wright:40 vanpersie:25 bergkamp:25 giroud:15 walcott:12 smith:6 bastin:5 drake:5 radford:3 stapleton:2 brain:1 lishman:1 hulme:1 jack:2 lewisreg:1 lambert:1 herd:1 baker:1"],
+/* 95 */ ["Назови игрока, делавшего хет-трик за Арсенал в АПЛ (до конца 2025 года)","P:henry:50 vanpersie:20 wright:20 walcott:10 adebayor:8 arshavin:10 bergkamp:8 aubameyang:6 giroud:6 sanchez:6 pires:4 ljungberg:3 cazorla:3 ramsey:3 kanu:3 overmars:3 anelka:3 wiltord:2 nketiah:3 eze:4 kcampbell:1 parlour:1 pennant:1"],
+/* 96 */ ["Назови игрока не с Британских островов (не из Англии, Шотландии, Уэльса и Ирландии), сыгравшего за Арсенал 200 и более официальных матчей","P:henry:40 bergkamp:30 vieira:30 pires:15 fabregas:15 vanpersie:15 odegaard:15 ljungberg:10 toure:8 gilberto:8 koscielny:8 ozil:8 xhaka:8 gabriel:8 martinelli:6 giroud:6 lauren:4 lehmann:4 clichy:4 sagna:4 mertesacker:4 lacazette:4 bellerin:3 monreal:3 rosicky:3 flamini:2 eboue:2 song:2"],
+/* 97 */ ["Назови игрока Арсенала, ставшего потом главным тренером (любой клуб или сборная, исполняющие обязанности тоже считаются)","P:arteta:50 vieira:25 henry:25 graham:15 adams:10 fabregas:8 vanpersie:8 ljungberg:6 vanbronckhorst:5 campbell:4 toure:3 oleary:4 brady:3 merson:3 neill:3 howe:2 mclintock:2 mercer:2 ball:2 ricepat:2 platt:2 garde:2 ramsey:2 anelka:1 quinn:1 rix:1 stapleton:1 macdonald:1 hollins:1 talbot:1 anderson:1 drake:1 hapgood:1 swindin:1 whittaker:1 crayston:1 bloomfield:1 bowen:1 eastham:1 parker:1 jack:1 shaw:1 diawara:1"],
+/* 98 */ ["Назови игрока, которого Арсенал подписал из клуба Франции (включая «Монако»)","P:petit anelka wiltord pires grimandi garde wreh diawara grondin cygan clichy diaby sagna flamini nasri adebayor song gervinho koscielny chamakh giroud sanogo lacazette pepe saliba gabriel guendouzi park ospina traore coquelin"],
+/* 99 */ ["Назови игрока, которого Арсенал подписал из клуба Германии, Нидерландов, Бельгии или Португалии","P:mertesacker podolski lehmann rosicky hleb aubameyang sokratis leno xhaka kolasinac hincapie gnabry eisfeld malz mendez overmars vanpersie vermaelen timber helder eboue lokonga boamorte tavares fvieira gyokeres"],
+/* 100 */ ["Назови игрока, которого Арсенал подписал из клуба Испании или Италии","P:reyes lauren almunia fabregas bellerin merida cazorla monreal squillaci mustafi ozil ceballos sanchez dsuarez perez partey odegaard merino zubimendi mosquera suker vieira henry kanu bergkamp torreira kiwior calafiori lichtsteiner mannone platt baker"],
+/* 101 */ ["Назови игрока стартового состава Арсенала в еврокубковом финале 1994, 1995, 2000, 2006 или 2019 года","P:seaman dixon adams bould winterburn selley morrow davis merson kcampbell smith linighan keown schwarz parlour hartson wright silvinho vieira petit overmars bergkamp henry lehmann eboue toure campbell cole hleb gilberto fabregas pires ljungberg cech maitland sokratis koscielny monreal kolasinac torreira xhaka ozil lacazette aubameyang"]
 ];
 const LETTERS=["M","S","B","H","C","W","R","L","G","AD","KP","TUV","EFYZ","JNO"];
 
@@ -922,7 +940,7 @@ function mkEntry(d,al,w,extraWords){
 }
 const PL={},CL={},ST={};
 P_RAW.split("\n").forEach(l=>{const [k,ru,lat,al,f,t]=l.split("|");const lt=lat.replace("*","");const sur=lat.split("*")[1]||lat;
- PL[k]={ru,lat:lt,sur,al:al?al.split(","):[],f:+f||1,m:t==="m"}});
+ PL[k]={ru,lat:lt,sur,al:al?al.split(","):[],f:+f||1,m:t==="m",n:t==="n"}});
 C_RAW.split("\n").forEach(l=>{const [k,ru,al,f]=l.split("|");CL[k]={ru,al:al?al.split(","):[],f:+f||1}});
 S_RAW.split("\n").forEach(l=>{const [k,ru,al,f]=l.split("|");ST[k]={ru,al:al?al.split(","):[],f:+f||1}});
 const pEntry=(k,w)=>{const p=PL[k];if(!p)throw new Error("player "+k);return Object.assign(mkEntry(p.ru,p.al,w||p.f,p.ru[0]==="!"?[p.lat]:[p.lat,p.sur]),{key:"p:"+k})};
@@ -933,7 +951,7 @@ const ALLQ=QS.map(q=>({t:q[0],spec:q[1]}));
 LETTERS.forEach(L=>ALLQ.push({t:`Назови игрока Арсенала любой эпохи, чья фамилия в оригинальном написании начинается на латинскую ${L.split("").map(x=>"«"+x+"»").join(", ").replace(/, ([^,]*)$/," или $1")}`,spec:"L:"+L,letter:L}));
 function buildList(q){
  const s=q.spec;
- if(s.startsWith("L:")){const L=s.slice(2).toLowerCase();return Object.keys(PL).filter(k=>!PL[k].m&&L.includes(base(PL[k].sur)[0])).map(k=>pEntry(k))}
+ if(s.startsWith("L:")){const L=s.slice(2).toLowerCase();return Object.keys(PL).filter(k=>!PL[k].m&&!(PL[k].n&&L==="m")&&L.includes(base(PL[k].sur)[0])).map(k=>pEntry(k))}
  const tag=s.slice(0,2),body=s.slice(2);
  if(tag==="P:"||tag==="C:"||tag==="S:"||tag==="Y:")return body.trim().split(/\s+/).map(t=>{const [k,w]=t.split(":");
   if(tag==="P:")return pEntry(k,w);if(tag==="C:")return cEntry(CL,k,w,"c:");if(tag==="S:")return cEntry(ST,k,w,"s:");
@@ -943,7 +961,8 @@ function buildList(q){
 /* порядок дней: игроки, буквы, клубы/сезоны/стадионы вперемешку */
 const PLAYERS=[1,9,2,12,16,21,10,3,29,19,13,91,30,5,17,27,6,24,8,89,22,14,20,11,4,15,25,33,90,7,18,26,32,31,23,28,82,34,86,35,87,36,37,88,38,39];
 const LET=LETTERS.map((L,i)=>200+i);
-const SEAS=[53,49,52,43,44,48,56,67,45,58,60,61,63,66,47,50,51,54,55,57,59,62,64,65,46,83,84,85];
+/* часть сезонных вопросов заменена новыми (92–101); первый элемент (53) не трогать — день 1 уже сыгран */
+const SEAS=[53,49,52,43,97,93,56,67,45,58,60,61,63,98,92,95,51,99,55,94,59,101,64,100,46,83,96,85];
 const STAD=[70,68,74,71,69,72,73];
 const OTH=[40,75,81,76,41,79,42,77,80,78];
 const MIX=[];{let a=0,b=0,c=0;while(MIX.length<45){if(a<OTH.length&&MIX.length%5===0)MIX.push(OTH[a++]);else if(c<STAD.length&&MIX.length%6===3)MIX.push(STAD[c++]);else if(b<SEAS.length)MIX.push(SEAS[b++]);else if(a<OTH.length)MIX.push(OTH[a++]);else MIX.push(STAD[c++])}}
