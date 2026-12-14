@@ -1012,13 +1012,16 @@ function rawList(d,q){
  const sh=stats(d,q).map(x=>x.s),mx=Math.max(...sh),mn=Math.min(...sh),pmx=points(mx),lr=Math.log10(mx/mn);
  return sh.map(x=>lr<1e-9?points(x):Math.max(5,Math.min(100,Math.round(pmx+(95-pmx)*Math.log10(mx/x)/lr))));
 }
-/* очки как в Криллионе: Канониллион (100) — один, самый редкий ответ вопроса;
+/* очки как в Криллионе: Канониллион (100) — один ответ на вопрос, выбран вручную как самый неочевидный;
    остальные от частых к редким делятся на 4 равные части — 10 / 30 / 60 / 85
    (при равной популярности раньше идёт тот, кто выше в списке) */
+const KANON={"1": "Джастин Хойт", "40": "Олдем", "200": "Штефан Мальц", "9": "Брайан Марвуд", "53": "Вулверхэмптон", "2": "Реми Гард", "12": "Стив Бертеншоу", "16": "Колин Пейтс", "201": "Перси Сэндс", "21": "Кристофер Рех", "70": "Лофтус Роуд", "52": "Дерби Каунти", "10": "Джордж Истэм", "49": "Барнсли", "3": "Альберто Мендес", "29": "Маруан Шамах", "43": "Миллуолл", "97": "Каба Диавара", "19": "Денис Суарес", "75": "Кардифф", "202": "Дэйв Боуэн", "13": "Кристофер Рех", "68": "Оуквелл", "81": "1930", "30": "Микаэль Сильвестр", "93": "Джимми Эшкрофт", "203": "Ли Харпер", "91": "Джо Шоу", "5": "Хуан", "45": "Олдем", "27": "Ричард Райт", "56": "Уиган", "204": "Джейсон Кроу", "17": "Иэн Юр", "67": "Ипсвич", "6": "Квинси Овусу-Абейе", "58": "Вулверхэмптон", "205": "Санчес Уотт", "24": "Пак Чу Ён", "76": "Тун", "60": "Норвич", "8": "Джордж Вуд", "89": "Пол Вассен", "206": "Ронни Рук", "22": "Виллиан", "63": "Норвич", "98": "Давид Гронден", "14": "Лукаш Фабьяньский", "61": "Хаддерсфилд", "20": "Штефан Лихтштайнер", "11": "Алан Миллер", "74": "Портман Роуд", "92": "Деннис Эванс", "4": "Томас Айсфельд", "41": "Брэдфорд", "207": "Пол Лидерсен", "15": "Бобби Гулд", "51": "Уотфорд", "79": "Лаваль", "33": "Арман Траоре", "95": "Джермейн Пеннант", "208": "Джулиан Грей", "25": "Винс Бартрам", "90": "Сигурдур Йонссон", "55": "Вест Бромвич", "18": "Роан Рикеттс", "99": "Гленн Хелдер", "209": "Мартин Анга", "7": "Рами Шаабан", "71": "Джей-Джей-Би Стэдиум", "26": "Константинос Мавропанос", "94": "Даг Лишман", "210": "Дэнни Карбассиун", "32": "Филипп Сендерос", "42": "Блэкпул", "59": "Кардифф", "31": "Крис Киуомья", "23": "Стюарт Тейлор", "211": "Стафис Тавларидис", "28": "Паоло Верначча", "69": "Рибок Стэдиум", "64": "Вест Бромвич", "82": "Рунар Алекс Рунарссон", "101": "Иэн Селли", "34": "Ким Чельстрём", "86": "Пабло Мари", "100": "Джо Бейкер", "46": "Суиндон", "35": "Джоэл Кэмпбелл", "77": "Стевнет", "212": "Нико Йеннарис", "87": "Лукас Перес", "72": "Хоторнс", "80": "Нью-Инглэнд Революшн", "37": "Маркиньос", "83": "Бернли", "213": "Огужан Озьякуп", "36": "Мэтью Райан", "88": "Дзюнъити Инамото", "73": "Кэрроу Роуд", "39": "Рахим Стерлинг", "96": "Алекс Сонг", "85": "Уотфорд", "38": "Фабио Виейра", "78": "Азербайджан"};
 function ptsList(d,q){
  const k=d+"-"+q;if(PTS[k])return PTS[k];
  const st=stats(d,q),n=st.length,ord=st.slice().sort((a,b)=>b.s-a.s||a.k-b.k),P=new Array(n);
- ord.forEach((x,r)=>{P[x.k]=r===n-1?100:TIERS[Math.min(3,Math.floor(r*4/(n-1)))].pts});
+ const kn=KANON[PLAN[d-1][q]];let ki=ord.findIndex(x=>x.d===kn);if(ki<0)ki=n-1;
+ const kx=ord.splice(ki,1)[0];P[kx.k]=100;
+ ord.forEach((x,r)=>{P[x.k]=TIERS[Math.min(3,Math.floor(r*4/(n-1)))].pts});
  return PTS[k]=P;
 }
 const ptsOf=(d,q,a)=>{if(!Number.isInteger(a)||a<0)return 0;const P=ptsList(d,q);return a<P.length?P[a]:0};
@@ -1325,12 +1328,12 @@ function afterReveal(){const d=cur.d;if(S.days[d].done){cur=null;scene.reset();r
 const pct=s=>{const v=s*100;return(v<1?v.toFixed(1):Math.round(v))+"%"};
 function dotsHTML(d,qc){const D=DY(d)||{a:[],p:[]};let h="";for(let q=0;q<NQ;q++){let st="";if(q<D.a.length)st=D.a[q]===-1?"background:#2a2a2a":"background:"+TIERS[tierOf(D.p[q])].hex;h+=`<i style="${st}" class="${q===qc?"cur":""}"></i>`}return `<div class="dots" aria-hidden="true">${h}</div>`}
 function allHTML(d,q,mine){
- const P=ptsList(d,q),st=stats(d,q).sort((a,b)=>b.s-a.s||P[a.k]-P[b.k]);
+ const P=ptsList(d,q),st=stats(d,q).sort((a,b)=>P[a.k]-P[b.k]||b.s-a.s||a.k-b.k);
  const li=x=>`<li class="${x.k===mine?"me":""}" style="border-left-color:${TIERS[tierOf(P[x.k])].hex}">${esc(x.d)}<b>${P[x.k]}</b></li>`;
  return `<details class="allv"><summary>Все ответы · ${st.length} <small>от частых к редким →</small></summary><ol>${st.map(li).join("")}</ol></details>`;
 }
 function revealHTML(d,q,mine){
- const st=stats(d,q).sort((a,b)=>b.s-a.s),top=st.slice(0,5),rare=st.slice(5).slice(-4).reverse();
+ const P=ptsList(d,q),st=stats(d,q).sort((a,b)=>P[a.k]-P[b.k]||b.s-a.s||a.k-b.k),top=st.slice(0,5),rare=st.slice(5).slice(-4).reverse();
  const row=x=>`<div class="bar2${x.k===mine?" me":""}"><em>${esc(x.d)}</em><b style="width:${Math.max(2,Math.round(x.s/top[0].s*100))}%"></b><small>${pct(x.s)}</small></div>`;
  return `<div class="list"><h3>Чаще всего называют</h3>${top.map(row).join("")}${rare.length?`<h3>Редкие ответы</h3>${rare.map(row).join("")}`:""}${allHTML(d,q,mine)}</div>`;
 }
@@ -1477,7 +1480,7 @@ function renderLgAns(d){
 }
 function renderAll(){renderCard();renderDays();renderLeague()}
 renderAll();
-window.__kanon={rawList,PLAN,ans,findAns,qobj,ALLQ,PL,stats,points,ptsOf,ptsList,NDAYS,NQ};
+window.__kanon={KANON,rawList,PLAN,ans,findAns,qobj,ALLQ,PL,stats,points,ptsOf,ptsList,NDAYS,NQ};
 }
 </script>
 <script type="module">
