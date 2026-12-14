@@ -996,7 +996,9 @@ function findAns(list,input){
 }
 
 /* ---------- очки ---------- */
-const TIERS=[{n:"Пенальти",min:0,hex:"#9aa3b5",e:"⬜"},{n:"Гол с игры",min:35,hex:"#3fae4f",e:"🟩"},{n:"В девятку",min:55,hex:"#4fa3ff",e:"🟦"},{n:"Ножницы",min:75,hex:"#ff8a1f",e:"🟧"},{n:"Канониллион",min:90,hex:"#ffd23f",e:"🟨"}];
+/* фиксированные очки за уровень (как в Криллионе); raw — порог «сырой» редкости ответа */
+const TIERS=[{n:"Пенальти",pts:10,raw:0,min:0,hex:"#9aa3b5",e:"⬜"},{n:"Гол с игры",pts:30,raw:35,min:30,hex:"#3fae4f",e:"🟩"},{n:"В девятку",pts:60,raw:55,min:60,hex:"#4fa3ff",e:"🟦"},{n:"Ножницы",pts:85,raw:75,min:85,hex:"#ff8a1f",e:"🟧"},{n:"Канониллион",pts:100,raw:90,min:100,hex:"#ffd23f",e:"🟨"}];
+const rawTier=v=>{let t=0;TIERS.forEach((x,i)=>{if(v>=x.raw)t=i});return t};
 const tierOf=p=>{let t=0;TIERS.forEach((x,i)=>{if(p>=x.min)t=i});return t};
 const points=s=>Math.max(5,Math.min(100,Math.round(100-30*Math.log10(Math.max(s,1e-6)*1000))));
 let cnt={};
@@ -1005,11 +1007,15 @@ let cnt={};
 function stats(d,q){const L=ans(d,q),W=L.reduce((x,a)=>x+a.w,0);return L.map((a,i)=>({k:i,d:a.d,s:a.w/W}))}
 function shareOf(d,q,a){return Number.isInteger(a)&&a>=0?stats(d,q)[a].s:0}
 const PTS={};
+/* «сырая» редкость: самый популярный ответ — как раньше, самые редкие — 95 */
+function rawList(d,q){
+ const sh=stats(d,q).map(x=>x.s),mx=Math.max(...sh),mn=Math.min(...sh),pmx=points(mx),lr=Math.log10(mx/mn);
+ return sh.map(x=>lr<1e-9?points(x):Math.max(5,Math.min(100,Math.round(pmx+(95-pmx)*Math.log10(mx/x)/lr))));
+}
+/* очки как в Криллионе: внутри одного уровня редкости — одинаково, Канониллион — 100 */
 function ptsList(d,q){
  const k=d+"-"+q;if(PTS[k])return PTS[k];
- const sh=stats(d,q).map(x=>x.s),mx=Math.max(...sh),mn=Math.min(...sh),pmx=points(mx),lr=Math.log10(mx/mn);
- /* самый популярный ответ — как раньше, самые редкие в вопросе — 95 («Канониллион») */
- return PTS[k]=sh.map(x=>lr<1e-9?points(x):Math.max(5,Math.min(100,Math.round(pmx+(95-pmx)*Math.log10(mx/x)/lr))));
+ return PTS[k]=rawList(d,q).map(v=>TIERS[rawTier(v)].pts);
 }
 const ptsOf=(d,q,a)=>{if(!Number.isInteger(a)||a<0)return 0;const P=ptsList(d,q);return a<P.length?P[a]:0};
 /* пересчитать очки дня по ответам */
@@ -1027,6 +1033,7 @@ const fmtD=d=>{const x=new Date(START);x.setDate(x.getDate()+d-1);return x.toLoc
 let S={nick:"",league:"",lname:"",days:{}};
 try{const r=JSON.parse(localStorage.getItem("kanon3")||"null");if(r&&r.days)S=Object.assign(S,r)}catch(e){}
 for(const k in S.days){if(+k>=1&&+k<=NDAYS)rescore(k,S.days[k]);else delete S.days[k]}
+try{localStorage.setItem("kanon3",JSON.stringify(S))}catch(e){}
 function store(){try{localStorage.setItem("kanon3",JSON.stringify(S))}catch(e){}push()}
 const DY=d=>S.days[d];
 let sel=openMax(),cur=null,timerId=0;
@@ -1466,7 +1473,7 @@ function renderLgAns(d){
 }
 function renderAll(){renderCard();renderDays();renderLeague()}
 renderAll();
-window.__kanon={PLAN,ans,findAns,qobj,ALLQ,PL,stats,points,ptsOf,ptsList,NDAYS,NQ};
+window.__kanon={rawList,PLAN,ans,findAns,qobj,ALLQ,PL,stats,points,ptsOf,ptsList,NDAYS,NQ};
 }
 </script>
 <script type="module">
