@@ -1180,10 +1180,12 @@ const scene=(()=>{
  for(let x=0;x<W;x+=2){for(let y=edge(x)+2;y<19;y+=3)CROWD.push({x,y,c:CP[(rnd()*CP.length)|0],p:rnd()*6});for(let y=28;y<39;y+=3)CROWD.push({x,y,c:CP[(rnd()*CP.length)|0],p:rnd()*6})}
  let zoom=1,zx=96,zy=34,sv=0,pendS=null,sbT=0,ptsT=0;
  let A=null,parts=[],netAmp=0,netX=96,netY=34,flashA=0,flashC="#fff",shake=0,excite=0,trail=[],score=0;
- const ball={x:96,y:79,gold:false},kp={x:96,y:31,rot:0},st={x:80,y:99,flip:false,kick:false};let can=null;
+ const ball={x:96,y:79,gold:false},kp={x:96,y:31,rot:0},st={x:83,y:97,flip:false,kick:false};let can=null;
  const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
+ function sprS(m,cols,x,y,flipY,sc){const h=m.length,w=m[0].length,dw=Math.round(w*sc),dh=Math.round(h*sc),X=Math.round(x),Y=Math.round(y);
+  for(let dy=0;dy<dh;dy++){const r=Math.min(h-1,Math.floor(dy/sc)),row=m[flipY?h-1-r:r];for(let dx=0;dx<dw;dx++){const ch=row[Math.min(w-1,Math.floor(dx/sc))];if(ch===".")continue;g.fillStyle=cols[ch];g.fillRect(X+dx,Y+dy,1,1)}}}
  function spr(m,cols,x,y,rot,flipY,sc){sc=sc||1;const h=m.length,w=m[0].length;for(let r=0;r<h;r++)for(let c=0;c<w;c++){const ch=m[r][c];if(ch===".")continue;let px=c,py=r;if(rot===1){px=h-1-r;py=c}else if(rot===-1){px=r;py=w-1-c}if(flipY)py=(rot?w:h)-1-py;g.fillStyle=cols[ch];g.fillRect(Math.round(x)+px*sc,Math.round(y)+py*sc,sc,sc)}}
- function reset(){zoom=1;A=null;ball.x=96;ball.y=79;ball.gold=false;kp.x=96;kp.y=31;kp.rot=0;st.x=80;st.y=99;st.flip=false;st.kick=false;can=null;trail=[]}
+ function reset(){zoom=1;A=null;ball.x=96;ball.y=79;ball.gold=false;kp.x=96;kp.y=31;kp.rot=0;st.x=83;st.y=97;st.flip=false;st.kick=false;can=null;trail=[]}
  function drawBall(){if(A&&A.T&&A.T.cannon&&!A.launched)return;const gy=A&&A.launched?Math.max(44,ball.y):ball.y+1;R(ball.x-2,gy+(ball.y>62?3:1),ball.y>62?5:3,1,"rgba(0,0,0,.35)");
   const bc=ball.gold?"#ffd23f":"#ffffff",dk=ball.gold?"#b88a12":"#555";
   if(ball.y>62){R(ball.x-1,ball.y-2,3,1,bc);R(ball.x-2,ball.y-1,5,3,bc);R(ball.x-1,ball.y+2,3,1,bc);R(ball.x,ball.y,1,1,dk);R(ball.x-1,ball.y-1,1,1,dk);R(ball.x+1,ball.y+1,1,1,dk)}
@@ -1242,8 +1244,8 @@ const scene=(()=>{
   const t=now-A.t0,T=A.T;
   if(t<A.run){const u=t/A.run;
    if(A.k==="goal"&&T.cannon){can.x=-20+Math.min(1,u/.75)*46;can.rec=0;const m=muzzle();ball.x=m[0];ball.y=m[1];A.start=m}
-   else if(A.k==="goal"&&T.bike){st.x=96;st.y=101-u*15;st.flip=u>.55;ball.x=96;ball.y=79-u*17;A.start=[96,ball.y]}
-   else{st.x=80+u*9;st.y=99-u*3;st.kick=((t/90)|0)%2===1}
+   else if(A.k==="goal"&&T.bike){st.x=96;st.y=99-u*12;st.flip=u>.55;ball.x=96;ball.y=79-u*13;A.start=[96,ball.y]}
+   else{st.x=83+u*7;st.y=97-u*2;st.kick=((t/90)|0)%2===1}
    return}
   if(!A.launched){A.launched=true;st.kick=true;SFX.kick();if(A.k==="save")setTimeout(SFX.miss,A.T.fl*.8);if(A.k==="goal"&&T.cannon){const m=muzzle();smoke(m[0],m[1],30);burst(m[0],m[1],18,["#fff2a8","#ffd23f","#ff8a1f"]);shake=2;flashA=.25;flashC="#fff"}}
   if(can&&A.launched){const tf0=t-A.run;can.rec=tf0<50?tf0/50*4:4*Math.exp(-(tf0-50)/260)}
@@ -1261,7 +1263,7 @@ const scene=(()=>{
   }
   if(A.k==="goal"&&u>=1){
    if(!A.impact){A.impact=true;const tr=A.tier;SFX.goal(tr);netAmp=[4,5,6,7,9][tr];netX=tg[0];netY=tg[1];confetti([0,25,70,120,240][tr]);shake=[0,0,1,2,4][tr];flashA=[0,.15,.3,.5,.85][tr];flashC=tr===4?"#ffd23f":"#ffffff";excite=1;
-    say(tr===4?"ГОЛ ВЕКА!":tr===3?"ГОООЛ!":"ГОЛ!",TIERS[tr].n,"t"+tr,A.pts);zoom=[1.2,1.25,1.3,1.35,1.4][tr];zx=tg[0];zy=tg[1];
+    say(tr===4?"ГОЛ ВЕКА!":tr===3?"ГОООЛ!":"ГОЛ!",TIERS[tr].n,"t"+tr,A.pts);zoom=[1.13,1.17,1.2,1.23,1.27][tr];zx=tg[0];zy=tg[1];
     if(pendS!=null){showScore(pendS,true);pendS=null}if(tr===4)burst(tg[0],tg[1],60,["#ffd23f","#ffffff","#db0007"])}
    if(ball.y<42)ball.y+=.12*f;
    if(A.tier>=2&&Math.random()<[0,0,.025,.05,.11][A.tier]*f)burst(14+Math.random()*164,4+Math.random()*16,18+A.tier*6,A.tier===4?["#ffd23f","#fff2a8","#ffffff"]:["#db0007","#ffffff","#f2c23a","#4fa3ff"]);
@@ -1307,7 +1309,7 @@ const scene=(()=>{
   trail.forEach((t,i)=>{g.globalAlpha=(i+1)/trail.length*.6;R(t[0]-1,t[1]-1,ball.gold?3:2,ball.gold?3:2,ball.gold?"#ffd23f":"#ffffff")});g.globalAlpha=1;
   const near=ball.y>58;if(!near)drawBall();
   R(64,22,2,22,"#ffffff");R(128,22,2,22,"#ffffff");R(64,22,66,2,"#ffffff");R(66,24,62,1,"#c9d3e6");
-  if(!(A&&A.k==="goal"&&A.T.cannon)){R(st.x-7,(st.flip?101:st.y)-1,15,2,"rgba(0,0,0,.28)");if(st.flip)spr(S1,SC,st.x-9,st.y-26,0,true,2);else spr(st.kick?S2:S1,SC,st.x-9,st.y-26,0,false,2)}
+  if(!(A&&A.k==="goal"&&A.T.cannon)){const PS=4/3;R(st.x-5,(st.flip?101:st.y)-1,11,2,"rgba(0,0,0,.28)");sprS(st.flip?S1:st.kick?S2:S1,SC,st.x-6,st.y-17,st.flip,PS)}
   if(can)drawCannon();
   if(near)drawBall();
   parts.forEach(p=>{g.globalAlpha=Math.min(1,p.l/400);const s=p.s||1;R(p.x,p.y,s,s,p.c)});g.globalAlpha=1;
