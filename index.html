@@ -1012,10 +1012,13 @@ function rawList(d,q){
  const sh=stats(d,q).map(x=>x.s),mx=Math.max(...sh),mn=Math.min(...sh),pmx=points(mx),lr=Math.log10(mx/mn);
  return sh.map(x=>lr<1e-9?points(x):Math.max(5,Math.min(100,Math.round(pmx+(95-pmx)*Math.log10(mx/x)/lr))));
 }
-/* очки как в Криллионе: внутри одного уровня редкости — одинаково, Канониллион — 100 */
+/* очки как в Криллионе: ответы вопроса от частых к редким делятся на 5 равных частей —
+   10 / 30 / 60 / 85 / 100 (при равной популярности раньше идёт тот, кто выше в списке) */
 function ptsList(d,q){
  const k=d+"-"+q;if(PTS[k])return PTS[k];
- return PTS[k]=rawList(d,q).map(v=>TIERS[rawTier(v)].pts);
+ const st=stats(d,q),n=st.length,ord=st.slice().sort((a,b)=>b.s-a.s||a.k-b.k),P=new Array(n);
+ ord.forEach((x,r)=>{P[x.k]=TIERS[Math.min(4,Math.floor(r*5/n))].pts});
+ return PTS[k]=P;
 }
 const ptsOf=(d,q,a)=>{if(!Number.isInteger(a)||a<0)return 0;const P=ptsList(d,q);return a<P.length?P[a]:0};
 /* пересчитать очки дня по ответам */
