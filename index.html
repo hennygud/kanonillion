@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Канониллион — Криллион про Арсенал</title>
+<meta name="description" content="Ежедневная викторина про Арсенал: 7 вопросов в день, чем реже правильный ответ — тем эффектнее гол. Лиги с друзьями.">
+<meta name="theme-color" content="#db0007">
+<link rel="preload" href="fonts/handjet-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fontfaces.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%23db0007%22/%3E%3Crect x=%224%22 y=%224%22 width=%2210%22 height=%223%22 fill=%22%23f2c23a%22/%3E%3Crect x=%222%22 y=%227%22 width=%227%22 height=%222%22 fill=%22%23f2c23a%22/%3E%3Crect x=%223%22 y=%2210%22 width=%223%22 height=%223%22 fill=%22%23000%22/%3E%3Crect x=%229%22 y=%2210%22 width=%223%22 height=%223%22 fill=%22%23000%22/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--red:#db0007;--red2:#8f0a0d;--navy:#0a1533;--navy2:#13265a;--navy3:#1c3473;--gold:#f2c23a;--paper:#f7f2e8;--ink:#15110f;--mute:#b9c6e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--navy);color:var(--paper);font:500 22px/1.3 Handjet,"Arial Narrow",sans-serif;letter-spacing:.02em;overflow-x:clip}
+b,strong,h1,h2,h3{font-weight:700}
+.px{font-family:Handjet,"Arial Narrow",sans-serif;font-weight:800;letter-spacing:.04em}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+.btn{cursor:pointer;border:0;background:var(--red);color:#fff;padding:12px 18px;min-height:46px;font:700 24px/1.1 Handjet,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.05em;box-shadow:inset -4px -4px 0 var(--red2),4px 4px 0 #000}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translate(2px,2px);box-shadow:inset -4px -4px 0 var(--red2),2px 2px 0 #000}
+.btn.alt{background:var(--paper);color:var(--ink);box-shadow:inset -4px -4px 0 #c9bfae,4px 4px 0 #000}
+.btn.gold{background:var(--gold);color:var(--ink);box-shadow:inset -4px -4px 0 #b88a12,4px 4px 0 #000}
+.btn.sm{padding:8px 12px;min-height:44px;font-size:20px}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);border-bottom:6px solid #000;box-shadow:0 6px 0 var(--red2) inset}
+.bar{display:flex;align-items:center;gap:14px;padding-block:14px;flex-wrap:wrap}
+.bar svg{width:64px;height:40px;flex:none}
+.top h1{flex:1 1 200px;font-size:clamp(34px,8vw,52px);line-height:1.15;color:#fff;text-shadow:3px 3px 0 #000}
+.chip{background:#000;color:var(--gold);padding:8px 12px;font:700 24px/1.1 Handjet,"Arial Narrow",sans-serif}
+</style>
+<header class="top">
+ <div class="wrap bar">
+  <svg viewBox="0 0 32 20" aria-hidden="true" shape-rendering="crispEdges">
+   <rect x="10" y="2" width="20" height="4" fill="#f2c23a"/><rect x="6" y="4" width="22" height="4" fill="#f2c23a"/><rect x="4" y="6" width="14" height="4" fill="#f2c23a"/><rect x="28" y="2" width="3" height="4" fill="#b88a12"/><rect x="2" y="8" width="6" height="3" fill="#b88a12"/>
+   <rect x="6" y="11" width="7" height="7" fill="#3b1e08"/><rect x="8" y="13" width="3" height="3" fill="#f2c23a"/><rect x="16" y="11" width="7" height="7" fill="#3b1e08"/><rect x="18" y="13" width="3" height="3" fill="#f2c23a"/>
+  </svg>
+  <h1 class="px">КАНОНИЛЛИОН</h1>
+  <div id="dayChip" class="chip">ДЕНЬ 1/15</div>
+ </div>
+</header>
+
+<style>
+.stage{background:linear-gradient(var(--navy2),var(--navy));padding:18px 0 26px}
+.scene{position:relative;border:6px solid #000;box-shadow:6px 6px 0 #000;background:#050b1f;overflow:hidden;aspect-ratio:16/9}
+#cv{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#shout{position:absolute;left:0;right:0;top:12%;text-align:center;pointer-events:none;opacity:0}
+#shout b{display:block;font-weight:800;color:#fff;font-size:clamp(44px,13vw,96px);line-height:1;text-shadow:4px 4px 0 #000,-2px -2px 0 #000}
+#shout span{display:inline-block;margin-top:10px;background:#000;padding:6px 14px;font:700 clamp(20px,4vw,28px)/1.1 Handjet,"Arial Narrow",sans-serif;color:var(--gold)}
+#shout.on{animation:pop .5s steps(5) forwards}
+#shout.off{opacity:0}
+#shout.t4 b{color:#ffd23f;animation:blink .3s steps(2) infinite}
+#shout.t3 b{color:#ff8a1f}#shout.t2 b{color:#bfe0ff}#shout.miss b{color:#cfd6e6;font-size:clamp(36px,10vw,68px)}
+@keyframes pop{0%{opacity:0;transform:scale(2.4)}60%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
+@keyframes blink{50%{color:#fff}}
+.card{margin-top:22px;background:var(--paper);color:var(--ink);border:6px solid #000;box-shadow:6px 6px 0 #000;padding:20px}
+.card h2{font-size:clamp(34px,7vw,46px);line-height:1.05}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:22px;color:#5a4f45;flex-wrap:wrap}
+.timer{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;margin:10px 0 14px}
+.timer i{height:12px;background:var(--red)}
+.timer i.off{background:#d8cfbf}
+.timer.low i:not(.off){background:#ff5a1f;animation:blink2 .5s steps(2) infinite}
+@keyframes blink2{50%{opacity:.4}}
+.prompt{font-size:clamp(27px,5.4vw,36px);line-height:1.15;font-weight:700;margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row input{flex:1 1 220px;font:600 24px/1.2 Handjet,"Arial Narrow",sans-serif;letter-spacing:.03em;padding:10px 12px;min-height:50px;background:#fff;color:var(--ink);border:4px solid #000;box-shadow:inset 3px 3px 0 #d8cfbf}
+.wrong{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.wrong s{background:#e8dfcf;padding:2px 8px;color:#6b5d4f}
+.fb{margin-top:8px;min-height:26px;color:var(--red2)}
+.dots{display:flex;gap:6px;margin-top:16px}
+.dots i{width:22px;height:22px;border:3px solid #000;background:#e8dfcf}
+.dots i.cur{background:#fff;outline:3px solid var(--red);outline-offset:1px}
+.res{display:grid;gap:14px}
+.badge{display:inline-block;padding:6px 14px;border:4px solid #000;font-size:26px;font-weight:700;color:#000}
+.big{font-family:Handjet,"Arial Narrow",sans-serif;font-weight:800;font-size:clamp(52px,12vw,76px);line-height:1}
+.list{display:grid;gap:6px}
+.list h3{font-size:24px;color:#5a4f45;margin-top:6px}
+.bar2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:22px}
+.bar2 em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar2 b{height:14px;background:var(--navy3);display:block}
+.bar2 small{font-size:22px;text-align:right}
+.bar2.me em{color:var(--red)}
+.sum{display:grid;gap:6px;margin:14px 0}
+.sum div{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:24px;border-bottom:2px dashed #d8cfbf;padding-bottom:6px}
+.sum i{width:20px;height:20px;border:3px solid #000;display:block}
+.sum span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:26px;color:#5a4f45;margin:8px 0 16px}
+.nick{display:grid;gap:6px;margin:0 0 16px;max-width:380px}.nick label{font-size:22px;color:#5a4f45}.nick input{font:600 24px/1.2 Handjet,"Arial Narrow",sans-serif;padding:10px 12px;min-height:50px;border:4px solid #000;background:#fff;color:var(--ink)}
+</style>
+<main class="stage">
+ <div class="wrap">
+  <div class="scene" id="scene">
+   <canvas id="cv" width="192" height="108" aria-label="Стадион Эмирейтс: ворота, вратарь и мяч на точке"></canvas>
+   <div id="shout" class="px off" aria-hidden="true"></div>
+  </div>
+  <section class="card" id="card" aria-live="polite"></section>
+ </div>
+</main>
+
+<style>
+.band{padding:30px 0;border-top:6px solid #000}
+.band h2{font-size:clamp(32px,6vw,40px);line-height:1.2;margin-bottom:14px}
+.days{background:var(--navy2)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.dgrid button{cursor:pointer;border:4px solid #000;background:var(--navy3);color:var(--paper);padding:8px 6px;min-height:80px;display:grid;gap:2px;text-align:center;box-shadow:3px 3px 0 #000;font-weight:700}
+.dgrid button b{font-size:20px}
+.dgrid button span{font-size:28px}
+.dgrid button small{font-size:19px;color:var(--mute)}
+.dgrid button.done{background:#1d5c2a}
+.dgrid button.part{background:#6b4a0e}
+.dgrid button.sel{outline:4px solid var(--gold);outline-offset:1px}
+.dgrid button:disabled{opacity:.4;cursor:default}
+.league{background:var(--navy)}
+.lbar{display:grid;gap:12px;margin-bottom:16px}
+.lrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lrow input{font:600 22px/1.2 Handjet,"Arial Narrow",sans-serif;padding:10px;min-height:46px;border:4px solid #000;background:#fff;color:var(--ink);flex:1 1 180px;max-width:320px}
+.lname{font-size:clamp(28px,5vw,36px);font-weight:700;color:#fff}
+.lcode{background:#000;color:var(--gold);padding:6px 12px;font-size:24px;font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button,.tabs select{cursor:pointer;border:4px solid #000;background:var(--navy3);color:var(--paper);padding:6px 12px;min-height:46px;font:700 22px/1.1 Handjet,"Arial Narrow",sans-serif}
+.tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:var(--paper);color:var(--ink);border:4px solid #000;box-shadow:6px 6px 0 #000}
+th,td{padding:8px 8px;text-align:left;border-bottom:2px solid #d8cfbf;font-size:24px}
+th{background:#000;color:var(--gold);font-size:20px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.me td{background:#ffe0e0}
+.lerr{color:var(--gold);margin-top:12px;min-height:1em}
+footer{background:#000;color:#8d97b3;padding:16px 0;font-size:20px}
+</style>
+<section class="band days">
+ <div class="wrap">
+  <h2>Сезон 1 · 15 игровых дней</h2>
+  <div id="days" class="dgrid"></div>
+ </div>
+</section>
+<section class="band league">
+ <div class="wrap">
+  <h2>Лига друзей</h2>
+  <div id="lbar" class="lbar"></div>
+  <div id="ltabs" class="tabs"></div>
+  <table><thead><tr><th>#</th><th>Игрок</th><th class="n" id="thA">День</th><th class="n">Сезон</th><th class="n">Игр</th></tr></thead><tbody id="ltbody"></tbody></table>
+  <p id="lerr" class="lerr"></p>
+ </div>
+</section>
+<footer><div class="wrap">Фанатская игра, не связана с ФК «Арсенал».</div></footer>
+
+<script>
+/* ===== СПРАВОЧНИК ИГРОКОВ: key|Имя|Latin (* = начало фамилии)|алиасы|известность|m=только тренер ===== */
+const P_RAW=`henry|Тьерри Анри|Thierry *Henry||95
+bergkamp|Деннис Бергкамп|Dennis *Bergkamp||85
+vieira|Патрик Виейра|Patrick *Vieira|виера|80
+adams|Тони Адамс|Tony *Adams||75
+wright|Ян Райт|Ian *Wright|иан райт,йен райт|70
+pires|Робер Пирес|Robert *Pires||70
+ljungberg|Фредрик Льюнгберг|Freddie *Ljungberg|fredrik ljungberg,люнгберг,фредди|65
+campbell|Сол Кэмпбелл|Sol *Campbell|кемпбелл,кэмпбел|60
+cole|Эшли Коул|Ashley *Cole||60
+seaman|Дэвид Симэн|David *Seaman||60
+lehmann|Йенс Леманн|Jens *Lehmann|леман|55
+gilberto|Жилберту Силва|*Gilberto Silva|жилберто,gilberto|45
+toure|Коло Туре|Kolo *Touré|коло|45
+lauren|Лорен|*Lauren|лоран|35
+parlour|Рэй Парлор|Ray *Parlour|парлур|40
+edu|Эду|*Edu||30
+reyes|Хосе Антонио Рейес|José Antonio *Reyes||30
+kanu|Нванкво Кану|Nwankwo *Kanu||40
+wiltord|Сильвен Вильтор|Sylvain *Wiltord||30
+keown|Мартин Киоун|Martin *Keown|кеун,киун,кеоун|40
+cygan|Паскаль Сиган|Pascal *Cygan|циган,цыган,-wigan,-уиган|12
+clichy|Гаэль Клиши|Gaël *Clichy||25
+aliadiere|Жереми Альядьер|Jérémie *Aliadière|алиадьер|6
+bentley|Дэвид Бентли|David *Bentley||6
+hoyte|Джастин Хойт|Justin *Hoyte||4
+dixon|Ли Диксон|Lee *Dixon||40
+winterburn|Найджел Уинтерберн|Nigel *Winterburn||30
+bould|Стив Боулд|Steve *Bould|болд|25
+overmars|Марк Овермарс|Marc *Overmars||45
+petit|Эмманюэль Пти|Emmanuel *Petit|пети|35
+anelka|Николя Анелька|Nicolas *Anelka||35
+platt|Дэвид Платт|David *Platt||15
+merson|Пол Мерсон|Paul *Merson||25
+smith|Алан Смит|Alan *Smith|смит|20
+thomas|Майкл Томас|Michael *Thomas|микки томас,thomas|25
+rocastle|Дэвид Рокасл|David *Rocastle|роккасл|20
+lukic|Джон Лукич|John *Lukic||10
+oleary|Дэвид О'Лири|David *O'Leary|oleary,олири,о лири|20
+groves|Перри Гроувз|Perry *Groves|гроувс|6
+hayes|Мартин Хейз|Martin *Hayes|хейс|4
+richardson|Кевин Ричардсон|Kevin *Richardson||5
+davis|Пол Дэвис|Paul *Davis|дейвис|6
+marwood|Брайан Марвуд|Brian *Marwood||3
+limpar|Андерс Лимпар|Anders *Limpar||8
+kcampbell|Кевин Кэмпбелл|Kevin *Campbell|кевин кемпбелл|8
+linighan|Энди Линиган|Andy *Linighan|линигэн|4
+jensen|Джон Йенсен|John *Jensen|йенсен,дженсен|10
+morrow|Стив Морроу|Steve *Morrow||4
+selley|Иэн Селли|Ian *Selley|ян селли|2
+hillier|Дэвид Хиллиер|David *Hillier||2
+mcgoldrick|Эдди Макголдрик|Eddie *McGoldrick||2
+hartson|Джон Хартсон|John *Hartson||8
+schwarz|Стефан Шварц|Stefan *Schwarz||5
+dickov|Пол Диков|Paul *Dickov||3
+helder|Гленн Хелдер|Glenn *Helder||3
+kiwomya|Крис Киуомья|Chris *Kiwomya|кивомья|2
+quinn|Ниалл Куинн|Niall *Quinn|найл куинн|5
+nicholas|Чарли Николас|Charlie *Nicholas||8
+sansom|Кенни Сансом|Kenny *Sansom||6
+anderson|Вив Андерсон|Viv *Anderson||5
+rix|Грэм Рикс|Graham *Rix||5
+caesar|Гас Сизар|Gus *Caesar|цезарь|2
+williams|Стив Уильямс|Steve *Williams||2
+pates|Колин Пейтс|Colin *Pates||1
+carter|Джимми Картер|Jimmy *Carter||1
+lydersen|Пол Лидерсен|Pål *Lydersen||1
+brady|Лиам Брейди|Liam *Brady||15
+stapleton|Фрэнк Стэплтон|Frank *Stapleton||8
+jennings|Пэт Дженнингс|Pat *Jennings||10
+ricepat|!Пэт Райс|Pat *Rice|пэт райс,патрик райс,pat rice|6
+mclintock|Фрэнк Маклинток|Frank *McLintock|макклинток|8
+bwilson|Боб Уилсон|Bob *Wilson||8
+radford|Джон Рэдфорд|John *Radford|редфорд|5
+kennedy|Рэй Кеннеди|Ray *Kennedy||6
+george|Чарли Джордж|Charlie *George||10
+kelly|Эдди Келли|Eddie *Kelly||3
+graham|Джордж Грэм|George *Graham|грэхем|30
+armstrong|Джордж Армстронг|George *Armstrong||4
+storey|Питер Стори|Peter *Storey|стори|3
+ball|Алан Болл|Alan *Ball|болл|5
+talbot|Брайан Тэлбот|Brian *Talbot|толбот|3
+sunderland|Алан Сандерленд|Alan *Sunderland||3
+woodcock|Тони Вудкок|Tony *Woodcock||3
+kelsey|Джек Келси|Jack *Kelsey||3
+drake|Тед Дрейк|Ted *Drake||5
+bastin|Клифф Бастин|Cliff *Bastin||6
+james|Алекс Джеймс|Alex *James||4
+hapgood|Эдди Хэпгуд|Eddie *Hapgood|хапгуд|3
+lambert|Джек Ламберт|Jack *Lambert||2
+jack|Дэвид Джек|David *Jack||2
+hulme|Джо Халм|Joe *Hulme||2
+mercer|Джо Мерсер|Joe *Mercer||4
+lewisreg|Рег Льюис|Reg *Lewis||2
+logie|Джимми Логи|Jimmy *Logie||2
+swindin|Джордж Суиндин|George *Swindin||2
+baker|Джо Бейкер|Joe *Baker||2
+eastham|Джордж Истэм|George *Eastham|истхэм|2
+ure|Иэн Юр|Ian *Ure||1
+sammels|Джон Сэммелс|Jon *Sammels|семмелс|1
+mcnab|Боб Макнаб|Bob *McNab||2
+nelsons|!Сэмми Нельсон|Sammy *Nelson|сэмми нельсон,sammy nelson|2
+rimmer|Джимми Риммер|Jimmy *Rimmer||2
+young|Уилли Янг|Willie *Young||2
+devine|Джон Дивайн|John *Devine||1
+wood|Джордж Вуд|George *Wood||1
+hollins|Джон Холлинз|John *Hollins||2
+kidd|Брайан Кидд|Brian *Kidd||2
+gould|Бобби Гулд|Bobby *Gould||1
+robertson|Джимми Робертсон|Jimmy *Robertson||1
+jenkins|Дэвид Дженкинс|David *Jenkins||1
+brownl|Лори Браун|Laurie *Brown||1
+ricketts|Роан Рикеттс|Rohan *Ricketts||1
+herd|Дэвид Херд|David *Herd||1
+baldwin|Томми Болдуин|Tommy *Baldwin||1
+lawton|Томми Лоутон|Tommy *Lawton||2
+bartram|Винс Бартрам|Vince *Bartram||1
+miller|Алан Миллер|Alan *Miller||1
+manninger|Алекс Маннингер|Alex *Manninger||6
+grimandi|Жиль Гриманди|Gilles *Grimandi||4
+garde|Реми Гард|Rémi *Garde||2
+upson|Мэттью Апсон|Matthew *Upson||4
+wreh|Кристофер Рех|Christopher *Wreh|рех|3
+boamorte|Луиш Боа Морте|Luís *Boa Morte|боа морте|4
+hughes|Стивен Хьюз|Stephen *Hughes|хьюз|2
+vernazza|Паоло Верначча|Paolo *Vernazza|вернацца|1
+diawara|Каба Диавара|Kaba *Diawara||2
+suker|Давор Шукер|Davor *Šuker|сукер|6
+luzhny|Олег Лужный|Oleg *Luzhny||6
+silvinho|Силвиньо|*Silvinho|sylvinho,сильвиньо|5
+vivas|Нельсон Вивас|Nelson *Vivas||2
+vanbronckhorst|Джованни ван Бронкхорст|Giovanni *van Bronckhorst|bronckhorst,бронкхорст|8
+stepanovs|Игорс Степановс|Igors *Stepanovs|степанов|3
+jeffers|Фрэнсис Джефферс|Francis *Jeffers||4
+inamoto|Дзюнъити Инамото|Junichi *Inamoto||3
+rwright|!Ричард Райт|Richard *Wright|richard wright,ричард райт|2
+taylor|Стюарт Тейлор|Stuart *Taylor||3
+shaaban|Рами Шаабан|Rami *Shaaban|шабан|2
+pennant|Джермейн Пеннант|Jermaine *Pennant||4
+senderos|Филипп Сендерос|Philippe *Senderos||8
+almunia|Мануэль Альмуния|Manuel *Almunia||12
+fabregas|Сеск Фабрегас|Cesc *Fàbregas|cesc,сеск|60
+flamini|Матье Фламини|Mathieu *Flamini||15
+eboue|Эммануэль Эбуэ|Emmanuel *Eboué||15
+hleb|Александр Глеб|Alexander *Hleb|хлеб|15
+vanpersie|Робин ван Перси|Robin *van Persie|persie,перси,rvp|60
+adebayor|Эммануэль Адебайор|Emmanuel *Adebayor||30
+diaby|Абу Диаби|Abou *Diaby||12
+gallas|Уильям Галлас|William *Gallas|галас|18
+rosicky|Томаш Росицки|Tomáš *Rosický|росицкий|25
+walcott|Тео Уолкотт|Theo *Walcott||30
+djourou|Йохан Джуру|Johan *Djourou||6
+song|Алекс Сонг|Alex *Song|сонг|12
+denilson|Денилсон|*Denílson||6
+baptista|Жулио Баптиста|Júlio *Baptista||6
+bendtner|Никлас Бендтнер|Nicklas *Bendtner|бентнер|20
+sagna|Бакари Санья|Bacary *Sagna||20
+eduardo|Эдуардо|*Eduardo da Silva|eduardo|12
+nasri|Самир Насри|Samir *Nasri||20
+arshavin|Андрей Аршавин|Andrey *Arshavin|andrei arshavin|40
+vermaelen|Томас Вермален|Thomas *Vermaelen|вермелен|15
+vela|Карлос Вела|Carlos *Vela||8
+wilshere|Джек Уилшир|Jack *Wilshere|уилшер|30
+ramsey|Аарон Рэмзи|Aaron *Ramsey|рамзи,рэмси,рамси|35
+koscielny|Лоран Косьельны|Laurent *Koscielny|косцельны,кошельны,косцельный|30
+chamakh|Маруан Шамах|Marouane *Chamakh|шамах|8
+squillaci|Себастьен Скийаччи|Sébastien *Squillaci|скилаччи,сквиллачи|3
+fabianski|Лукаш Фабьяньский|Łukasz *Fabiański|фабианский|8
+szczesny|Войцех Щенсны|Wojciech *Szczęsny|щесны,щенсный,шчесны|20
+gibbs|Киран Гиббс|Kieran *Gibbs|кирен гиббс|12
+mertesacker|Пер Мертезакер|Per *Mertesacker|мертезаккер|30
+arteta|Микель Артета|Mikel *Arteta||40
+gervinho|Жервиньо|*Gervinho||12
+santos|Андре Сантос|André *Santos|сантос|4
+benayoun|Йосси Бенаюн|Yossi *Benayoun||4
+park|Пак Чу Ён|*Park Chu-young|пак чу ен,пак|3
+oxlade|Алекс Окслейд-Чемберлен|Alex *Oxlade-Chamberlain|chamberlain,ox,окс,чемберлен|15
+jenkinson|Карл Дженкинсон|Carl *Jenkinson||6
+giroud|Оливье Жиру|Olivier *Giroud||40
+podolski|Лукас Подольски|Lukas *Podolski||25
+cazorla|Санти Касорла|Santi *Cazorla|санти|40
+monreal|Начо Монреаль|Nacho *Monreal||15
+ozil|Месут Озил|Mesut *Özil|озиль|45
+kallstrom|Ким Чельстрём|Kim *Källström|чельстрем,келльстрем,кальстрем|2
+sanogo|Яя Саного|Yaya *Sanogo||4
+gnabry|Серж Гнабри|Serge *Gnabry||8
+sanchez|Алексис Санчес|Alexis *Sánchez|alexis,алексис|40
+welbeck|Дэнни Уэлбек|Danny *Welbeck||15
+debuchy|Матье Дебюши|Mathieu *Debuchy||3
+chambers|Калум Чемберс|Calum *Chambers||6
+ospina|Давид Оспина|David *Ospina||10
+bellerin|Эктор Беллерин|Héctor *Bellerín||25
+coquelin|Франсис Коклен|Francis *Coquelin||8
+paulista|Габриэл Паулиста|Gabriel *Paulista|паулиста|4
+jcampbell|Джоэл Кэмпбелл|Joel *Campbell|джоэль кэмпбелл|3
+cech|Петр Чех|Petr *Čech||25
+elneny|Мохамед Эльнени|Mohamed *Elneny|эль-нени,эльнени|12
+xhaka|Гранит Джака|Granit *Xhaka|granit xhaka|30
+mustafi|Шкодран Мустафи|Shkodran *Mustafi||12
+holding|Роб Холдинг|Rob *Holding||10
+perez|!Лукас Перес|Lucas *Pérez|lucas perez,лукас перес|3
+lacazette|Александр Лаказетт|Alexandre *Lacazette|лаказет|35
+kolasinac|Сеад Колашинац|Sead *Kolašinac|колашинатс|10
+aubameyang|Пьер-Эмерик Обамеянг|Pierre-Emerick *Aubameyang|обама,auba|45
+mkhitaryan|Генрих Мхитарян|Henrikh *Mkhitaryan||15
+maitland|Эйнсли Мейтленд-Найлз|Ainsley *Maitland-Niles|maitland,мейтленд|8
+iwobi|Алекс Иуоби|Alex *Iwobi|ивоби,айвоби|10
+nelson|Райсс Нельсон|Reiss *Nelson|рисс нельсон|10
+leno|Бернд Лено|Bernd *Leno||15
+sokratis|Сократис Папастатопулос|*Sokratis Papastathopoulos|sokratis,сократис,papastathopoulos|8
+lichtsteiner|Штефан Лихтштайнер|Stephan *Lichtsteiner|лихтштейнер|4
+torreira|Лукас Торрейра|Lucas *Torreira||12
+guendouzi|Маттео Гендузи|Mattéo *Guendouzi|гиндузи|10
+mavropanos|Константинос Мавропанос|Konstantinos *Mavropanos||3
+dsuarez|!Денис Суарес|Denis *Suárez|denis suarez,денис суарес|2
+smithrowe|Эмиль Смит Роу|Emile *Smith Rowe|smith-rowe,смит-роу,esr|25
+nketiah|Эдди Нкетиа|Eddie *Nketiah|нкетия|15
+willock|Джо Уиллок|Joe *Willock||8
+saka|Букайо Сака|Bukayo *Saka||80
+martinelli|Габриэл Мартинелли|Gabriel *Martinelli||45
+pepe|Николя Пепе|Nicolas *Pépé||20
+ceballos|Дани Себальос|Dani *Ceballos|себайос|10
+tierney|Кирен Тирни|Kieran *Tierney|киран тирни|18
+luiz|Давид Луис|David *Luiz|луис,давид луиз|15
+saliba|Уильям Салиба|William *Saliba||50
+martinez|Эмилиано Мартинес|Emiliano *Martínez|emi martinez,эмилиано,дибу|25
+mari|!Пабло Мари|Pablo *Marí|pablo mari,мари|4
+cedric|Седрик Соарес|*Cédric Soares|cedric,soares,седрик,-suarez,-суарес|6
+gabriel|Габриэл Магальяйнс|*Gabriel Magalhães|gabriel,magalhaes,габриэл,габриель|45
+partey|Томас Партей|Thomas *Partey|партей|25
+willian|Виллиан|*Willian||12
+odegaard|Мартин Эдегор|Martin *Ødegaard|odegaard,одегор,одегаард,эдегаард,эдегард|60
+ryan|Мэтью Райан|Mat *Ryan|мэт райан|3
+white|Бен Уайт|Ben *White||30
+ramsdale|Аарон Рамсдейл|Aaron *Ramsdale|рэмсдейл|25
+tomiyasu|Такэхиро Томиясу|Takehiro *Tomiyasu||20
+tavares|Нуну Тавареш|Nuno *Tavares|таварес|6
+lokonga|Альбер Самби Локонга|Albert *Sambi Lokonga|lokonga,локонга|5
+jesus|Габриэл Жезус|Gabriel *Jesus|жезус,хесус,иисус|40
+zinchenko|Александр Зинченко|Oleksandr *Zinchenko|olexandr zinchenko|30
+fvieira|Фабио Виейра|Fábio *Vieira|фабиу виейра|8
+turner|Мэтт Тёрнер|Matt *Turner|тернер|5
+marquinhos|Маркиньос|*Marquinhos|маркиньюс|2
+trossard|Леандро Троссар|Leandro *Trossard|троссард|30
+kiwior|Якуб Кивьор|Jakub *Kiwior|кивиор|10
+jorginho|Жоржиньо|*Jorginho||15
+havertz|Кай Хаверц|Kai *Havertz|хавертц|40
+rice|Деклан Райс|Declan *Rice|райс,деклан|50
+timber|Юрриен Тимбер|Jurriën *Timber|юриен тимбер|20
+raya|Давид Райя|David *Raya|рая|30
+calafiori|Риккардо Калафьори|Riccardo *Calafiori|калафиори|20
+merino|Микель Мерино|Mikel *Merino||25
+sterling|Рахим Стерлинг|Raheem *Sterling||10
+nwaneri|Итан Нванери|Ethan *Nwaneri||20
+lewisskelly|Майлз Льюис-Скелли|Myles *Lewis-Skelly|льюис скелли,скелли|20
+zubimendi|Мартин Субименди|Martín *Zubimendi||25
+gyokeres|Виктор Дьёкереш|Viktor *Gyökeres|дьокереш,дьекереш,гекерес,гёкерес,гьокереш|35
+eze|Эберечи Эзе|Eberechi *Eze||25
+madueke|Нони Мадуэке|Noni *Madueke|мадуеке|15
+kepa|Кепа Аррисабалага|Kepa *Arrizabalaga|kepa,кепа|10
+mosquera|Кристиан Москера|Cristhian *Mosquera||6
+norgaard|Кристиан Нёргор|Christian *Nørgaard|норгаард,нергаард,нергор|8
+hincapie|Пьеро Инкапье|Piero *Hincapié|инкапие|8
+mendez|Альберто Мендес|Alberto *Méndez||1
+merida|Фран Мерида|Fran *Mérida||2
+miquel|Игнаси Микель|Ignasi *Miquel||1
+malz|Штефан Мальц|Stefan *Malz|стефан мальц|1
+eisfeld|Томас Айсфельд|Thomas *Eisfeld||1
+owusu|Квинси Овусу-Абейе|Quincy *Owusu-Abeyie|owusu,квинси,овусу|2
+frimpong|Эммануэль Фримпонг|Emmanuel *Frimpong||3
+traore|Арман Траоре|Armand *Traoré||3
+larsson|Себастьян Ларссон|Sebastian *Larsson|ларсон|2
+runarsson|Рунар Алекс Рунарссон|Rúnar Alex *Rúnarsson|рунарсон|2
+jonsson|Сигурдур Йонссон|Sigurður *Jónsson|siggi jonsson,йонссон|1
+akpom|Чуба Акпом|Chuba *Akpom||2
+zelalem|Гедион Зелалем|Gedion *Zelalem||2
+balogun|Фоларин Балоган|Folarin *Balogun|балогун|5
+mannone|Вито Манноне|Vito *Mannone||4
+stack|Грэм Стэк|Graham *Stack||1
+miyaichi|Рё Мияити|Ryo *Miyaichi|миячи|2
+silvestre|Микаэль Сильвестр|Mikaël *Silvestre||4
+diarra|Лассана Диарра|Lassana *Diarra||3
+bennacer|Исмаэль Беннасер|Ismaël *Bennacer|беннасер|3
+eastmond|Крейг Истмонд|Craig *Eastmond||1
+emmanuelthomas|Джей Эммануэль-Томас|Jay *Emmanuel-Thomas|emmanuel thomas|1
+lansbury|Генри Лансбери|Henri *Lansbury||2
+lupoli|Артуро Луполи|Arturo *Lupoli||2
+connolly|Мэттью Коннолли|Matthew *Connolly||1
+randall|Марк Рэндалл|Mark *Randall||1
+gilbert|Керреа Гилберт|Kerrea *Gilbert||1
+ghoyte|!Гэвин Хойт|Gavin *Hoyte|gavin hoyte,гэвин хойт|1
+yennaris|Нико Йеннарис|Nico *Yennaris||1
+ozyakup|Огужан Озьякуп|Oğuzhan *Özyakup|озякуп|1
+angha|Мартин Анга|Martin *Angha||1
+aneke|Чукс Анеке|Chuks *Aneke||1
+hayden|Айзек Хейден|Isaac *Hayden||2
+reineadelaide|Жефф Рен-Аделаид|Jeff *Reine-Adélaïde|рен аделаид,reine adelaide|1
+cwillock|!Крис Уиллок|Chris *Willock|chris willock,крис уиллок|1
+dasilva|Джош Дасилва|Josh *Dasilva||1
+sheaf|Бен Шиф|Ben *Sheaf||1
+mcguane|Маркус Макгуэйн|Marcus *McGuane||1
+macey|Мэтт Мейси|Matt *Macey||1
+johnjules|Тайрис Джон-Жюль|Tyreece *John-Jules|джон жюль,john jules|1
+medley|Зек Медли|Zech *Medley||1
+watt|Санчес Уотт|Sanchez *Watt|-sanchez,-санчес|1
+rsmith|!Райан Смит|Ryan *Smith|ryan smith,райан смит|1
+crowe|Джейсон Кроу|Jason *Crowe|-rowe,-роу|1
+gray|Джулиан Грей|Julian *Gray||1
+halls|Джон Холлс|John *Halls||1
+tavlaridis|Стафис Тавларидис|Stathis *Tavlaridis||1
+juan|Хуан|*Juan|жуан|1
+karbassiyoon|Дэнни Карбассиун|Danny *Karbassiyoon|карбассиюн|1
+brain|Джимми Брейн|Jimmy *Brain||2
+joy|Бернард Джой|Bernard *Joy||1
+copping|Уилф Коппинг|Wilf *Copping||2
+male|Джордж Мейл|George *Male||2
+roberts|!Херби Робертс|Herbie *Roberts|herbie roberts,херби робертс|2
+lcompton|!Лесли Комптон|Leslie *Compton|leslie compton,лесли комптон|2
+dcompton|!Денис Комптон|Denis *Compton|denis compton,денис комптон|2
+scott|Лори Скотт|Laurie *Scott||1
+barnes|Уолли Барнс|Walley *Barnes||2
+lishman|Даг Лишман|Doug *Lishman||2
+goring|Питер Горинг|Peter *Goring||1
+roper|Дон Ропер|Don *Roper||1
+milton|Артур Милтон|Arthur *Milton||1
+tapscott|Дерек Тапскотт|Derek *Tapscott||1
+vgroves|!Вик Гроувз|Vic *Groves|vic groves,вик гроувз|1
+docherty|Томми Дохерти|Tommy *Docherty|доэрти|2
+bloomfield|Джимми Блумфилд|Jimmy *Bloomfield||1
+clapton|Дэнни Клэптон|Danny *Clapton||1
+strong|Джефф Стронг|Geoff *Strong||1
+simpson|Питер Симпсон|Peter *Simpson||3
+jroberts|!Джон Робертс|John *Roberts|john roberts,джон робертс|1
+howard|Пэт Ховард|Pat *Howard||1
+ross|Тревор Росс|Trevor *Ross||1
+gatting|Стив Гаттинг|Steve *Gatting||1
+price|Дэвид Прайс|David *Price|-rice,-райс,-pique,-пике|1
+vaessen|Пол Вассен|Paul *Vaessen||1
+mcdermott|Брайан Макдермотт|Brian *McDermott||1
+meade|Рафаэль Мид|Raphael *Meade||1
+lchapman|!Ли Чепмен|Lee *Chapman|lee chapman,ли чепмен|1
+robson|Стюарт Робсон|Stewart *Robson||1
+caton|Томми Кейтон|Tommy *Caton||1
+mariner|Пол Марринер|Paul *Mariner|маринер|2
+buchan|Чарли Бакен|Charlie *Buchan|бьюкен,бучан|3
+parker|Том Паркер|Tom *Parker||2
+bowden|Рэй Боуден|Ray *Bowden||1
+moss|Фрэнк Мосс|Frank *Moss||1
+kirchen|Альф Кирхен|Alf *Kirchen|кирчен|1
+bjohn|Боб Джон|Bob *John|bob john|1
+macaulay|Арчи Макколей|Archie *Macaulay|маколей|1
+mcpherson|Иэн Макферсон|Ian *McPherson||1
+forbes|Алекс Форбс|Alex *Forbes||1
+wade|Джо Уэйд|Joe *Wade||1
+lsmith|!Лайонел Смит|Lionel *Smith|lionel smith,лайонел смит|1
+rooke|Ронни Рук|Ronnie *Rooke||1
+holton|Клифф Холтон|Cliff *Holton|-bolton,-болтон|1
+bowen|Дэйв Боуэн|Dave *Bowen||1
+wills|Лен Уиллс|Len *Wills||1
+ward|Джерри Уорд|Gerry *Ward||1
+mccullough|Билли Маккаллох|Billy *McCullough||1
+macdonald|Малкольм Макдональд|Malcolm *Macdonald|супермак|4
+hudson|Алан Хадсон|Alan *Hudson||2
+pnicholas|!Питер Николас|Peter *Nicholas|peter nicholas,питер николас|1
+hawley|Джон Хоули|John *Hawley||1
+allinson|Иэн Аллинсон|Ian *Allinson||1
+heaney|Нил Хини|Neil *Heaney||1
+marshall|Скотт Маршалл|Scott *Marshall||1
+clarke|Эдриан Кларк|Adrian *Clarke||1
+rose|Мэттью Роуз|Matthew *Rose||1
+harper|Ли Харпер|Lee *Harper||1
+flatts|Марк Флэттс|Mark *Flatts||1
+wenger|Арсен Венгер|Arsène *Wenger||90|m
+emery|Унаи Эмери|Unai *Emery||25|m
+chapman|Херберт Чепмен|Herbert *Chapman|герберт чепмен,чапмен|18|m
+rioch|Брюс Риох|Bruce *Rioch||8|m
+mee|Берти Мии|Bertie *Mee|bertie mee|6|m
+neill|Терри Нил|Terry *Neill|нилл|5
+howe|Дон Хау|Don *Howe||5
+houston|Стюарт Хьюстон|Stewart *Houston||3|m
+allison|Джордж Аллисон|George *Allison|эллисон|3|m
+whittaker|Том Уиттакер|Tom *Whittaker|уитакер|2
+knighton|Лесли Найтон|Leslie *Knighton||1|m
+shaw|Джо Шоу|Joe *Shaw|шоу|1
+crayston|Джек Крейстон|Jack *Crayston||1
+bwright|!Билли Райт|Billy *Wright|billy wright,билли райт|2|m
+burtenshaw|Стив Бертеншоу|Steve *Burtenshaw||1|m`;
+
+/* ===== КЛУБЫ: key|Название|алиасы|известность ===== */
+const C_RAW=`ars|Арсенал|arsenal,арс|40
+avl|Астон Вилла|aston villa,villa,вилла|25
+bns|Барнсли|barnsley|3
+bir|Бирмингем|birmingham,birmingham city|6
+bla|Блэкберн|blackburn,blackburn rovers|8
+blp|Блэкпул|blackpool|2
+bol|Болтон|bolton,bolton wanderers|7
+bou|Борнмут|bournemouth|8
+brd|Брэдфорд|bradford,bradford city|2
+bre|Брентфорд|brentford|8
+bha|Брайтон|brighton|10
+bur|Бернли|burnley|6
+car|Кардифф|cardiff,cardiff city|3
+cha|Чарльтон|charlton,charlton athletic|5
+che|Челси|chelsea|40
+cov|Ковентри|coventry,coventry city|4
+cry|Кристал Пэлас|crystal palace,palace,пэлас|12
+der|Дерби Каунти|derby,derby county,дерби|4
+eve|Эвертон|everton|18
+ful|Фулхэм|fulham,фулем|10
+hud|Хаддерсфилд|huddersfield,huddersfield town|2
+hul|Халл Сити|hull,hull city,халл|4
+ips|Ипсвич|ipswich,ipswich town|4
+lee|Лидс|leeds,leeds united|10
+lei|Лестер|leicester,leicester city|12
+liv|Ливерпуль|liverpool|35
+lut|Лутон|luton,luton town|3
+mci|Манчестер Сити|manchester city,man city,сити,ман сити|35
+mun|Манчестер Юнайтед|manchester united,man utd,man united,манчестер юнайтед,ман юнайтед,мю,манчестер ю|38
+mid|Мидлсбро|middlesbrough,boro|5
+mlw|Миллуолл|millwall,миллуол|2
+new|Ньюкасл|newcastle,newcastle united,ньюкасл юнайтед|20
+nor|Норвич|norwich,norwich city|4
+nfo|Ноттингем Форест|nottingham forest,forest,ноттингем,форест|8
+old|Олдем|oldham,oldham athletic|2
+por|Портсмут|portsmouth|5
+qpr|КПР|qpr,queens park rangers,куинз парк рейнджерс|4
+rea|Рединг|reading|3
+shu|Шеффилд Юнайтед|sheffield united|4
+shw|Шеффилд Уэнсдей|sheffield wednesday,wednesday,уэнсдей|4
+sou|Саутгемптон|southampton|10
+sto|Сток Сити|stoke,stoke city,сток|5
+sun|Сандерленд|sunderland|6
+swa|Суонси|swansea,swansea city|4
+swi|Суиндон|swindon,swindon town|2
+tot|Тоттенхэм|tottenham,spurs,тоттенхем,шпоры|40
+wat|Уотфорд|watford|5
+wba|Вест Бромвич|west brom,wba,west bromwich,вест бром|5
+whu|Вест Хэм|west ham,вестхэм,вест хем|20
+wig|Уиган|wigan,wigan athletic|4
+wim|Уимблдон|wimbledon|4
+wol|Вулверхэмптон|wolves,wolverhampton,вулвз,волки|10
+bar|Барселона|barcelona,barca,барса|45
+rma|Реал Мадрид|real madrid,madrid,реал,мадрид|40
+atm|Атлетико Мадрид|atletico madrid,atletico,атлетико|15
+val|Валенсия|valencia|12
+vil|Вильярреал|villarreal,вильяреал,вильареал|10
+sev|Севилья|sevilla,seville|10
+dep|Депортиво|deportivo,deportivo la coruna,депор|6
+mll|Мальорка|mallorca,майорка|3
+cel|Сельта|celta,celta vigo|3
+zar|Сарагоса|zaragoza,real zaragoza,реал сарагоса|5
+gir|Жирона|girona|3
+ath|Атлетик Бильбао|athletic bilbao,athletic,бильбао|3
+rso|Реал Сосьедад|real sociedad,sociedad,сосьедад|8
+mla|Малага|malaga|4
+alb|Альбасете|albacete|1
+juv|Ювентус|juventus,juve,юве|30
+mil|Милан|milan,ac milan|28
+int|Интер|inter,internazionale,inter milan|28
+laz|Лацио|lazio|10
+rom|Рома|roma|12
+fio|Фиорентина|fiorentina|6
+nap|Наполи|napoli|10
+udi|Удинезе|udinese|4
+par|Парма|parma|8
+sam|Сампдория|sampdoria|4
+tor|Торино|torino|3
+ata|Аталанта|atalanta|6
+bol2|Болонья|bologna|6
+spz|Специя|spezia|2
+bay|Бавария|bayern,bayern munich,бавария мюнхен|30
+bvb|Боруссия Дортмунд|borussia dortmund,dortmund,bvb,бвб,дортмунд,боруссия д|25
+s04|Шальке|schalke|8
+b04|Байер Леверкузен|leverkusen,bayer leverkusen,bayer,байер,леверкузен,-bayern,-бавария|8
+hsv|Гамбург|hamburg,hamburger sv|5
+wer|Вердер|werder bremen,werder,бремен|6
+bmg|Боруссия Мёнхенгладбах|gladbach,monchengladbach,гладбах,менхенгладбах|5
+sge|Айнтрахт Франкфурт|eintracht frankfurt,frankfurt,айнтрахт,франкфурт|4
+koe|Кёльн|koln,koeln,cologne,кельн|5
+vfb|Штутгарт|stuttgart|3
+m60|Мюнхен 1860|1860 munich,мюнхен 1860|1
+mag|Магдебург|magdeburg|1
+lok|Локомотив Лейпциг|lokomotive leipzig,лейпциг|1
+psg|ПСЖ|psg,paris saint-germain,paris sg,пари сен-жермен,париж|25
+om|Марсель|marseille,olympique marseille,олимпик марсель|12
+oly|Лион|lyon,olympique lyonnais,олимпик лион|10
+mon|Монако|monaco|15
+lil|Лилль|lille,лиль|8
+len|Ланс|lens|5
+aux|Осер|auxerre|5
+nan|Нант|nantes|2
+ren|Ренн|rennes|3
+rou|Руан|rouen|1
+bdx|Бордо|bordeaux|8
+mtp|Монпелье|montpellier|6
+lor|Лорьян|lorient|4
+str|Страсбур|strasbourg|3
+can|Канн|cannes,кан|3
+lav|Лаваль|laval|1
+nic|Ницца|nice,ogc nice|3
+sef|Сент-Этьен|saint-etienne,saint etienne,сент этьен|6
+bas|Бастия|bastia|2
+ajx|Аякс|ajax|25
+psv|ПСВ|psv,psv eindhoven,эйндховен|12
+fey|Фейеноорд|feyenoord,фейенорд|6
+az|АЗ Алкмар|az,az alkmaar,алкмар|3
+twe|Твенте|twente|3
+and|Андерлехт|anderlecht|10
+sta|Стандард Льеж|standard liege,standard,стандард|4
+rfcl|Льеж|rfc liege,liege|1
+bev|Беверен|beveren|2
+win|Винтерслаг|winterslag|1
+fcp|Порту|porto|15
+ben|Бенфика|benfica|15
+scp|Спортинг|sporting,sporting cp,sporting lisbon,спортинг лиссабон|12
+bra|Брага|braga|3
+vgu|Витория Гимарайнш|vitoria guimaraes,guimaraes,гимараеш|2
+gal|Галатасарай|galatasaray,гала|15
+fen|Фенербахче|fenerbahce,фенер|8
+bes|Бешикташ|besiktas|5
+celt|Селтик|celtic|10
+gle|Гленторан|glentoran|1
+dun|Дандолк|dundalk|1
+pao|Панатинаикос|panathinaikos,панатинайкос|8
+oly2|Олимпиакос|olympiacos,олимпиакос|10
+paok|ПАОК|paok|3
+omo|Омония|omonia|2
+dyk|Динамо Киев|dynamo kyiv,dynamo kiev,динамо|10
+sha|Шахтёр|shakhtar,shakhtar donetsk,шахтер,шахтар|8
+vor|Ворскла|vorskla|2
+spm|Спартак Москва|spartak,spartak moscow,спартак|10
+lkm|Локомотив Москва|lokomotiv,lokomotiv moscow,локомотив,локо|6
+cska|ЦСКА Москва|cska,cska moscow,цска|6
+zen|Зенит|zenit|8
+bat|БАТЭ|bate,bate borisov,батэ борисов|4
+qar|Карабах|qarabag,карабаг|3
+dzg|Динамо Загреб|dinamo zagreb,загреб|5
+haj|Хайдук Сплит|hajduk,hajduk split,хайдук|3
+crv|Црвена Звезда|red star,red star belgrade,crvena zvezda,црвена звезда,звезда|5
+ptz|Партизан|partizan,partizan belgrade|3
+ste|Стяуа|steaua,steaua bucharest,стяуа бухарест|3
+bac|Динамо Бакэу|dinamo bacau,бакэу,бакау|1
+lud|Лудогорец|ludogorets|3
+spa|Спарта Прага|sparta prague,sparta,спарта,-spartak,-спартак|5
+sla|Славия Прага|slavia prague,slavia,славия|4
+aw|Аустрия Вена|austria wien,austria vienna,аустрия|2
+stu|Штурм Грац|sturm graz,штурм|1
+rap|Рапид Вена|rapid wien,rapid vienna,рапид|2
+gra|Грассхоппер|grasshoppers,grasshopper,грасхопперс,грассхопперс|2
+bsl|Базель|basel|4
+zur|Цюрих|zurich,fc zurich|2
+thu|Тун|thun|1
+ser|Серветт|servette|1
+ros|Русенборг|rosenborg|3
+mol|Мольде|molde|2
+bod|Будё-Глимт|bodo glimt,bodo/glimt,будё глимт,буде глимт,будё|3
+sgo|Стрёмсгодсет|stromsgodset,стремсгодсет,стромсгодсет|1
+aik|АИК|aik,аик стокгольм|2
+got|Гётеборг|ifk goteborg,goteborg,гетеборг,гётеборг|2
+ost|Эстерсунд|ostersund,эстерсунд|2
+bro|Брондбю|brondby,брондби|2
+ode|Оденсе|odense|1
+stv|Стевнет|staevnet,стевнет,стэвнет|1
+hee|Херенвен|heerenveen,херенвеен|2
+itu|Итуано|ituano|2
+fla|Фламенго|flamengo|3
+cor|Коринтианс|corinthians|3
+cam|Атлетико Минейро|atletico mineiro,mineiro,минейро|3
+spfc|Сан-Паулу|sao paulo,сан паулу|3
+ner|Нью-Инглэнд Революшн|new england revolution,new england,нью-инглэнд|2
+chi|Гвадалахара|guadalajara,chivas,чивас|2
+asec|АСЕК Мимозас|asec,asec mimosas,асек|2
+dij|Дижон|dijon|2`;
+
+/* ===== СТАДИОНЫ ===== */
+const S_RAW=`villa|Вилла Парк|villa park|10
+oakwell|Оуквелл|oakwell|2
+ewood|Ивуд Парк|ewood park,ивуд|5
+reebok|Рибок Стэдиум|reebok,reebok stadium,рибок|5
+valley|Вэлли|the valley,valley,зе вэлли|4
+bridge|Стэмфорд Бридж|stamford bridge|20
+highfield|Хайфилд Роуд|highfield road|2
+selhurst|Селхерст Парк|selhurst park,селхерст|8
+pride|Прайд Парк|pride park|3
+goodison|Гудисон Парк|goodison park,гудисон|10
+elland|Элланд Роуд|elland road|6
+filbert|Филберт Стрит|filbert street|2
+anfield|Энфилд|anfield|20
+oldtrafford|Олд Траффорд|old trafford,траффорд|20
+stjames|Сент-Джеймс Парк|st james park,st james' park,сент джеймс парк,сент-джеймс|12
+hillsborough|Хиллсборо|hillsborough|3
+dell|Делл|the dell,dell,зе делл|3
+whl|Уайт Харт Лейн|white hart lane,уайт харт лэйн,whl|15
+upton|Аптон Парк|upton park,boleyn ground,болейн граунд,аптон|6
+standrews|Сент-Эндрюс|st andrew's,st andrews,сент эндрюс|3
+loftus|Лофтус Роуд|loftus road|2
+walkers|Уокерс Стэдиум|walkers stadium,уокерс|2
+com|Сити оф Манчестер|city of manchester stadium,etihad,этихад,сити оф манчестер стэдиум|8
+riverside|Риверсайд|riverside,riverside stadium|3
+fratton|Фраттон Парк|fratton park,фраттон|3
+stmarys|Сент-Мэрис|st mary's,st marys,сент мэрис|6
+molineux|Молинью|molineux|6
+craven|Крейвен Коттедж|craven cottage,крейвен коттедж|6
+portman|Портман Роуд|portman road|2
+sol|Стэдиум оф Лайт|stadium of light|4
+madejski|Мадейски Стэдиум|madejski,madejski stadium,мадейски|2
+bramall|Брэмолл Лейн|bramall lane,брамолл лейн|2
+vicarage|Викаридж Роуд|vicarage road|3
+jjb|Джей-Джей-Би Стэдиум|jjb,jjb stadium,джей джей би|2
+vitality|Вайталити Стэдиум|vitality,vitality stadium,dean court,вайталити,дин корт|4
+carrow|Кэрроу Роуд|carrow road|2
+britannia|Британия Стэдиум|britannia stadium,britannia,bet365 stadium,британия|3
+liberty|Либерти Стэдиум|liberty stadium,либерти|2
+hawthorns|Хоторнс|the hawthorns,hawthorns,хоторнс|2
+kingpower|Кинг Пауэр|king power,king power stadium,кинг пауэр|5
+turf|Терф Мур|turf moor|3
+amex|Амекс|amex,amex stadium,falmer|5
+gtech|Джитек Коммьюнити|gtech,gtech community stadium,brentford community stadium,джитек|3
+citygr|Сити Граунд|city ground|4
+ths|Тоттенхэм Хотспур Стэдиум|tottenham hotspur stadium,новый стадион тоттенхэма|10
+london|Лондон Стэдиум|london stadium,olympic stadium,олимпийский стадион лондон|5`;
+
+/* ===== ВОПРОСЫ =====
+   P: — игроки, C: — клубы, S: — стадионы, Y: — годы, L: — буква фамилии
+   ключ:вес переопределяет известность */
+const QS=[
+/* 1 */ ["Назови игрока, сыгравшего хотя бы один матч АПЛ за «Непобедимых» в сезоне 2003/04","P:henry:90 vieira:60 bergkamp:55 pires:45 campbell:35 lehmann:30 cole:28 ljungberg:25 gilberto:20 toure:20 lauren:14 parlour:10 edu:9 reyes:9 kanu:9 wiltord:7 keown:7 cygan:4 clichy:4 aliadiere:2 bentley:1 hoyte:1"],
+/* 2 */ ["Назови француза, игравшего за Арсенал (до сезона 2026/27)","P:henry vieira saliba pires giroud lacazette koscielny petit anelka nasri gallas clichy sagna guendouzi wiltord flamini coquelin diaby silvestre cygan grimandi squillaci debuchy diarra sanogo aliadiere garde"],
+/* 3 */ ["Назови испанца или португальца, игравшего за Арсенал (до сезона 2026/27)","P:fabregas cazorla arteta raya merino zubimendi bellerin monreal reyes almunia kepa ceballos mari perez dsuarez mosquera merida miquel mendez cedric fvieira tavares boamorte"],
+/* 4 */ ["Назови игрока Арсенала из Германии, Нидерландов, Бельгии, Швейцарии, Австрии или Италии (до сезона 2026/27)","P:ozil mertesacker havertz podolski lehmann leno mustafi gnabry malz eisfeld bergkamp vanpersie overmars timber vanbronckhorst helder vermaelen trossard lokonga xhaka senderos djourou lichtsteiner manninger jorginho calafiori"],
+/* 5 */ ["Назови игрока сборной южноамериканской страны, игравшего за Арсенал (до сезона 2026/27)","P:martinelli gabriel jesus gilberto edu luiz willian denilson baptista silvinho santos paulista marquinhos sanchez martinez vivas torreira ospina hincapie"],
+/* 6 */ ["Назови игрока сборной африканской страны, игравшего за Арсенал (до сезона 2026/27)","P:kanu iwobi lauren song toure eboue gervinho pepe adebayor aubameyang elneny partey chamakh wreh diawara frimpong owusu traore"],
+/* 7 */ ["Назови игрока Арсенала из Скандинавии, Исландии или Восточной Европы, включая бывший СССР, Балканы и Грецию (до сезона 2026/27)","P:ljungberg gyokeres limpar schwarz kallstrom larsson shaaban bendtner jensen norgaard odegaard lydersen jonsson runarsson szczesny fabianski kiwior rosicky cech arshavin zinchenko mkhitaryan hleb luzhny stepanovs suker eduardo kolasinac sokratis mavropanos"],
+/* 8 */ ["Назови игрока сборной Шотландии, Уэльса, Ирландии или Северной Ирландии, игравшего за Арсенал","P:ramsey tierney oleary brady stapleton jennings ricepat nicholas mclintock graham hartson quinn devine mcgoldrick nelsons neill morrow bwilson young ure james logie wood kelsey dickov"],
+/* 9 */ ["Назови игрока сборной Англии, который когда-либо играл за Арсенал","P:adams seaman wright saka rice cole campbell walcott wilshere dixon winterburn keown bould parlour platt merson smith thomas rocastle sansom anderson rix woodcock ball kennedy radford george storey hapgood bastin drake mercer hulme jack baker eastham upson jeffers bentley gibbs jenkinson oxlade welbeck sterling white ramsdale smithrowe lewisskelly madueke eze hollins talbot sunderland kidd richardson marwood"],
+/* 10 */ ["Назови чемпиона мира или Европы, который когда-либо играл за Арсенал (турниры до 2024 года)","P:henry vieira petit pires wiltord anelka silvestre giroud ozil podolski mertesacker mustafi fabregas cazorla raya merino zubimendi cedric jorginho jensen gilberto martinez ball eastham"],
+/* 11 */ ["Назови вратаря, игравшего за Арсенал в официальных матчах","P:seaman lehmann raya cech szczesny leno ramsdale martinez fabianski almunia ospina mannone manninger lukic jennings bwilson kelsey swindin rimmer wood bartram miller taylor rwright shaaban stack ryan turner runarsson kepa"],
+/* 12 */ ["Назови главного тренера Арсенала с 1919 года (исполняющие обязанности тоже считаются)","P:wenger:90 arteta:60 graham:25 emery:25 chapman:18 rioch:8 mee:6 neill:5 howe:5 ljungberg:6 houston:3 ricepat:3 allison:3 whittaker:2 bwright:2 knighton:1 shaw:1 crayston:1 swindin:1 burtenshaw:1"],
+/* 13 */ ["Назови игрока стартового состава Арсенала в победных финалах Кубка Англии 1998, 2002 или 2003","P:henry vieira bergkamp seaman adams pires overmars anelka petit ljungberg parlour campbell cole lauren dixon winterburn keown wiltord gilberto luzhny wreh"],
+/* 14 */ ["Назови игрока стартового состава Арсенала в победных финалах Кубка Англии 2014, 2015, 2017 или 2020","P:aubameyang sanchez ozil ramsey cazorla giroud mertesacker koscielny walcott arteta podolski xhaka bellerin monreal fabianski szczesny ospina martinez sagna gibbs coquelin welbeck oxlade holding luiz tierney ceballos maitland pepe lacazette"],
+/* 15 */ ["Назови игрока, забивавшего за Арсенал в финале Кубка Англии, Кубка лиги или еврокубка (до 2025 года)","P:aubameyang:55 ramsey:40 sanchez:32 campbell:30 vanpersie:25 walcott:22 pires:18 ljungberg:18 overmars:18 cazorla:18 anelka:14 parlour:14 giroud:14 mertesacker:14 koscielny:14 wright:14 iwobi:14 smith:12 merson:8 nicholas:8 hartson:5 george:3 linighan:2 talbot:2 stapleton:2 sunderland:2 hayes:2 morrow:2 kennedy:2 radford:2 kelly:1 sammels:1 gould:1 lewisreg:1 drake:1 lambert:1 james:1"],
+/* 16 */ ["Назови игрока, который играл и за Арсенал, и за Челси","P:cole giroud fabregas cech luiz willian gallas petit havertz jorginho kepa madueke sterling anelka diarra aubameyang graham hollins baldwin lawton"],
+/* 17 */ ["Назови игрока, который играл и за Арсенал, и за Манчестер Сити или Манчестер Юнайтед","P:vanpersie sanchez mkhitaryan welbeck silvestre stapleton anderson ure herd rimmer kidd graham adebayor toure nasri clichy sagna seaman zinchenko jesus sterling vieira anelka silvinho dickov quinn"],
+/* 18 */ ["Назови игрока, который играл и за Арсенал, и за Ливерпуль или Тоттенхэм","P:campbell adebayor gallas jennings toure oxlade anelka sterling pennant kennedy thomas benayoun carter young robertson jenkins brownl ricketts"],
+/* 19 */ ["Назови игрока, который играл и за Арсенал, и за «Барселону» или «Реал Мадрид»","P:henry fabregas ozil overmars petit hleb song vermaelen aubameyang vanbronckhorst bellerin sanchez silvinho szczesny dsuarez anelka baptista ceballos odegaard reyes diarra kepa suker"],
+/* 20 */ ["Назови игрока, который играл и за Арсенал, и за «Ювентус», «Милан» или «Интер»","P:henry vieira bergkamp kanu ramsey giroud szczesny sanchez mkhitaryan flamini senderos podolski cedric lichtsteiner bendtner brady platt"],
+/* 21 */ ["Назови игрока, забивавшего за Арсенал в АПЛ при Арсене Венгере","P:henry vanpersie bergkamp pires wright anelka overmars kanu wiltord ljungberg vieira petit parlour adams keown gilberto edu reyes campbell toure lauren cole fabregas hleb adebayor walcott rosicky eduardo bendtner arshavin nasri vermaelen gallas song diaby flamini ramsey wilshere sagna koscielny mertesacker giroud podolski cazorla ozil sanchez oxlade welbeck gibbs monreal bellerin iwobi lacazette aubameyang xhaka mustafi mkhitaryan merson platt wreh silvinho suker winterburn dixon"],
+/* 22 */ ["Назови игрока, забивавшего за Арсенал в АПЛ при Микеле Артете (сезоны 2019/20–2024/25)","P:saka martinelli odegaard havertz trossard jesus rice gabriel saliba white nketiah lacazette aubameyang smithrowe pepe partey xhaka merino calafiori nwaneri lewisskelly nelson willian ozil"],
+/* 23 */ ["Назови игрока, перешедшего из Арсенала напрямую в другой клуб АПЛ (2000–2025, без аренд)","P:cole adebayor toure nasri clichy sagna vanpersie sanchez giroud oxlade walcott wilshere ramsdale smithrowe nketiah iwobi chambers martinez leno willock gibbs upson bentley senderos fabianski seaman pennant welbeck holding jeffers hoyte taylor rwright kanu lauren chamakh"],
+/* 24 */ ["Назови игрока Арсенала, игравшего под номером 7 (с 2000), 8 (с 1993), 10 (с 1995) или 14 (с 1999)","P:henry bergkamp saka odegaard pires rosicky sanchez mkhitaryan wright ljungberg nasri arteta ramsey ceballos gallas vanpersie wilshere ozil smithrowe eze walcott aubameyang nketiah gyokeres"],
+/* 25 */ ["Назови игрока, игравшего за Арсенал при Джордже Грэме (1986–1995)","P:adams wright seaman dixon winterburn bould merson smith thomas rocastle oleary lukic davis richardson groves hayes marwood limpar kcampbell linighan keown jensen morrow selley parlour hillier sansom nicholas quinn caesar hartson schwarz dickov helder kiwomya anderson rix williams carter pates mcgoldrick miller bartram lydersen"],
+/* 26 */ ["Назови игрока, игравшего за Арсенал при Унаи Эмери (2018–2019)","P:aubameyang lacazette ozil xhaka torreira guendouzi ramsey leno cech bellerin sokratis mustafi koscielny holding monreal kolasinac lichtsteiner maitland jenkinson mavropanos elneny mkhitaryan iwobi welbeck smithrowe nketiah willock saka martinez pepe ceballos tierney luiz martinelli chambers nelson"],
+/* 27 */ ["Назови игрока, сыгравшего за Арсенал в АПЛ в чемпионском сезоне 1997/98, 2001/02 или 2003/04","P:henry vieira bergkamp pires campbell lehmann cole ljungberg gilberto toure lauren parlour edu reyes kanu wiltord keown cygan clichy aliadiere bentley hoyte seaman dixon winterburn adams bould petit overmars wright anelka platt manninger grimandi garde hughes upson wreh boamorte vanbronckhorst luzhny taylor rwright jeffers stepanovs"],
+/* 28 */ ["Назови воспитанника академии Арсенала, сыгравшего за основной состав","P:saka smithrowe nketiah nwaneri lewisskelly willock maitland wilshere gibbs cole parlour adams keown merson rocastle thomas hayes davis oleary brady stapleton hoyte bentley iwobi akpom frimpong fabregas bellerin szczesny selley hillier hughes vernazza nelson balogun"],
+/* 29 */ ["Назови игрока, забивавшего за Арсенал в Лиге чемпионов (до 2025 года)","P:henry vanpersie pires ljungberg fabregas gilberto edu adebayor walcott bendtner arshavin eduardo ramsey chamakh gervinho podolski giroud ozil sanchez welbeck saka havertz trossard martinelli jesus odegaard rice merino gabriel nwaneri"],
+/* 30 */ ["Назови игрока, забивавшего за Арсенал «Тоттенхэму» в АПЛ (до 2025 года)","P:henry pires vieira adebayor vanpersie walcott sagna rosicky gallas silvestre bendtner mertesacker podolski giroud cazorla lauren ljungberg sanchez mustafi lacazette aubameyang partey xhaka jesus saka odegaard gibbs fabregas smithrowe havertz gabriel trossard"],
+/* 31 */ ["Назови игрока, которого Арсенал купил у клуба АПЛ (с 1992 по 2025 год)","P:rice havertz white raya jesus zinchenko trossard eze madueke kepa jorginho luiz willian cech gallas campbell welbeck mkhitaryan arteta keown cedric chambers norgaard debuchy silvestre jeffers rwright kiwomya"],
+/* 32 */ ["Назови игрока, сыгравшего за Арсенал в сезоне 2005/06 — последнем на «Хайбери»","P:henry lehmann almunia eboue lauren toure campbell senderos cole clichy gilberto fabregas flamini hleb ljungberg pires reyes vanpersie bergkamp adebayor diaby song cygan"],
+/* 33 */ ["Назови игрока, сыгравшего за Арсенал в сезоне 2006/07 — первом на «Эмирейтс»","P:henry lehmann almunia eboue toure gallas senderos djourou clichy hoyte traore gilberto fabregas flamini hleb rosicky ljungberg baptista denilson diaby song vanpersie adebayor walcott aliadiere"],
+/* 34 */ ["Назови игрока, сыгравшего за Арсенал в сезоне 2013/14","P:ozil ramsey giroud cazorla szczesny fabianski sagna jenkinson mertesacker koscielny vermaelen monreal gibbs arteta flamini wilshere rosicky oxlade podolski walcott gnabry bendtner sanogo kallstrom diaby"],
+/* 35 */ ["Назови игрока, сыгравшего за Арсенал в сезоне 2015/16","P:ozil sanchez giroud cech ospina bellerin mertesacker koscielny paulista monreal gibbs debuchy chambers coquelin cazorla flamini ramsey elneny oxlade walcott welbeck jcampbell iwobi wilshere rosicky arteta"],
+/* 36 */ ["Назови игрока, сыгравшего за Арсенал в сезоне 2020/21","P:aubameyang lacazette saka smithrowe odegaard leno runarsson ryan bellerin holding gabriel luiz mari tierney cedric kolasinac mustafi xhaka partey ceballos elneny willock willian pepe nketiah martinelli nelson maitland"],
+/* 37 */ ["Назови игрока, сыгравшего за Арсенал в сезоне 2022/23","P:saka odegaard martinelli jesus saliba ramsdale turner gabriel white zinchenko tomiyasu tierney holding kiwior partey xhaka nketiah trossard fvieira jorginho elneny smithrowe nelson marquinhos cedric nwaneri"],
+/* 38 */ ["Назови игрока, сыгравшего за Арсенал в сезоне 2023/24","P:saka rice odegaard havertz raya ramsdale saliba gabriel white zinchenko tomiyasu timber kiwior partey jorginho elneny martinelli jesus trossard nketiah smithrowe fvieira nelson"],
+/* 39 */ ["Назови игрока, сыгравшего за Арсенал в сезоне 2024/25","P:saka rice odegaard havertz raya saliba gabriel white timber calafiori kiwior zinchenko lewisskelly partey jorginho merino martinelli jesus trossard sterling nwaneri"],
+/* 40 */ ["Назови клуб, против которого Арсенал играл в Премьер-лиге","C:tot:40 che:38 mun:36 liv:34 mci:30 eve:15 new:15 whu:15 avl:14 lee:8 lei:8 bla:6 sou:7 cry:6 ful:6 bha:6 bou:5 wol:6 bre:5 nfo:5 sun:4 mid:4 bol:4 sto:4 wba:4 wat:4 bur:4 por:3 nor:3 wig:3 qpr:3 swa:3 shw:3 shu:3 cov:3 der:3 ips:3 bir:3 hul:3 cha:3 wim:3 rea:2 car:2 hud:2 lut:2 blp:2 bns:1 brd:1 old:1 swi:1"],
+/* 41 */ ["Назови клуб, против которого Арсенал играл матч АПЛ на «Хайбери» (1992–2006)","C:tot che mun liv avl eve new lee whu bla mci sou mid cov wim shw lei der cha bol ful por nor nfo ips sun wba cry bir qpr shu wat brd bns old swi wig wol"],
+/* 42 */ ["Назови клуб, против которого Арсенал играл матч АПЛ на «Эмирейтс» (2006–2025)","C:tot che mun liv mci new eve whu avl lei sou cry ful bha bou wol bre nfo lee bur sun wba sto wat swa nor wig bla bol mid por qpr hul hud car rea shu bir der cha blp lut ips"],
+/* 43 */ ["Назови соперника Арсенала по высшей лиге Англии в чемпионском сезоне 1988/89","C:liv:30 tot:22 mun:20 eve:12 nfo:10 whu:8 new:8 avl:6 sou:5 nor:6 shw:4 qpr:4 der:4 cov:4 wim:5 mid:3 mlw:3 lut:3 cha:3"],
+/* 44 */ ["Назови соперника Арсенала по высшей лиге Англии в чемпионском сезоне 1990/91","C:liv:30 tot:22 mun:20 che:15 lee:10 mci:8 eve:8 nfo:6 avl:6 cry:5 wim:4 sou:4 qpr:4 nor:3 cov:3 der:3 lut:3 shu:3 sun:3"],
+/* 45 */ ["Назови соперника Арсенала в первом сезоне Премьер-лиги 1992/93","C:mun:25 tot:22 liv:18 che:12 avl:10 lee:8 bla:8 eve:6 mci:6 nor:6 nfo:5 sou:4 qpr:4 cov:3 cry:3 ips:3 mid:3 old:3 shu:3 shw:4 wim:3"],
+/* 46 */ ["Назови соперника Арсенала по АПЛ в сезоне 1993/94","C:mun:25 tot:22 liv:18 che:12 new:12 bla:10 avl:8 lee:8 eve:6 mci:6 whu:6 nor:5 sou:4 qpr:4 cov:3 ips:3 old:3 shu:3 shw:3 swi:3 wim:3"],
+/* 47 */ ["Назови соперника Арсенала по АПЛ в сезоне 1995/96 — первом для Бергкампа","C:mun:25 new:20 tot:20 liv:18 che:10 bla:10 avl:8 lee:6 eve:6 mci:5 whu:5 mid:4 nfo:4 sou:4 qpr:3 shw:3 cov:3 wim:3 bol:3"],
+/* 48 */ ["Назови соперника Арсенала по АПЛ в сезоне 1996/97 — первом для Венгера","C:mun:25 new:20 tot:20 liv:18 che:12 avl:8 bla:6 lee:6 eve:6 whu:5 mid:4 nfo:4 sou:4 lei:4 shw:3 der:3 sun:3 cov:3 wim:3"],
+/* 49 */ ["Назови соперника Арсенала по АПЛ в чемпионском сезоне 1997/98","C:mun:25 tot:20 liv:18 che:15 new:12 bla:8 avl:6 lee:6 eve:6 whu:5 lei:4 sou:4 der:4 cov:3 shw:3 wim:3 cry:3 bol:3 bns:2"],
+/* 50 */ ["Назови соперника Арсенала по АПЛ в сезоне 1998/99","C:mun:25 tot:20 che:18 liv:16 lee:10 new:10 avl:8 bla:5 whu:5 eve:5 mid:4 lei:4 der:4 sou:4 shw:3 cov:3 wim:3 cha:3 nfo:3"],
+/* 51 */ ["Назови соперника Арсенала по АПЛ в сезоне 1999/2000","C:mun:25 tot:20 che:18 liv:16 lee:12 new:10 avl:8 whu:5 eve:5 mid:4 lei:4 der:4 sou:4 sun:4 shw:3 cov:3 wim:3 brd:2 wat:3"],
+/* 52 */ ["Назови соперника Арсенала по АПЛ в чемпионском сезоне 2001/02","C:mun:25 tot:20 liv:18 che:16 new:12 lee:10 avl:6 eve:5 whu:5 bla:4 mid:4 sou:4 lei:3 der:3 ips:3 ful:4 cha:3 bol:3 sun:3"],
+/* 53 */ ["Назови соперника «Непобедимых» по АПЛ в сезоне 2003/04","C:tot:25 che:22 mun:22 liv:18 new:10 mci:8 avl:6 lee:6 eve:5 bla:4 ful:4 mid:4 sou:4 bol:3 cha:3 bir:3 lei:3 por:3 wol:3"],
+/* 54 */ ["Назови соперника Арсенала по АПЛ в сезоне 2004/05","C:che:25 mun:25 tot:20 liv:18 new:10 eve:8 avl:6 mci:6 bla:4 bol:4 ful:4 mid:4 sou:4 cha:3 bir:3 por:3 cry:3 nor:3 wba:3"],
+/* 55 */ ["Назови соперника Арсенала по АПЛ в сезоне 2005/06","C:che:25 mun:25 tot:20 liv:18 new:8 eve:6 avl:6 mci:6 whu:6 bla:4 bol:4 ful:4 mid:4 cha:3 bir:3 por:3 sun:3 wba:3 wig:3"],
+/* 56 */ ["Назови соперника Арсенала по АПЛ в сезоне 2006/07 — первом на «Эмирейтс»","C:che:25 mun:25 tot:20 liv:18 new:8 eve:6 avl:6 mci:6 whu:6 bla:4 bol:4 ful:4 mid:4 cha:3 por:3 rea:3 shu:3 wat:3 wig:3"],
+/* 57 */ ["Назови соперника Арсенала по АПЛ в сезоне 2007/08","C:mun:25 che:25 tot:20 liv:18 new:8 eve:6 avl:6 mci:6 whu:6 bla:4 bol:4 ful:4 mid:4 por:3 rea:3 wig:3 sun:3 bir:3 der:3"],
+/* 58 */ ["Назови соперника Арсенала по АПЛ в сезоне 2011/12 — когда ван Перси забил 30","C:mci:25 mun:25 tot:20 che:20 liv:18 new:8 eve:6 avl:5 bla:3 bol:3 ful:3 nor:3 qpr:3 sto:4 sun:3 swa:3 wba:3 wig:3 wol:3"],
+/* 59 */ ["Назови соперника Арсенала по АПЛ в сезоне 2013/14","C:mci:25 liv:22 che:22 mun:20 tot:20 eve:8 new:6 sou:5 avl:5 whu:5 sto:4 sun:3 swa:3 wba:3 hul:4 nor:3 ful:3 car:3 cry:3"],
+/* 60 */ ["Назови соперника Арсенала по АПЛ в сезоне 2015/16 — когда чемпионом стал «Лестер»","C:lei:22 tot:22 mci:20 che:20 mun:20 liv:18 eve:6 whu:6 sou:5 sto:4 new:4 avl:4 sun:3 swa:3 wba:3 wat:3 cry:3 bou:3 nor:3"],
+/* 61 */ ["Назови соперника Арсенала по АПЛ в сезоне 2017/18 — последнем для Венгера","C:mci:25 mun:22 tot:22 liv:20 che:20 eve:6 lei:5 bur:5 whu:5 new:4 sou:4 cry:4 bou:3 wat:3 bha:3 sto:3 swa:3 hud:3 wba:3"],
+/* 62 */ ["Назови соперника Арсенала по АПЛ в сезоне 2018/19 — первом для Эмери","C:mci:25 liv:22 tot:22 che:20 mun:20 wol:6 eve:6 lei:5 whu:5 wat:4 cry:4 new:4 bou:3 bur:3 sou:3 bha:3 car:3 ful:3 hud:3"],
+/* 63 */ ["Назови соперника Арсенала по АПЛ в сезоне 2019/20 — когда пришёл Артета","C:liv:25 mci:22 tot:22 che:20 mun:20 lei:6 wol:6 eve:5 shu:4 bur:4 sou:4 new:4 cry:4 bha:3 whu:4 avl:4 bou:3 wat:3 nor:3"],
+/* 64 */ ["Назови соперника Арсенала по АПЛ в сезоне 2020/21","C:mci:25 mun:22 liv:22 che:20 tot:20 lei:6 whu:5 avl:5 eve:5 lee:5 wol:4 cry:4 sou:4 bha:3 bur:3 new:3 ful:3 wba:3 shu:3"],
+/* 65 */ ["Назови соперника Арсенала по АПЛ в сезоне 2022/23","C:mci:25 mun:20 tot:20 liv:20 new:10 che:15 bha:6 avl:6 bre:5 ful:5 cry:4 wol:4 whu:4 lee:4 eve:4 nfo:4 bou:3 lei:3 sou:3"],
+/* 66 */ ["Назови соперника Арсенала по АПЛ в сезоне 2023/24","C:mci:25 liv:22 avl:10 tot:20 che:18 new:10 mun:18 whu:6 bha:5 wol:4 ful:4 bou:4 cry:4 bre:4 eve:4 nfo:4 lut:4 bur:3 shu:3"],
+/* 67 */ ["Назови соперника Арсенала по АПЛ в сезоне 2024/25","C:liv:25 mci:22 che:18 tot:20 mun:18 new:10 nfo:6 avl:6 bha:5 bou:5 ful:4 cry:4 bre:4 eve:4 whu:4 wol:4 ips:3 lei:3 sou:3"],
+/* 68 */ ["Назови стадион, на котором Арсенал играл в гостях в АПЛ в чемпионском сезоне 1997/98","S:oldtrafford:25 whl:22 anfield:20 bridge:18 stjames:10 villa:8 goodison:8 elland:6 upton:5 ewood:4 selhurst:4 filbert:3 dell:3 pride:3 highfield:2 hillsborough:3 reebok:2 oakwell:2"],
+/* 69 */ ["Назови стадион, на котором Арсенал играл в гостях в АПЛ в чемпионском сезоне 2001/02","S:oldtrafford:25 whl:22 anfield:20 bridge:18 stjames:10 elland:8 villa:8 goodison:8 upton:5 ewood:4 riverside:4 stmarys:4 craven:4 pride:3 filbert:3 portman:3 sol:3 valley:3 reebok:2"],
+/* 70 */ ["Назови стадион, на котором «Непобедимые» играли в гостях в АПЛ 2003/04","S:whl:22 oldtrafford:22 anfield:20 bridge:20 stjames:10 com:8 villa:8 goodison:8 elland:6 ewood:4 riverside:4 stmarys:4 standrews:3 fratton:3 molineux:3 valley:3 reebok:3 walkers:2 loftus:2"],
+/* 71 */ ["Назови стадион, на котором Арсенал играл в гостях в АПЛ в сезоне 2006/07","S:oldtrafford:22 whl:22 anfield:20 bridge:20 stjames:10 com:8 villa:8 goodison:8 upton:5 ewood:4 riverside:4 craven:4 reebok:3 fratton:3 madejski:3 bramall:2 vicarage:2 valley:2 jjb:2"],
+/* 72 */ ["Назови стадион, на котором Арсенал играл в гостях в АПЛ в сезоне 2015/16","S:oldtrafford:22 whl:22 anfield:20 bridge:20 com:12 kingpower:10 stjames:8 goodison:8 upton:5 villa:6 stmarys:4 britannia:4 vitality:3 selhurst:3 sol:3 liberty:3 vicarage:2 hawthorns:2 carrow:2"],
+/* 73 */ ["Назови стадион, на котором Арсенал играл в гостях в АПЛ в сезоне 2019/20","S:anfield:22 ths:20 oldtrafford:20 com:18 bridge:20 kingpower:6 stjames:6 goodison:6 london:6 villa:5 molineux:5 selhurst:4 stmarys:4 turf:4 bramall:4 amex:4 vitality:3 vicarage:3 carrow:2"],
+/* 74 */ ["Назови стадион, на котором Арсенал играл в гостях в АПЛ в сезоне 2024/25","S:anfield:22 com:20 ths:20 oldtrafford:18 bridge:18 stjames:8 villa:6 citygr:5 london:5 goodison:5 amex:4 molineux:4 craven:4 selhurst:4 gtech:4 vitality:3 kingpower:3 stmarys:3 portman:3"],
+/* 75 */ ["Назови соперника Арсенала в финале Кубка Англии, Кубка лиги или еврокубка (до 2025 года)","C:che:40 liv:30 mun:25 bar:30 mci:18 hul:15 avl:15 new:10 gal:12 sou:8 bir:10 shw:6 whu:5 par:5 zar:4 val:4 lee:4 ips:3 and:3 mil:3 lut:3 swi:2 shu:2 car:2"],
+/* 76 */ ["Назови клуб, с которым Арсенал играл в Кубке или Лиге чемпионов (до 2025 года)","C:bar:35 bay:35 rma:20 juv:18 mil:18 int:16 psg:15 bvb:15 fcp:12 liv:10 che:12 mun:10 ajx:10 val:8 vil:8 psv:8 oly2:6 nap:6 rom:6 gal:6 mon:6 dyk:5 sha:5 laz:5 oly:5 om:5 sev:5 s04:4 b04:4 dep:4 fen:4 celt:4 and:3 bes:3 dzg:3 hsv:3 cska:3 spm:3 lkm:3 spa:3 sla:2 ste:2 pao:3 len:3 aux:3 ben:3 scp:3 ata:3 gir:2 bsl:2 lud:2 mtp:2 udi:2 bra:2 ptz:2 sta:2 az:2 twe:2 ros:2 thu:2 aik:2 fio:2 mll:2 cel:2 aw:1 sgo:1 gra:1"],
+/* 77 */ ["Назови клуб, с которым Арсенал играл в Кубке ярмарок, Кубке кубков, Кубке УЕФА, Лиге Европы или Суперкубке УЕФА (до 2025 года)","C:che:20 mil:18 atm:15 nap:12 val:12 juv:12 psg:12 ajx:10 laz:8 ben:8 scp:8 oly2:6 par:8 gal:8 vil:8 psv:6 dep:5 sam:5 zar:5 and:5 fen:5 cska:5 spm:4 crv:4 koe:4 wer:4 sge:4 bmg:3 pao:3 tor:3 len:3 aux:3 ren:3 nan:2 haj:2 sla:2 bat:2 qar:2 vor:2 mol:2 rap:2 dun:2 zur:2 bod:2 vgu:2 sta:2 ost:2 got:2 bro:2 ode:2 omo:2 paok:2 mag:1 lok:1 bac:1 stu:1 bev:1 rou:1 gle:1 rfcl:1 stv:1 win:1"],
+/* 78 */ ["Назови страну, клуб из которой Арсенал встречал в еврокубках (до 2025 года)","Испания~spain,испания~40;Италия~italy,италия~35;Германия~germany,германия,гдр,east germany,фрг~30;Франция~france,франция~25;Португалия~portugal,португалия~15;Нидерланды~netherlands,holland,голландия,нидерланды,-haaland,-холанд~15;Бельгия~belgium,бельгия~8;Греция~greece,греция~8;Турция~turkey,турция~8;Россия~russia,россия,ссср,ussr,soviet union~10;Украина~ukraine,украина~8;Англия~england,англия~10;Чехия~czech republic,czechia,чехия,чехословакия~5;Австрия~austria,австрия~3;Швейцария~switzerland,швейцария~4;Дания~denmark,дания~3;Норвегия~norway,норвегия~3;Швеция~sweden,швеция~3;Шотландия~scotland,шотландия~4;Северная Ирландия~northern ireland,северная ирландия~1;Ирландия~ireland,republic of ireland,ирландия~1;Румыния~romania,румыния~2;Хорватия~croatia,хорватия,югославия,yugoslavia~3;Сербия~serbia,сербия~3;Болгария~bulgaria,болгария~2;Беларусь~belarus,беларусь,белоруссия~2;Азербайджан~azerbaijan,азербайджан~2;Кипр~cyprus,кипр~1"],
+/* 79 */ ["Назови клуб, у которого Арсенал подписал игрока при Арсене Венгере (1996–2018)","C:juv:20 mil:20 mon:18 ajx:12 bdx:8 om:10 lil:6 sev:6 int:5 rma:10 zen:10 mtp:6 mla:6 eve:8 che:8 bvb:10 wer:5 koe:5 lor:4 aux:5 bar:10 fey:6 tot:6 sou:8 new:3 val:4 oly:6 s04:3 bmg:4 bsl:3 dzg:3 mun:4 str:2 psg:4 can:2 scp:2 dyk:2 cor:2 cam:2 spfc:2 chi:2 bev:2 asec:2 ser:2 vfb:2 bas:2 m60:1 fen:2 lav:1 nic:2 car:2 ips:2 lut:2"],
+/* 80 */ ["Назови клуб, у которого Арсенал подписал игрока (в том числе в аренду) при Микеле Артете (до осени 2025)","C:che:25 mci:15 rma:12 bha:12 whu:12 rso:10 cry:8 bre:8 scp:8 ajx:6 lil:5 atm:5 bol2:6 ben:4 fcp:4 and:3 shu:3 fla:2 sou:3 ner:2 spfc:2 spz:2 bou:3 val:3 b04:4 dij:2"],
+/* 81 */ ["Назови год, в котором Арсенал выиграл чемпионат, Кубок Англии, Кубок лиги или еврокубок (до 2025 года)","Y:2004:40 2002:25 1998:25 2020:20 2017:15 2015:15 2014:20 2005:12 2003:10 1989:15 1991:8 1971:12 1993:8 1994:8 1987:5 1979:5 1970:5 1953:2 1950:2 1948:2 1938:2 1936:2 1935:2 1934:2 1933:2 1931:2 1930:2"],
+/* 102 */ ["Назови игрока, сыгравшего за Арсенал при Микеле Артете (с декабря 2019 до осени 2025)","P:saka odegaard martinelli rice saliba gabriel white havertz trossard jesus raya ramsdale leno martinez runarsson ryan turner kepa timber calafiori kiwior zinchenko tomiyasu tierney lewisskelly bellerin holding luiz mari cedric kolasinac mustafi sokratis partey xhaka jorginho merino zubimendi elneny ceballos willock lokonga fvieira smithrowe nketiah pepe aubameyang lacazette willian nelson nwaneri sterling marquinhos tavares maitland gyokeres eze madueke mosquera norgaard hincapie ozil torreira guendouzi chambers"],
+/* 103 */ ["Назови соперника Арсенала по АПЛ в сезоне 2009/10","C:che:25 mun:25 tot:20 liv:20 mci:18 avl:8 eve:8 whu:5 bla:3 bol:3 bir:3 bur:3 ful:3 hul:3 por:3 sto:4 sun:3 wig:3 wol:3"],
+/* 104 */ ["Назови соперника Арсенала по АПЛ в сезоне 2012/13","C:mun:25 che:22 mci:22 tot:22 liv:18 eve:8 new:6 sou:5 avl:5 whu:5 sto:4 swa:4 wba:3 ful:3 nor:3 qpr:3 rea:3 sun:3 wig:3"],
+/* 105 */ ["Назови соперника Арсенала по АПЛ в сезоне 2021/22","C:mci:25 liv:22 che:20 tot:22 mun:20 whu:6 lei:6 bha:5 bre:5 avl:5 wol:5 new:5 cry:4 eve:4 lee:4 sou:3 bur:3 wat:3 nor:3"],
+/* 86 */ ["Назови игрока, сыгравшего за Арсенал в сезоне 2019/20","P:aubameyang lacazette ozil xhaka torreira guendouzi ceballos leno martinez bellerin sokratis mustafi luiz holding kolasinac tierney saka maitland chambers elneny willock smithrowe nketiah nelson pepe martinelli mari cedric"],
+/* 87 */ ["Назови игрока, сыгравшего за Арсенал в сезоне 2016/17","P:sanchez ozil giroud cech ospina bellerin mustafi koscielny paulista holding monreal gibbs jenkinson debuchy xhaka coquelin elneny ramsey cazorla iwobi oxlade walcott welbeck perez maitland"],
+/* 88 */ ["Назови игрока, сыгравшего за Арсенал в сезоне 2001/02 — сезоне «золотого дубля»","P:henry vieira bergkamp pires ljungberg seaman taylor rwright lauren campbell adams keown cole luzhny upson stepanovs grimandi parlour edu vanbronckhorst wiltord kanu jeffers dixon inamoto"],
+/* 89 */ ["Назови игрока, сыгравшего за Арсенал в 1970-е годы","P:brady jennings ricepat mclintock bwilson mcnab simpson storey kelly armstrong george radford kennedy graham sammels ball stapleton sunderland talbot rix young oleary nelsons rimmer howard ross gatting price macdonald hudson kidd devine vaessen hollins"],
+/* 90 */ ["Назови игрока, сыгравшего за Арсенал в 1980-е годы","P:adams rocastle thomas oleary brady jennings sansom woodcock nicholas rix talbot sunderland stapleton devine hollins mcdermott meade lchapman robson caton mariner allinson williams davis anderson quinn hayes groves caesar merson smith marwood richardson dixon winterburn bould lukic jonsson pnicholas hawley wood young price"],
+/* 91 */ ["Назови игрока, сыгравшего за Арсенал до 1939 года","P:bastin drake james hapgood buchan parker hulme jack lambert bowden moss kirchen bjohn copping male roberts joy crayston swindin dcompton lcompton brain scott lewisreg shaw whittaker"]
+];
+const LETTERS=["M","S","B","H","C","W","R","L","G","AD","KP","TUV","EFYZ","JNO"];
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const START=new Date(2026,11,14), NQ=7, TL=25, K=20, NDAYS=15;
+
+/* ---------- нормализация ---------- */
+const TR={а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"e",ж:"zh",з:"z",и:"i",й:"i",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"h",ц:"ts",ч:"ch",ш:"sh",щ:"sch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya"};
+function base(s){
+ s=String(s).toLowerCase().replace(/ø/g,"o").replace(/æ/g,"ae").replace(/ß/g,"ss").replace(/ł/g,"l").replace(/đ/g,"d").replace(/ı/g,"i").replace(/œ/g,"oe");
+ let o="";for(const ch of s)o+=(ch in TR)?TR[ch]:ch;
+ return o.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");
+}
+const phon=s=>s.replace(/dzh/g,"j").replace(/sch/g,"sh").replace(/ch/g,"ç").replace(/kh/g,"h").replace(/ph/g,"f").replace(/ck/g,"k").replace(/x/g,"ks").replace(/[cq]/g,"k").replace(/w/g,"v").replace(/y/g,"i").replace(/z/g,"s").replace(/ç/g,"ch").replace(/([a-z])\1+/g,"$1");
+const nz=s=>phon(base(s));
+const STOP=new Set(["van","der","den","de","da","dos","la","le","el","al","fc","the","real","city","siti","united","юнайтед","town","county","каунти","club","arsenal","saint","сент","ground","граунд","stand","stadium","стэдиум","park","парк","road","роуд","lane","лейн","street","bank","end","fire","sounders","plate","glory","impact","pulse","works","eagles","ahead","nationale","common","square","sporting","sociedad","rangers","wanderers","борусси","боруссия","вилла","villa","athletic","wien","вена","прага","prague","москва","moscow","мадрид","madrid","milan","милан"].map(nz));
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+
+/* ---------- справочники ---------- */
+function mkEntry(d,al,w,extraWords){
+ let nw=false;if(d[0]==="!"){nw=true;d=d.slice(1)}
+ const all=al.filter(Boolean),als=all.filter(x=>x[0]!=="-"),no=all.filter(x=>x[0]==="-").map(x=>nz(x.slice(1))),keys=[],seen=new Set();
+ const add=(s,word)=>{const k=nz(s);if(!k||seen.has(k))return;if(word&&(k.length<4||STOP.has(k)))return;seen.add(k);keys.push({k,word,num:/\d/.test(k)})};
+ add(d,false);als.forEach(x=>add(x,false));(extraWords||[]).forEach(x=>add(x,false));
+ if(!nw)[d,...als].forEach(x=>{const p=x.split(/[\s\-'’]+/).filter(Boolean);if(p.length>1)add(p[p.length-1],true)});
+ return {d,w:+w||1,keys,no};
+}
+const PL={},CL={},ST={};
+P_RAW.split("\n").forEach(l=>{const [k,ru,lat,al,f,t]=l.split("|");const lt=lat.replace("*","");const sur=lat.split("*")[1]||lat;
+ PL[k]={ru,lat:lt,sur,al:al?al.split(","):[],f:+f||1,m:t==="m"}});
+C_RAW.split("\n").forEach(l=>{const [k,ru,al,f]=l.split("|");CL[k]={ru,al:al?al.split(","):[],f:+f||1}});
+S_RAW.split("\n").forEach(l=>{const [k,ru,al,f]=l.split("|");ST[k]={ru,al:al?al.split(","):[],f:+f||1}});
+const pEntry=(k,w)=>{const p=PL[k];if(!p)throw new Error("player "+k);return Object.assign(mkEntry(p.ru,p.al,w||p.f,p.ru[0]==="!"?[p.lat]:[p.lat,p.sur]),{key:"p:"+k})};
+const cEntry=(D,k,w,pre)=>{const c=D[k];if(!c)throw new Error("key "+k);return Object.assign(mkEntry(c.ru,c.al,w||c.f),{key:pre+k})};
+
+/* ---------- вопросы ---------- */
+const ALLQ=QS.map(q=>({t:q[0],spec:q[1]}));
+LETTERS.forEach(L=>ALLQ.push({t:`Назови игрока Арсенала любой эпохи, чья фамилия в оригинальном написании начинается на латинскую ${L.split("").map(x=>"«"+x+"»").join(", ").replace(/, ([^,]*)$/," или $1")}`,spec:"L:"+L,letter:L}));
+function buildList(q){
+ const s=q.spec;
+ if(s.startsWith("L:")){const L=s.slice(2).toLowerCase();return Object.keys(PL).filter(k=>!PL[k].m&&L.includes(base(PL[k].sur)[0])).map(k=>pEntry(k))}
+ const tag=s.slice(0,2),body=s.slice(2);
+ if(tag==="P:"||tag==="C:"||tag==="S:"||tag==="Y:")return body.trim().split(/\s+/).map(t=>{const [k,w]=t.split(":");
+  if(tag==="P:")return pEntry(k,w);if(tag==="C:")return cEntry(CL,k,w,"c:");if(tag==="S:")return cEntry(ST,k,w,"s:");
+  return Object.assign(mkEntry("!"+k,[],w),{key:"y:"+k})});
+ return s.split(";").map(e=>{const [d,a,w]=e.split("~");return Object.assign(mkEntry(d,a.split(","),w),{key:"i:"+d})});
+}
+/* порядок дней: игроки, буквы, клубы/сезоны/стадионы вперемешку */
+const PLAYERS=[1,9,2,12,16,21,10,3,29,19,13,91,30,5,17,27,6,24,8,89,22,14,20,11,4,15,25,33,90,7,18,26,32,31,23,28,82,34,86,35,87,36,37,88,38,39];
+const LET=LETTERS.map((L,i)=>200+i);
+const SEAS=[53,49,52,43,44,48,56,67,45,58,60,61,63,66,47,50,51,54,55,57,59,62,64,65,46,83,84,85];
+const STAD=[70,68,74,71,69,72,73];
+const OTH=[40,75,81,76,41,79,42,77,80,78];
+const MIX=[];{let a=0,b=0,c=0;while(MIX.length<45){if(a<OTH.length&&MIX.length%5===0)MIX.push(OTH[a++]);else if(c<STAD.length&&MIX.length%6===3)MIX.push(STAD[c++]);else if(b<SEAS.length)MIX.push(SEAS[b++]);else if(a<OTH.length)MIX.push(OTH[a++]);else MIX.push(STAD[c++])}}
+const PLAN=[];{let pi=0,li=0,mi=0;for(let d=0;d<NDAYS;d++){const np=d===0?4:3,nl=d<14?1:0,nm=NQ-np-nl;const P=PLAYERS.slice(pi,pi+np),Lx=LET.slice(li,li+nl),M=MIX.slice(mi,mi+nm);pi+=np;li+=nl;mi+=nm;
+ const day=[];let i=0;while(day.length<NQ){const r=i%3;if(r===0&&P.length)day.push(P.shift());else if(r===1&&M.length)day.push(M.shift());else if(r===2&&Lx.length)day.push(Lx.shift());else if(M.length)day.push(M.shift());else if(P.length)day.push(P.shift());else day.push(Lx.shift());i++}
+ if(d>0){const r=d%5;const head=day.shift();for(let k=0;k<r;k++)day.push(day.shift());day.unshift(head)}
+ PLAN.push(day)}}
+/* id: 1..88 = QS, 200+ = буквы */
+function qById(id){return id>=200?ALLQ[QS.length+(id-200)]:ALLQ[id-1]}
+const qobj=(d,q)=>qById(PLAN[d-1][q]);
+const cache={};
+function ans(d,q){const k=d+"-"+q;return cache[k]||(cache[k]=buildList(qobj(d,q)))}
+const promptOf=(d,q)=>qobj(d,q).t;
+function findAns(list,input){
+ const n=nz(input);if(!n)return -1;const nd=/\d/.test(n);let best=-1,bs=99;
+ list.forEach((a,i)=>{if(a.no.includes(n))return;a.keys.forEach(k=>{let dist;
+  if(k.num||nd){if(n!==k.k)return;dist=0}
+  else{const L=k.k.length,thr=k.word?(L<6?0:1):(L<6?0:L<10?1:2);if(Math.abs(n.length-L)>(thr?1:0))return;dist=lev(n,k.k);if(dist>thr)return}
+  const sc=dist+(k.word?.5:0)-a.w/1e4;if(sc<bs){bs=sc;best=i}})});
+ return best;
+}
+
+/* ---------- очки ---------- */
+const TIERS=[{n:"Пенальти",min:0,hex:"#9aa3b5",e:"⬜"},{n:"Гол с игры",min:35,hex:"#3fae4f",e:"🟩"},{n:"В девятку",min:55,hex:"#4fa3ff",e:"🟦"},{n:"Ножницы",min:75,hex:"#ff8a1f",e:"🟧"},{n:"Один на миллион",min:90,hex:"#ffd23f",e:"🟨"}];
+const tierOf=p=>{let t=0;TIERS.forEach((x,i)=>{if(p>=x.min)t=i});return t};
+const points=s=>Math.max(5,Math.min(100,Math.round(100-30*Math.log10(Math.max(s,1e-6)*1000))));
+let cnt={};
+/* ответ хранится как индекс в списке вариантов */
+function stats(d,q){
+ const L=ans(d,q),c=cnt[d+"-"+q]||{n:0,c:{}},W=L.reduce((s,a)=>s+a.w,0);
+ const out=L.map((a,i)=>({k:i,d:a.d,s:(a.w/W*K+(c.c[i]||0))/(K+c.n)}));
+ for(const k in c.c)if(k.startsWith("x:"))out.push({k,d:k.slice(2),s:(c.c[k])/(K+c.n)});
+ return out;
+}
+function shareOf(d,q,a){const c=cnt[d+"-"+q]||{n:0,c:{}};if(typeof a==="number")return stats(d,q)[a].s;const L=ans(d,q),W=L.reduce((s,x)=>s+x.w,0);return (0.4/W*K+(c.c[a]||0))/(K+c.n)}
+const ansName=(d,q,a)=>typeof a==="number"?(a>=0?ans(d,q)[a].d:"мимо"):String(a).slice(2);
+
+/* ---------- дни ---------- */
+const today0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const dayNow=()=>Math.round((today0()-START)/864e5)+1;
+const openMax=()=>Math.max(1,Math.min(NDAYS,dayNow()));
+const fmtD=d=>{const x=new Date(START);x.setDate(x.getDate()+d-1);return x.toLocaleDateString("ru-RU",{day:"numeric",month:"short"})};
+
+/* ---------- состояние ---------- */
+let S={nick:"",league:"",lname:"",days:{}};
+try{const r=JSON.parse(localStorage.getItem("kanon3")||"null");if(r&&r.days)S=Object.assign(S,r)}catch(e){}
+function store(){try{localStorage.setItem("kanon3",JSON.stringify(S))}catch(e){}push()}
+const DY=d=>S.days[d];
+let sel=openMax(),cur=null,timerId=0;
+
+/* ---------- общая таблица (Firebase) ---------- */
+let cloud=null,me=null,ownLoaded=false,writing=false,pend=false,players={},dbState="wait";
+function clean(days){const o={};for(const k in days){const v=days[k];if(!v||!Array.isArray(v.a))continue;o[k]={a:v.a.slice(0,NQ).map(x=>Number.isInteger(x)?x:-1),p:v.p.slice(0,NQ).map(x=>Math.max(0,Math.min(100,x|0))),s:Math.max(0,Math.min(700,v.s|0)),done:!!v.done}}return o}
+async function push(){
+ if(!cloud||!ownLoaded)return;if(writing){pend=true;return}writing=true;
+ try{await cloud.save({u:me,nick:(S.nick||"Игрок").slice(0,24),league:(S.league||"").slice(0,16),lname:(S.lname||"").slice(0,32),days:clean(S.days),t:Date.now()});if(dbState!=="ok"){dbState="ok";renderLeague()}}
+ catch(e){console.warn(e);dbState="err";renderLeague()}
+ writing=false;if(pend){pend=false;push()}
+}
+function buildCounts(){
+ cnt={};
+ Object.values(players).forEach(p=>{
+  if(!p||p.u===me||!p.days||typeof p.days!=="object")return;
+  for(const d in p.days){const v=p.days[d],dn=+d;if(!v||!Array.isArray(v.a)||!(dn>=1&&dn<=NDAYS))continue;
+   v.a.slice(0,NQ).forEach((ai,q)=>{if(!Number.isInteger(ai)||ai<0||ai>=ans(dn,q).length)return;const k=dn+"-"+q,o=cnt[k]||(cnt[k]={n:0,c:{}});o.n++;o.c[ai]=(o.c[ai]||0)+1})}
+ });
+}
+/* вызывается модулем Firebase в конце страницы */
+window.kanonCloud=async(api,err)=>{
+ if(!api){dbState=err==="noconfig"?"none":"err";if(err&&err!=="noconfig")console.warn(err);renderLeague();return}
+ cloud=api;me=api.uid;
+ try{
+  const r=await api.load();
+  if(r){
+   if(!S.nick&&r.nick)S.nick=String(r.nick).slice(0,24);
+   if(!S.league&&r.league){S.league=String(r.league).slice(0,16);S.lname=String(r.lname||"").slice(0,32)}
+   const rd=r.days||{};for(const k in rd){const v=rd[k],l=S.days[k];if(v&&Array.isArray(v.a)&&(!l||v.a.length>l.a.length))S.days[k]={a:v.a.slice(),p:(v.p||[]).slice(),s:v.s|0,done:!!v.done}}
+  }
+  ownLoaded=true;dbState="ok";
+  try{localStorage.setItem("kanon3",JSON.stringify(S))}catch(e){}
+  push();
+  api.listen(list=>{players={};list.forEach(v=>{if(v&&typeof v.u==="string")players[v.u]=v});buildCounts();renderLeague()},e=>{console.warn(e);dbState="err";renderLeague()});
+  if(!cur)renderCard();renderDays();renderLeague();
+ }catch(e){console.warn(e);dbState="err";renderLeague()}
+};
+setTimeout(()=>{if(dbState==="wait"){dbState="slow";renderLeague()}},12000);
+
+/* ---------- сцена «Эмирейтс» ---------- */
+const scene=(()=>{
+ const cv=$("cv"),g=cv.getContext("2d"),W=192,H=108,RM=matchMedia("(prefers-reduced-motion: reduce)").matches,shout=$("shout");
+ const FONT={A:"010101111101101",R:"110101110101101",S:"011100010001110",E:"111100110100111",N:"101111111111101",L:"100100100100111",C:"011100100100011",O:"010101101101010",Y:"101101010010010",G:"011100101101011",V:"101101101101010",0:"111101101101111",1:"010110010010111",2:"110001010100111",3:"110001010001110",4:"101101111001001",5:"111100110001110",6:"011100111101111",7:"111001010010010",8:"111101111101111",9:"111101111001110","-":"000000111000000",":":"000010000010000"," ":"000000000000000"};
+ function txt(s,x,y,c,sc){sc=sc||1;g.fillStyle=c;for(const ch of s){const f=FONT[ch]||FONT[" "];for(let i=0;i<15;i++)if(f[i]==="1")g.fillRect(x+(i%3)*sc,y+((i/3)|0)*sc,sc,sc);x+=4*sc}}
+ const K1=["...ddd...","...sss...","...sss...",".ggggggg.","wgggggggw","w.ggggg.w","..ggggg..","..kkkkk..","..kk.kk..","..ss.ss..","..ss.ss..","..bb.bb.."];
+ const KC={d:"#2b1a10",s:"#e0a875",g:"#b6e32c",w:"#ffffff",k:"#1a1a1a",b:"#111111"};
+ const S1=["...ddd...","...ddd...","...sss...",".WrrrrrW.","WWrrrrrWW","s.rrrrr.s","..rrrrr..","..WWWWW..","..WW.WW..","..ss.ss..","..WW.WW..","..WW.WW..","..bb.bb.."];
+ const S2=["...ddd...","...ddd...","...sss...",".WrrrrrW.","WWrrrrrWW","s.rrrrr.s","..rrrrr..","..WWWWW..","..WW..WW.","..ss...ss","..WW....W","..WW.....","..bb....."];
+ const SC={d:"#2b1a10",s:"#c98d5f",r:"#db0007",W:"#f4f4f4",b:"#111111"};
+ const CN=["......GGGGGGGGGGG.","....GGGGGGGGGGGGGG","..GGGGGGGGGGGGGGG.",".GGGGGGGGGGG......","GGGGGGG...........","..bbb...bbb.......",".bbbbb.bbbbb......",".bb.bb.bb.bb......","..bbb...bbb......."];
+ const CC={G:"#e8b638",b:"#5a2f10"};
+ let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+ const edge=x=>7+Math.round(((x-96)/96)**2*4);
+ const CROWD=[],CP=["#db0007","#db0007","#ffffff","#db0007","#f2f2f2","#9c0d10","#ffffff","#1c2f66"];
+ for(let x=0;x<W;x+=2){for(let y=edge(x)+2;y<19;y+=3)CROWD.push({x,y,c:CP[(rnd()*CP.length)|0],p:rnd()*6});for(let y=28;y<39;y+=3)CROWD.push({x,y,c:CP[(rnd()*CP.length)|0],p:rnd()*6})}
+ let A=null,parts=[],netAmp=0,netX=96,netY=34,flashA=0,flashC="#fff",shake=0,excite=0,trail=[],score=0;
+ const ball={x:96,y:79,gold:false},kp={x:96,y:31,rot:0},st={x:96,y:83,flip:false,kick:false};let can=null;
+ const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
+ function spr(m,cols,x,y,rot,flipY){const h=m.length,w=m[0].length;for(let r=0;r<h;r++)for(let c=0;c<w;c++){const ch=m[r][c];if(ch===".")continue;let px=c,py=r;if(rot===1){px=h-1-r;py=c}else if(rot===-1){px=r;py=w-1-c}if(flipY)py=(rot?w:h)-1-py;g.fillStyle=cols[ch];g.fillRect(Math.round(x+px),Math.round(y+py),1,1)}}
+ function reset(){A=null;ball.x=96;ball.y=79;ball.gold=false;kp.x=96;kp.y=31;kp.rot=0;st.x=96;st.y=83;st.flip=false;st.kick=false;can=null;trail=[]}
+ function confetti(n){for(let i=0;i<n;i++)parts.push({x:Math.random()*W,y:-Math.random()*30,vx:(Math.random()-.5)*.5,vy:.35+Math.random()*.6,g:.004,l:2600+Math.random()*1800,c:["#db0007","#ffffff","#f2c23a","#ff4d4d"][(Math.random()*4)|0]})}
+ function burst(x,y,n,cols){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=.4+Math.random()*1.3;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.02,l:900+Math.random()*600,c:cols[(Math.random()*cols.length)|0]})}}
+ function smoke(x,y,n){for(let i=0;i<n;i++)parts.push({x,y,vx:Math.random()*.8,vy:-Math.random()*.6,g:-.002,l:700+Math.random()*500,c:["#d8d8d8","#a8a8a8","#ffffff"][(Math.random()*3)|0],s:2})}
+ function say(big,small,cls){shout.className="px off";void shout.offsetWidth;shout.innerHTML="<b>"+esc(big)+"</b>"+(small?"<span>"+esc(small)+"</span>":"");shout.className="px on "+(cls||"")}
+ function hush(){shout.className="px off"}
+ const bez=(a,c,b,u)=>[(1-u)*(1-u)*a[0]+2*(1-u)*u*c[0]+u*u*b[0],(1-u)*(1-u)*a[1]+2*(1-u)*u*c[1]+u*u*b[1]];
+ const PARAMS=[{fl:650,cel:1300,curve:0,arc:4},{fl:760,cel:1700,curve:10,arc:10},{fl:900,cel:2300,curve:24,arc:18},{fl:1100,cel:2900,curve:12,arc:42,bike:1},{fl:1800,cel:4300,curve:0,arc:50,cannon:1}];
+ function goal(tier,cb){
+  hush();reset();const T=PARAMS[tier],side=Math.random()<.5?-1:1;
+  const tg=[[96+side*14,40],[96+side*22,35],[96+side*27,27],[96+side*24,28],[96+side*26,27]][tier];
+  if(RM){ball.x=tg[0];ball.y=tg[1];ball.gold=tier===4;netAmp=4;netX=tg[0];netY=tg[1];say("ГОЛ!",TIERS[tier].n,"t"+tier);setTimeout(()=>{hush();reset();cb&&cb()},1400);return}
+  const run=T.cannon?1000:T.bike?520:380,start=T.cannon?[24,84]:T.bike?[96,64]:[96,79];
+  A={k:"goal",t0:performance.now(),run,T,tg,start,tier,side,cb,launched:false,impact:false};
+  if(T.cannon){can={x:-22};ball.gold=true}
+ }
+ function save(){if(A&&A.k==="goal")return;hush();reset();const side=Math.random()<.5?-1:1;A={k:"save",t0:performance.now(),run:160,T:{fl:420,cel:420,curve:6,arc:8},tg:[96+side*17,33],start:[96,79],side,launched:false};say("СЕЙВ!","мимо","miss")}
+ function post(cb){hush();reset();const side=Math.random()<.5?-1:1;if(RM){say("ШТАНГА!","время вышло","miss");setTimeout(()=>{hush();cb&&cb()},1200);return}A={k:"post",t0:performance.now(),run:300,T:{fl:520,cel:900,curve:4,arc:10},tg:[side<0?65:127,32],start:[96,79],side,cb,launched:false,impact:false}}
+ function update(now,dt){
+  const f=dt/16;
+  parts=parts.filter(p=>{p.x+=p.vx*f;p.y+=p.vy*f;p.vy+=p.g*f;p.l-=dt;return p.l>0&&p.y<H+4});
+  netAmp*=Math.pow(.93,f);flashA*=Math.pow(.9,f);shake*=Math.pow(.92,f);excite=Math.max(0,excite-dt/4000);
+  if(!A){kp.x=96+Math.sin(now/600)*3;st.kick=false;return}
+  const t=now-A.t0,T=A.T;
+  if(t<A.run){const u=t/A.run;
+   if(A.k==="goal"&&T.cannon){can.x=-22+Math.min(1,u/.7)*28;ball.x=can.x+17;ball.y=84;A.start=[ball.x,ball.y]}
+   else if(A.k==="goal"&&T.bike){st.y=83-u*22;st.flip=u>.55;ball.x=96;ball.y=Math.min(79,60+(1-u)*14);A.start=[96,st.y-2]}
+   else{st.y=86-u*3;st.kick=((t/90)|0)%2===1}
+   return}
+  if(!A.launched){A.launched=true;st.kick=true;if(A.k==="goal"&&T.cannon){smoke(can.x+18,82,26);shake=2;flashA=.25;flashC="#fff"}}
+  const tf=t-A.run,u=Math.min(1,tf/T.fl),e=A.k==="goal"&&A.tier===4?(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2):u;
+  const s=A.start,tg=A.tg,ctrl=[(s[0]+tg[0])/2-A.side*T.curve,Math.min(s[1],tg[1])-T.arc];
+  if(u<1||A.k==="save"){
+   let p=bez(s,ctrl,tg,e);
+   if(A.k==="save"&&u>=.82){const q=bez(s,ctrl,tg,.82);p=[q[0],q[1]+Math.min(10,(u-.82)*40+(tf>T.fl?(tf-T.fl)/30:0))]}
+   ball.x=p[0];ball.y=p[1];
+   if(A.k==="goal"&&A.tier>=2){trail.push([ball.x,ball.y]);if(trail.length>(A.tier===4?16:9))trail.shift()}
+   const dive=Math.max(0,(u-.3)/.7);
+   if(A.k==="goal"){if(A.tier===4){kp.rot=0;kp.x=96}else{const dir=A.tier===0?-A.side:A.side,reach=A.tier===0?18:12+A.tier*2;kp.x=96+dir*reach*dive;kp.rot=dive>.15?dir:0;kp.y=Math.max(24,Math.min(33,tg[1]-4))}}
+   else if(A.k==="save"){kp.x=96+A.side*16*Math.min(1,u/.8);kp.rot=u>.2?A.side:0;kp.y=28}
+   else{kp.x=96-A.side*10*dive;kp.rot=dive>.2?-A.side:0;kp.y=30}
+  }
+  if(A.k==="goal"&&u>=1){
+   if(!A.impact){A.impact=true;const tr=A.tier;netAmp=[4,5,6,7,9][tr];netX=tg[0];netY=tg[1];confetti([0,25,70,120,240][tr]);shake=[0,0,1,2,4][tr];flashA=[0,.15,.3,.5,.85][tr];flashC=tr===4?"#ffd23f":"#ffffff";excite=1;
+    say(tr===4?"ГОЛ ВЕКА!":tr===3?"ГОООЛ!":"ГОЛ!",TIERS[tr].n,"t"+tr);if(tr===4)burst(tg[0],tg[1],60,["#ffd23f","#ffffff","#db0007"])}
+   if(ball.y<42)ball.y+=.12*f;
+   if(A.tier>=2&&Math.random()<[0,0,.025,.05,.11][A.tier]*f)burst(14+Math.random()*164,4+Math.random()*16,18+A.tier*6,A.tier===4?["#ffd23f","#fff2a8","#ffffff"]:["#db0007","#ffffff","#f2c23a","#4fa3ff"]);
+   if(A.tier===4&&Math.random()<.08*f)flashA=Math.max(flashA,.25);
+   if(tf>T.fl+T.cel){const cb=A.cb;hush();reset();cb&&cb()}
+  }
+  if(A&&A.k==="post"&&u>=1){if(!A.impact){A.impact=true;say("ШТАНГА!","время вышло","miss");shake=1}const v=(tf-T.fl)/T.cel;ball.x=tg[0]+A.side*v*40;ball.y=tg[1]-Math.sin(Math.min(1,v)*3)*10+v*20;if(tf>T.fl+T.cel){const cb=A.cb;hush();reset();cb&&cb()}}
+  if(A&&A.k==="save"&&tf>T.fl+T.cel){hush();reset()}
+ }
+ function draw(now){
+  R(0,0,W,46,"#050b1f");
+  /* крыша Эмирейтс: прозрачный навес с белыми фермами */
+  for(let x=0;x<W;x++){const e=edge(x);for(let y=1;y<e;y++)R(x,y,1,1,((x+y)%7===0||(x-y+70)%7===0)?"#d7e1f2":"#2c3e6e")}
+  for(let x=0;x<W;x++){R(x,edge(x),1,1,"#eef3fb");if(x%12===6)R(x,edge(x)+1,1,1,"#fff6c8")}
+  for(let x=0;x<W;x+=24){R(x,2,1,1,"#fff6c8")}
+  /* верхний ярус */
+  for(let x=0;x<W;x++){const e=edge(x)+1;R(x,e,1,20-e,"#a3000a")}
+  for(let y=10;y<20;y+=3)R(0,y,W,1,"#7c0008");
+  /* светодиодный пояс между ярусами */
+  R(0,20,W,7,"#070707");
+  const sh=((now/45)|0)%120;const msg="ARSENAL  COYG  ";
+  g.save();g.beginPath();g.rect(0,20,W,7);g.clip();for(let k=-1;k<3;k++)txt(msg,-sh+k*120,21,k%2?"#ffffff":"#ff2a2a",1);g.restore();
+  /* нижний ярус */
+  R(0,27,W,13,"#b0000b");for(let y=29;y<40;y+=3)R(0,y,W,1,"#86000a");
+  const ex=excite>0;
+  for(const p of CROWD){let dy=0;if(ex)dy=((p.x+((now/110)|0))%4<2)?-1:0;else if(Math.sin(now/700+p.p*3)>.97)dy=-1;R(p.x,p.y+dy,2,2,p.c);if((p.x+p.y)%4===0)R(p.x,p.y+dy-1,1,1,"#e2b48c")}
+  /* большой экран и часы */
+  R(4,9,26,11,"#ffffff");R(5,10,24,9,"#000");txt("ARS",7,12,"#ff2a2a");txt(String(Math.min(999,score)).padStart(3,"0"),19,12,"#f2c23a");
+  const cx=182,cy=14;R(cx-5,cy-4,11,9,"#ffffff");R(cx-4,cy-5,9,11,"#ffffff");R(cx-4,cy-3,9,7,"#f4f4f4");R(cx-3,cy-4,7,9,"#f4f4f4");R(cx-1,cy-7,3,2,"#c9d4e8");const d=new Date(),hA=((d.getHours()%12)+d.getMinutes()/60)/12*6.283,mA=d.getMinutes()/60*6.283;
+  for(let i=0;i<4;i++)R(cx+Math.round(Math.sin(mA)*i),cy-Math.round(Math.cos(mA)*i),1,1,"#111");for(let i=0;i<3;i++)R(cx+Math.round(Math.sin(hA)*i),cy-Math.round(Math.cos(hA)*i),1,1,"#db0007");
+  /* рекламные щиты */
+  const bs=((now/90)|0)%16;for(let x=-16;x<W;x+=16){R(x+bs,40,16,4,((x/16)|0)%2?"#db0007":"#ffffff")}for(let x=0;x<W;x+=32)R(x+((bs*2)%32),41,4,2,"#f2c23a");
+  /* газон */
+  for(let y=44;y<H;y+=8)R(0,y,W,8,((y-44)/8)%2?"#2a8c36":"#33a042");
+  const L="#eef8ee";R(0,44,W,1,L);R(28,44,1,52,L);R(164,44,1,52,L);R(28,96,137,1,L);R(62,44,1,12,L);R(130,44,1,12,L);R(62,56,69,1,L);R(95,79,2,1,L);
+  for(let a=0;a<=1;a+=.07){R(96+Math.cos(Math.PI*a)*20,96+Math.sin(Math.PI*a)*6,1,1,L)}
+  R(66,24,62,20,"rgba(10,20,40,.35)");
+  g.fillStyle="rgba(232,238,255,.6)";
+  const off=(x,y)=>{const dd=((x-netX)**2+(y-netY)**2),o=netAmp*Math.exp(-dd/70);return [x+(x-netX)*o*.06,y-o]};
+  for(let x=66;x<=127;x+=3)for(let y=24;y<=43;y++){const p=off(x,y);g.fillRect(Math.round(p[0]),Math.round(p[1]),1,1)}
+  for(let y=24;y<=43;y+=3)for(let x=66;x<=127;x++){const p=off(x,y);g.fillRect(Math.round(p[0]),Math.round(p[1]),1,1)}
+  if(kp.rot)spr(K1,KC,kp.x-6,kp.y,kp.rot,false);else spr(K1,KC,kp.x-4,31,0,false);
+  trail.forEach((t,i)=>{g.globalAlpha=(i+1)/trail.length*.6;R(t[0]-1,t[1]-1,ball.gold?3:2,ball.gold?3:2,ball.gold?"#ffd23f":"#ffffff")});g.globalAlpha=1;
+  const gy=A&&A.launched?Math.max(44,ball.y):ball.y+1;R(ball.x-1,gy+1,3,1,"rgba(0,0,0,.35)");
+  const bc=ball.gold?"#ffd23f":"#ffffff";R(ball.x,ball.y-1,1,1,bc);R(ball.x-1,ball.y,3,1,bc);R(ball.x,ball.y+1,1,1,bc);R(ball.x,ball.y,1,1,ball.gold?"#b88a12":"#555");
+  R(64,22,2,22,"#ffffff");R(128,22,2,22,"#ffffff");R(64,22,66,2,"#ffffff");R(66,24,62,1,"#c9d3e6");
+  if(!(A&&A.k==="goal"&&A.T.cannon)){if(st.flip)spr(S1,SC,st.x-4,st.y-8,0,true);else spr(st.kick?S2:S1,SC,st.x-4,st.y,0,false)}
+  if(can)spr(CN,CC,can.x,80,0,false);
+  parts.forEach(p=>{g.globalAlpha=Math.min(1,p.l/400);const s=p.s||1;R(p.x,p.y,s,s,p.c)});g.globalAlpha=1;
+  if(flashA>.02){g.globalAlpha=flashA;R(0,0,W,H,flashC);g.globalAlpha=1}
+  cv.style.transform=shake>.1?`translate(${(Math.random()-.5)*shake*4}px,${(Math.random()-.5)*shake*4}px)`:"";
+ }
+ let last=performance.now();
+ function frame(now){const dt=Math.min(50,now-last);last=now;update(now,dt);draw(now);requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+ return {goal,save,post,reset,setScore:v=>{score=v|0}};
+})();
+
+/* ---------- игра ---------- */
+const fb=(t,cls)=>{const e=$("fb");if(e){e.textContent=t;e.className="fb"+(cls?" "+cls:"")}};
+function startDay(d){
+ const nk=$("nick");
+ if(nk){const v=nk.value.trim().slice(0,24);if(!v){nk.focus();nk.placeholder="Сначала впиши ник";return}S.nick=v}
+ const D=S.days[d]||(S.days[d]={a:[],p:[],s:0,done:false});
+ if(D.cur!=null&&D.cur===D.a.length){D.a.push(-1);D.p.push(0)}
+ D.cur=null;store();nextQ(d);
+}
+function nextQ(d){
+ const D=S.days[d],q=D.a.length;scene.setScore(D.s);
+ if(q>=NQ){D.done=true;D.cur=null;store();cur=null;scene.reset();renderAll();return}
+ D.cur=q;store();
+ cur={d,q,list:ans(d,q),t0:performance.now(),wrong:[],state:"ask"};
+ scene.reset();renderCard();renderDays();
+ clearInterval(timerId);timerId=setInterval(tick,100);tick();
+ const i=$("inp");if(i)i.focus({preventScroll:true});
+}
+const leftOf=()=>TL-((performance.now()-cur.t0)/1000);
+function tick(){
+ if(!cur||cur.state!=="ask")return;
+ const left=leftOf(),el=$("tm"),bar=$("tbar");
+ if(el)el.textContent=Math.max(0,Math.ceil(left))+" с";
+ if(bar){const on=Math.max(0,Math.ceil(left));[...bar.children].forEach((c,i)=>c.className=i<on?"":"off");bar.className="timer"+(left<=6?" low":"")}
+ if(left<=0)resolve(-1);
+}
+function guess(){
+ if(!cur||cur.state!=="ask")return;
+ const inp=$("inp"),v=inp.value.trim().slice(0,60);if(!v)return;
+ const i=findAns(cur.list,v);
+ if(i>=0){resolve(i);return}
+ const lv=v.toLowerCase();if(!cur.wrong.includes(lv))cur.wrong.push(lv);
+ renderWrong();inp.value="";fb("Мимо! Пробуй ещё, пока идёт время");scene.save();
+}
+function renderWrong(){const w=$("wrong");if(w)w.innerHTML=cur.wrong.map(x=>"<s>"+esc(x)+"</s>").join("")}
+function resolve(a){
+ clearInterval(timerId);const {d,q}=cur;cur.state="anim";
+ const D=S.days[d];let pts=0,tier=-1,share=0;
+ if(a!==-1){share=shareOf(d,q,a);pts=points(share);tier=tierOf(pts)}
+ D.a.push(a);D.p.push(pts);D.s=D.p.reduce((x,y)=>x+y,0);D.cur=null;if(D.a.length>=NQ)D.done=true;
+ store();cur.res={a,pts,tier,share};renderCard();scene.setScore(D.s);
+ const go=()=>{if(!cur)return;cur.state="reveal";renderCard();renderDays();renderLeague();const b=$("nextBtn");if(b)b.focus({preventScroll:true})};
+ if(a!==-1)scene.goal(tier,go);else scene.post(go);
+}
+function afterReveal(){const d=cur.d;if(S.days[d].done){cur=null;scene.reset();renderAll()}else nextQ(d)}
+
+/* ---------- карточка ---------- */
+const pct=s=>{const v=s*100;return(v<1?v.toFixed(1):Math.round(v))+"%"};
+function dotsHTML(d,qc){const D=DY(d)||{a:[],p:[]};let h="";for(let q=0;q<NQ;q++){let st="";if(q<D.a.length)st=D.a[q]===-1?"background:#2a2a2a":"background:"+TIERS[tierOf(D.p[q])].hex;h+=`<i style="${st}" class="${q===qc?"cur":""}"></i>`}return `<div class="dots" aria-hidden="true">${h}</div>`}
+function revealHTML(d,q,mine){
+ const st=stats(d,q).sort((a,b)=>b.s-a.s),top=st.slice(0,5),rare=st.slice(5).slice(-4).reverse();
+ const row=x=>`<div class="bar2${x.k===mine?" me":""}"><em>${esc(x.d)}</em><b style="width:${Math.max(2,Math.round(x.s/top[0].s*100))}%"></b><small>${pct(x.s)}</small></div>`;
+ return `<div class="list"><h3>Чаще всего называют</h3>${top.map(row).join("")}${rare.length?`<h3>Редкие ответы</h3>${rare.map(row).join("")}`:""}</div>`;
+}
+function renderCard(){
+ const card=$("card");
+ if(cur){
+  const {d,q}=cur;
+  if(cur.state==="ask"){
+   if(!$("gform")||card.dataset.q!==d+"-"+q){
+    card.dataset.q=d+"-"+q;
+    card.innerHTML=`<div class="qmeta"><span>Вопрос ${q+1} из ${NQ} · день ${d}</span><span id="tm">${TL} с</span></div>
+    <div class="timer" id="tbar">${"<i></i>".repeat(TL)}</div>
+    <p class="prompt">${esc(promptOf(d,q))}</p>
+    <form class="row" id="gform" autocomplete="off"><input id="inp" aria-label="Твой ответ" placeholder="Твой ответ…" maxlength="60" autocapitalize="off" spellcheck="false"><button class="btn" type="submit">Удар!</button></form>
+    <div class="fb" id="fb"></div><div class="wrong" id="wrong"></div>${dotsHTML(d,q)}`;
+    $("gform").addEventListener("submit",e=>{e.preventDefault();guess()});
+   }
+   $("inp").focus({preventScroll:true});return;
+  }
+  card.dataset.q="";
+  const r=cur.res;
+  if(cur.state==="anim"){card.innerHTML=`<div class="qmeta"><span>Вопрос ${q+1} из ${NQ}</span><span>${r.a!==-1?"Удар…":"Время!"}</span></div><p class="prompt" style="margin-top:12px">${esc(promptOf(d,q))}</p>${dotsHTML(d,q)}`;return}
+  const last=q+1>=NQ;
+  const head=r.a!==-1
+   ?`<div><span class="badge" style="background:${TIERS[r.tier].hex}">${esc(TIERS[r.tier].n)}</span></div><div><span class="big">+${r.pts}</span></div><p style="font-size:30px;font-weight:700">${esc(ansName(d,q,r.a))} · ${pct(r.share)}</p>`
+   :`<div><span class="badge" style="background:#cfd6e6">Штанга — время вышло</span></div>`;
+  card.innerHTML=`<div class="qmeta"><span>Вопрос ${q+1} из ${NQ} · день ${d}</span><span>${S.days[d].s} очк.</span></div><p class="prompt" style="margin-top:10px;font-size:clamp(24px,4.6vw,30px)">${esc(promptOf(d,q))}</p><div class="res">${head}${revealHTML(d,q,r.a)}<div><button class="btn" id="nextBtn">${last?"Итоги дня":"Дальше →"}</button></div></div>${dotsHTML(d,-1)}`;
+  $("nextBtn").addEventListener("click",afterReveal);return;
+ }
+ card.dataset.q="";
+ const d=sel,D=DY(d),locked=d>openMax();
+ if(D&&D.done){
+  const rows=D.a.map((a,q)=>{const t=a!==-1?TIERS[tierOf(D.p[q])]:null;return `<div><i style="background:${t?t.hex:"#2a2a2a"}"></i><span>${q+1}. ${esc(ansName(d,q,a))}</span><b>${a!==-1?"+"+D.p[q]:"0"}</b></div>`}).join("");
+  const unplayed=[];for(let x=1;x<=openMax();x++)if(!(DY(x)&&DY(x).done))unplayed.push(x);
+  card.innerHTML=`<div class="qmeta"><span>День ${d} · ${esc(fmtD(d))}</span><span>Матч завершён</span></div>
+  <p class="big" style="margin-top:14px">${D.s} <span style="font-size:.45em">очк.</span></p>
+  <div class="sum">${rows}</div>
+  <div class="row"><button class="btn gold" id="shareBtn">Скопировать результат</button>${unplayed.length?`<button class="btn alt" id="goUn">День ${unplayed[0]}</button>`:""}</div>
+  <p id="copyMsg" style="margin-top:8px"></p>${d===openMax()&&dayNow()<NDAYS?'<p id="cd" style="color:#5a4f45"></p>':""}`;
+  $("shareBtn").addEventListener("click",()=>copyShare(d));
+  const gu=$("goUn");if(gu)gu.addEventListener("click",()=>{sel=unplayed[0];renderCard();renderDays()});
+  countdown();scene.setScore(D.s);return;
+ }
+ const inProg=D&&D.a.length>0;
+ card.innerHTML=`<div class="qmeta"><span>${esc(fmtD(d))}</span><span>${locked?"Закрыт":inProg?"В игре":""}</span></div>
+ <h2 style="margin-top:10px">День ${d}</h2>
+ <p class="sub">${locked?"Откроется "+esc(fmtD(d)):inProg?`Вопрос ${D.a.length+1} из ${NQ}`:"7 вопросов · 25 секунд"}</p>
+ ${!locked&&!S.nick?`<div class="nick"><label for="nick">Твой ник в таблице лиги</label><input id="nick" maxlength="24" autocomplete="nickname" placeholder="Например, Ганнер"></div>`:""}
+ ${locked?"":`<button class="btn" id="goBtn">${inProg?"Продолжить":"Начать матч"}</button>`}`;
+ const gb=$("goBtn");if(gb)gb.addEventListener("click",()=>startDay(d));
+ const nk=$("nick");if(nk)nk.addEventListener("keydown",e=>{if(e.key==="Enter")startDay(d)});
+ scene.setScore(D?D.s:0);
+}
+let cdT=0;
+function countdown(){clearInterval(cdT);if(!$("cd"))return;const f=()=>{const e=$("cd");if(!e){clearInterval(cdT);return}const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,(m-n)/1000|0);e.textContent="Следующий день через "+String(s/3600|0).padStart(2,"0")+":"+String((s%3600)/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");if(s<=0){clearInterval(cdT);sel=openMax();renderAll()}};f();cdT=setInterval(f,1000)}
+function copyShare(d){
+ const D=DY(d),em=D.a.map((a,q)=>a===-1?"⬛":TIERS[tierOf(D.p[q])].e).join("");
+ const txt=`КАНОНИЛЛИОН · День ${d}/${NDAYS}\n${em}\n${D.s} очков${S.lname?" · лига «"+S.lname+"»":""}`;
+ const msg=$("copyMsg");const fall=()=>{if(msg)msg.innerHTML="<textarea readonly rows='3' style='width:100%;font:inherit'>"+esc(txt)+"</textarea>"};
+ try{navigator.clipboard.writeText(txt).then(()=>{if(msg)msg.textContent="Скопировано!"},fall)}catch(e){fall()}
+}
+
+/* ---------- календарь ---------- */
+function renderDays(){
+ const om=openMax();let h="";
+ for(let d=1;d<=NDAYS;d++){const D=DY(d),locked=d>om,done=D&&D.done,part=D&&!done&&D.a.length>0;
+  h+=`<button data-d="${d}" class="${done?"done":part?"part":""} ${d===sel?"sel":""}" ${locked||(cur&&cur.state!=="reveal")?"disabled":""} aria-label="День ${d}"><b>День ${d}</b><span>${done?D.s:part?D.a.length+"/7":locked?"—":"▶"}</span><small>${esc(fmtD(d))}</small></button>`}
+ $("days").innerHTML=h;$("dayChip").textContent=dayNow()>NDAYS?"СЕЗОН ЗАВЕРШЁН":"ДЕНЬ "+om+"/"+NDAYS;
+}
+$("days").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b||b.disabled)return;if(cur){if(cur.state!=="reveal")return;cur=null;scene.reset()}sel=+b.dataset.d;renderCard();renderDays();$("card").scrollIntoView({behavior:"smooth",block:"start"})});
+
+/* ---------- лига ---------- */
+let lgMode="day",lgDay=openMax(),lgAll=false,edit="";
+const normL=s=>String(s||"").trim().toUpperCase().slice(0,16);
+const myDisplay=()=>S.nick||"Ты";
+function leagueName(){
+ const L=normL(S.league);if(!L)return "";
+ let best=S.lname||"",bt=S.lname?(S.lt||0):-1;
+ Object.values(players).forEach(p=>{if(p&&p.u!==me&&normL(p.league)===L&&p.lname&&(+p.t||0)>bt){best=String(p.lname).slice(0,32);bt=+p.t||0}});
+ return best||L;
+}
+function renderLeague(){
+ const L=normL(S.league),ln=leagueName();
+ let h=`<div class="lrow"><span>Ты в таблице: <b>${esc(myDisplay())}</b></span>${edit==="nick"?`<input id="nkIn" maxlength="24" value="${esc(S.nick)}" aria-label="Ник"><button class="btn sm" data-a="nkSave">Сохранить</button>`:`<button class="btn alt sm" data-a="nk">Сменить ник</button>`}</div>`;
+ if(L){
+  h+=`<div class="lrow"><span class="lname">Лига «${esc(ln)}»</span><span class="lcode">код ${esc(L)}</span></div>`;
+  h+=edit==="lname"?`<div class="lrow"><input id="lnIn" maxlength="32" value="${esc(ln)}" aria-label="Название лиги"><button class="btn sm" data-a="lnSave">Сохранить</button></div>`
+   :`<div class="lrow"><button class="btn gold sm" data-a="copy">Скопировать код</button><button class="btn alt sm" data-a="ln">Переименовать</button><button class="btn alt sm" data-a="leave">Выйти из лиги</button></div>`;
+ }else{
+  h+=`<div class="lrow"><input id="newIn" maxlength="32" placeholder="Название новой лиги" aria-label="Название новой лиги"><button class="btn gold sm" data-a="create">Создать лигу</button></div>
+  <div class="lrow"><input id="joinIn" maxlength="16" placeholder="Код лиги друга" aria-label="Код лиги"><button class="btn sm" data-a="join">Вступить</button></div>`;
+ }
+ $("lbar").innerHTML=h;
+ const opts=[];for(let d=1;d<=openMax();d++)opts.push(`<option value="${d}" ${d===lgDay?"selected":""}>День ${d}</option>`);
+ $("ltabs").innerHTML=`<button aria-pressed="${lgMode==="day"}" data-m="day">По дню</button><select id="lgSel" aria-label="Выбор дня">${opts.join("")}</select><button aria-pressed="${lgMode==="season"}" data-m="season">Сезон</button>${L?`<button aria-pressed="${lgAll}" data-m="all">Все игроки</button>`:""}`;
+ $("thA").textContent="День "+lgDay;
+ let list=Object.values(players).filter(p=>p&&p.u!==me);
+ if(L&&!lgAll)list=list.filter(p=>normL(p.league)===L);
+ list.push({u:"__me",days:S.days});
+ const rows=list.map(p=>{const ds=p.days&&typeof p.days==="object"?p.days:{};let tot=0,n=0;for(const k in ds){const v=ds[k];if(v&&+k>=1&&+k<=NDAYS){tot+=Math.min(700,Math.max(0,+v.s||0));if(v.done)n++}}const dv=ds[lgDay];
+  const nm=p.u==="__me"?myDisplay():(p.nick?String(p.nick):"Игрок");return {me:p.u==="__me",nick:nm.slice(0,24),day:dv?Math.min(700,Math.max(0,+dv.s||0)):null,tot,n}});
+ rows.sort((a,b)=>lgMode==="day"?((b.day??-1)-(a.day??-1)||b.tot-a.tot):(b.tot-a.tot||b.n-a.n));
+ $("ltbody").innerHTML=rows.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${i+1}</td><td>${esc(r.nick)}</td><td class="n">${r.day==null?"—":r.day}</td><td class="n">${r.tot}</td><td class="n">${r.n}</td></tr>`).join("");
+ $("lerr").textContent=dbState==="err"?"Нет связи с таблицей — очки сохранены на этом устройстве и отправятся позже.":dbState==="none"?"Общая таблица ещё не подключена — очки сохраняются на этом устройстве.":dbState==="slow"?"Подключаемся к таблице…":"";
+}
+$("lbar").addEventListener("click",e=>{
+ const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+ if(a==="create"){const nm=$("newIn").value.trim().slice(0,32);if(!nm){$("newIn").focus();return}S.league="GUN-"+(1000+Math.floor(Math.random()*9000));S.lname=nm;S.lt=Date.now();store()}
+ if(a==="join"){const v=normL($("joinIn").value);if(!v){$("joinIn").focus();return}S.league=v;S.lname="";S.lt=0;const found=Object.values(players).find(p=>p&&normL(p.league)===v&&p.lname);if(found)S.lname=String(found.lname).slice(0,32);store()}
+ if(a==="leave"){S.league="";S.lname="";lgAll=false;store()}
+ if(a==="copy"){try{navigator.clipboard.writeText(normL(S.league)).catch(()=>{})}catch(x){}}
+ if(a==="nk"){edit="nick"}
+ if(a==="nkSave"){const v=$("nkIn").value.trim().slice(0,24);if(v)S.nick=v;edit="";store();if(!cur)renderCard()}
+ if(a==="ln"){edit="lname"}
+ if(a==="lnSave"){const v=$("lnIn").value.trim().slice(0,32);if(v){S.lname=v;S.lt=Date.now()}edit="";store()}
+ renderLeague();const f=$("nkIn")||$("lnIn");if(f)f.focus();
+});
+$("lbar").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const m={newIn:"create",joinIn:"join",nkIn:"nkSave",lnIn:"lnSave"}[e.target.id];if(m){const b=$("lbar").querySelector(`[data-a="${m}"]`);if(b)b.click()}});
+$("ltabs").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;const m=b.dataset.m;if(m==="all")lgAll=!lgAll;else lgMode=m;renderLeague()});
+$("ltabs").addEventListener("change",e=>{if(e.target.id==="lgSel"){lgDay=+e.target.value;lgMode="day";renderLeague()}});
+
+function renderAll(){renderCard();renderDays();renderLeague()}
+renderAll();
+window.__kanon={PLAN,ans,findAns,qobj,ALLQ,PL,stats,points};
+}
+</script>
+<script type="module">
+/* Подключение общей таблицы. Ключи проекта — в firebase-config.js */
+const V="10.12.2",B=`https://www.gstatic.com/firebasejs/${V}/`;
+let cfg=null;try{cfg=(await import("./firebase-config.js")).default}catch(e){}
+if(!cfg||!cfg.apiKey){window.kanonCloud(null,"noconfig")}
+else try{
+ const {initializeApp}=await import(B+"firebase-app.js");
+ const {getAuth,signInAnonymously,onAuthStateChanged}=await import(B+"firebase-auth.js");
+ const {getFirestore,doc,getDoc,setDoc,collection,onSnapshot}=await import(B+"firebase-firestore.js");
+ const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+ const user=await new Promise((res,rej)=>{const off=onAuthStateChanged(auth,u=>{if(u){off();res(u)}else signInAnonymously(auth).catch(rej)},rej)});
+ window.kanonCloud({
+  uid:user.uid,
+  load:async()=>{const s=await getDoc(doc(db,"players",user.uid));return s.exists()?s.data():null},
+  save:o=>setDoc(doc(db,"players",user.uid),o),
+  listen:(cb,err)=>onSnapshot(collection(db,"players"),qs=>cb(qs.docs.map(d=>d.data())),err)
+ });
+}catch(e){window.kanonCloud(null,e)}
+</script>
+</body>
+</html>
