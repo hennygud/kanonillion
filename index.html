@@ -1361,7 +1361,7 @@ function leagueName(){
 }
 function renderLeague(){
  const L=normL(S.league),ln=leagueName();
- let h=`<div class="lrow"><span>Ты в таблице: <b>${esc(myDisplay())}</b></span>${edit==="nick"?`<input id="nkIn" maxlength="24" value="${esc(S.nick)}" aria-label="Ник"><button class="btn sm" data-a="nkSave">Сохранить</button>`:`<button class="btn alt sm" data-a="nk">Сменить ник</button>`}</div>`;
+ let h=`<div class="lrow"><span>Ты в таблице: <b>${esc(myDisplay())}</b></span>${edit==="nick"?`<input id="nkIn" maxlength="24" value="${esc(S.nick)}" aria-label="Ник"><button class="btn sm" data-a="nkSave">Сохранить</button>`:`<button class="btn alt sm" data-a="nk">Сменить ник</button>`}<button class="btn alt sm" data-a="reset">Сбросить прогресс</button></div>`;
  if(L){
   h+=`<div class="lrow"><span class="lname">Лига «${esc(ln)}»</span><span class="lcode">код ${esc(L)}</span></div>`;
   h+=edit==="lname"?`<div class="lrow"><input id="lnIn" maxlength="32" value="${esc(ln)}" aria-label="Название лиги"><button class="btn sm" data-a="lnSave">Сохранить</button></div>`
@@ -1389,6 +1389,13 @@ $("lbar").addEventListener("click",e=>{
  if(a==="join"){const v=normL($("joinIn").value);if(!v){$("joinIn").focus();return}S.league=v;S.lname="";S.lt=0;const found=Object.values(players).find(p=>p&&normL(p.league)===v&&p.lname);if(found)S.lname=String(found.lname).slice(0,32);store()}
  if(a==="leave"){S.league="";S.lname="";lgAll=false;store()}
  if(a==="copy"){try{navigator.clipboard.writeText(normL(S.league)).catch(()=>{})}catch(x){}}
+ if(a==="reset"){
+  if(!confirm("Удалить твой ник, очки и ответы на этом устройстве и в общей таблице? Это нельзя отменить."))return;
+  const snd=S.snd;S={nick:"",league:"",lname:"",days:{}};if(snd===false)S.snd=false;
+  const fin=()=>{try{localStorage.setItem("kanon3",JSON.stringify(S))}catch(x){}location.reload()};
+  if(cloud&&ownLoaded){cloud.save({u:me,nick:"Игрок",league:"",lname:"",days:{},t:Date.now()}).then(fin,fin)}else fin();
+  return;
+ }
  if(a==="nk"){edit="nick"}
  if(a==="nkSave"){const v=$("nkIn").value.trim().slice(0,24);if(v)S.nick=v;edit="";store();if(!cur)renderCard()}
  if(a==="ln"){edit="lname"}
