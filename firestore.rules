@@ -1,6 +1,11 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'alexeypankin85@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
     match /players/{uid} {
       allow read: if true;
       allow create, update: if request.auth != null
@@ -11,6 +16,27 @@ service cloud.firestore {
         && request.resource.data.league is string && request.resource.data.league.size() <= 16
         && request.resource.data.lname is string && request.resource.data.lname.size() <= 32;
       allow delete: if false;
+    }
+    // ответы, добавленные создателем: читают все, меняет только создатель
+    match /extras/{qid} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    // заявки игроков: любой игрок может отправить свою, читает и разбирает только создатель
+    match /reports/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['u', 'nick', 'd', 'q', 'qid', 'kind', 'txt', 'note', 't', 'st'])
+        && request.resource.data.u == request.auth.uid
+        && request.resource.data.st == 'new'
+        && request.resource.data.kind in ['miss', 'bad']
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 24
+        && request.resource.data.txt is string && request.resource.data.txt.size() >= 1 && request.resource.data.txt.size() <= 60
+        && request.resource.data.note is string && request.resource.data.note.size() <= 200
+        && request.resource.data.d is int && request.resource.data.d >= 1 && request.resource.data.d <= 15
+        && request.resource.data.q is int && request.resource.data.q >= 0 && request.resource.data.q <= 6
+        && request.resource.data.qid is int
+        && request.resource.data.t is int;
+      allow read, update, delete: if isAdmin();
     }
   }
 }
