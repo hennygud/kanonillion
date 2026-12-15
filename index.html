@@ -33,6 +33,10 @@ button,input,select{font:inherit;color:inherit}
 .fi{width:100%;font:inherit;font-size:17px;padding:8px;border:3px solid #000;box-sizing:border-box;background:#fff;color:#15110f}
 .chips button{margin:4px 6px 0 0}
 .flag{background:none;border:0;cursor:pointer;font:inherit;font-size:16px;text-decoration:underline;color:#5a4f45;padding:6px 0}
+.flagb{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:5px;cursor:pointer;font:inherit;font-size:15px;line-height:1;color:#5a4f45;background:transparent;border:2px solid #b9ad99;padding:4px 8px 4px 6px;transition:background .12s,color .12s,border-color .12s}
+.flagb svg{width:11px;height:13px;flex:none}
+.flagb:hover,.flagb:focus-visible{background:var(--ink);color:var(--paper);border-color:var(--ink);outline:none}
+.flagb.solo{margin:10px 0 0}
 #adm{position:fixed;inset:0;z-index:55;background:var(--navy);overflow:auto;padding:14px}
 #adm .card{margin:12px auto;max-width:900px}
 #adm h2{margin:0 0 6px}#adm .rep{border-top:3px solid #000;padding:12px 0}
@@ -114,7 +118,8 @@ button,input,select{font:inherit;color:inherit}
 .bar2 small{font-size:22px;text-align:right}
 .bar2.me em{color:var(--red)}
 .allv{grid-column:1/-1;margin:-4px 0 12px}
-.allv summary{cursor:pointer;font-size:19px;color:#5a4f45;list-style:none;user-select:none}
+.allv summary{cursor:pointer;font-size:19px;color:#5a4f45;list-style:none;user-select:none;display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+@media(max-width:560px){.allv summary small{display:none}}
 .allv summary::-webkit-details-marker{display:none}
 .allv summary::before{content:"▸ "}.allv[open] summary::before{content:"▾ "}
 .allv summary small{font-size:16px;opacity:.75}
@@ -1689,10 +1694,11 @@ function afterReveal(){const d=cur.d;if(S.days[d].done){cur=null;scene.reset();r
 /* ---------- карточка ---------- */
 const pct=s=>{const v=s*100;return(v<1?v.toFixed(1):Math.round(v))+"%"};
 function dotsHTML(d,qc){const D=DY(d)||{a:[],p:[]};let h="";for(let q=0;q<NQ;q++){let st="";if(q<D.a.length)st=D.a[q]===-1?"background:#2a2a2a":"background:"+TIERS[tierOf(D.p[q])].hex;h+=`<i style="${st}" class="${q===qc?"cur":""}"></i>`}return `<div class="dots" aria-hidden="true">${h}</div>`}
-function allHTML(d,q,mine){
+const FLAG=`<svg viewBox="0 0 11 13" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="2" height="13" fill="currentColor"/><rect x="2" y="0" width="9" height="7" fill="#db0007"/></svg>`;
+function allHTML(d,q,mine,flag){
  const P=ptsList(d,q),st=stats(d,q).sort((a,b)=>P[a.k]-P[b.k]||b.s-a.s||a.k-b.k);
  const li=x=>`<li class="${x.k===mine?"me":""}" style="border-left-color:${TIERS[tierOf(P[x.k])].hex}">${esc(x.d)}<b>${P[x.k]}</b></li>`;
- return `<details class="allv"><summary>Все ответы · ${st.length} <small>от частых к редким →</small></summary><ol>${st.map(li).join("")}</ol></details>`;
+ return `<details class="allv"><summary><span>Все ответы · ${st.length} <small>от частых к редким →</small></span>${flag?`<button type="button" class="flagb" data-rq="${q}" title="Сообщить об ошибке в ответах">${FLAG}Ошибка?</button>`:""}</summary><ol>${st.map(li).join("")}</ol></details>`;
 }
 function revealHTML(d,q,mine){
  const P=ptsList(d,q),st=stats(d,q).sort((a,b)=>P[a.k]-P[b.k]||b.s-a.s||a.k-b.k),top=st.slice(0,5),rare=st.slice(5).slice(-4).reverse();
@@ -1722,14 +1728,14 @@ function renderCard(){
   const head=r.a!==-1
    ?`<div><span class="badge" style="background:${TIERS[r.tier].hex}">${esc(TIERS[r.tier].n)}</span></div><div><span class="big">+${r.pts}</span></div><p style="font-size:30px;font-weight:700">${esc(ansName(d,q,r.a))} · ${pct(r.share)}</p>`
    :`<div><span class="badge" style="background:#cfd6e6">Штанга — время вышло</span></div>`;
-  card.innerHTML=`<div class="qmeta"><span>Вопрос ${q+1} из ${NQ} · день ${d}</span><span>${S.days[d].s} очк.</span></div><p class="prompt" style="margin-top:10px;font-size:clamp(24px,4.6vw,30px)">${esc(promptOf(d,q))}</p><div class="res">${head}${revealHTML(d,q,r.a)}<div><button class="flag" id="rpBtn">⚑ Мой ответ должен был засчитаться</button></div><div><button class="btn" id="nextBtn">${last?"Итоги дня":"Дальше →"}</button></div></div>${dotsHTML(d,-1)}`;
+  card.innerHTML=`<div class="qmeta"><span>Вопрос ${q+1} из ${NQ} · день ${d}</span><span>${S.days[d].s} очк.</span></div><p class="prompt" style="margin-top:10px;font-size:clamp(24px,4.6vw,30px)">${esc(promptOf(d,q))}</p><div class="res">${head}${revealHTML(d,q,r.a)}<div><button class="flagb solo" id="rpBtn">${FLAG}Мой ответ должен был засчитаться</button></div><div><button class="btn" id="nextBtn">${last?"Итоги дня":"Дальше →"}</button></div></div>${dotsHTML(d,-1)}`;
   $("nextBtn").addEventListener("click",afterReveal);
   $("rpBtn").addEventListener("click",()=>openReport(d,q,cur.wrong));return;
  }
  card.dataset.q="";
  const d=sel,D=DY(d),locked=d>openMax();
  if(D&&D.done){
-  const rows=D.a.map((a,q)=>{const t=a!==-1?TIERS[tierOf(D.p[q])]:null;return `<div><i style="background:${t?t.hex:"#2a2a2a"}"></i><p class="sq">${q+1}. ${esc(promptOf(d,q))}</p><span>${esc(ansName(d,q,a))}</span><b>${a!==-1?"+"+D.p[q]:"0"}</b></div><button class="flag" data-rq="${q}">⚑ Сообщить об ошибке</button>${allHTML(d,q,a)}`}).join("");
+  const rows=D.a.map((a,q)=>{const t=a!==-1?TIERS[tierOf(D.p[q])]:null;return `<div><i style="background:${t?t.hex:"#2a2a2a"}"></i><p class="sq">${q+1}. ${esc(promptOf(d,q))}</p><span>${esc(ansName(d,q,a))}</span><b>${a!==-1?"+"+D.p[q]:"0"}</b></div>${allHTML(d,q,a,true)}`}).join("");
   const unplayed=[];for(let x=1;x<=openMax();x++)if(!(DY(x)&&DY(x).done))unplayed.push(x);
   card.innerHTML=`<div class="qmeta"><span>День ${d} · ${esc(fmtD(d))}</span><span>Матч завершён</span></div>
   <p class="big" style="margin-top:14px">${D.s} <span style="font-size:.45em">очк.</span></p>
@@ -1737,7 +1743,7 @@ function renderCard(){
   <div class="row"><button class="btn gold" id="shareBtn">Скопировать результат</button>${unplayed.length?`<button class="btn alt" id="goUn">День ${unplayed[0]}</button>`:""}</div>
   <p id="copyMsg" style="margin-top:8px"></p>${d===openMax()&&dayNow()<NDAYS?'<p id="cd" style="color:#5a4f45"></p>':""}<div class="lga" id="lgAns"></div>`;
   $("shareBtn").addEventListener("click",()=>copyShare(d));
-  card.querySelectorAll("[data-rq]").forEach(b=>b.addEventListener("click",()=>{const q=+b.dataset.rq;openReport(d,q,(D.w&&D.w[q])||[])}));
+  card.querySelectorAll("[data-rq]").forEach(b=>b.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();const q=+b.dataset.rq;openReport(d,q,(D.w&&D.w[q])||[])}));
   const gu=$("goUn");if(gu)gu.addEventListener("click",()=>{sel=unplayed[0];renderCard();renderDays()});
   countdown();scene.setScore(D.s);renderLgAns(d);
   if(!/свисток|Конец|Всё!/i.test($("comm").textContent))COMM.say("done",{d,s:D.s});return;
