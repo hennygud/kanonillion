@@ -836,7 +836,7 @@ const QS=[
 /* 7 */ ["Назови игрока Арсенала из Скандинавии, Исландии или Восточной Европы, включая бывший СССР, Балканы и Грецию (до сезона 2026/27)","P:ljungberg gyokeres limpar schwarz kallstrom larsson shaaban bendtner jensen norgaard odegaard lydersen jonsson runarsson szczesny fabianski kiwior rosicky cech arshavin zinchenko mkhitaryan hleb luzhny stepanovs suker eduardo kolasinac sokratis mavropanos"],
 /* 8 */ ["Назови игрока сборной Шотландии, Уэльса, Ирландии или Северной Ирландии, игравшего за Арсенал","P:ramsey tierney oleary brady stapleton jennings ricepat nicholas mclintock graham hartson quinn devine mcgoldrick nelsons neill morrow bwilson young ure james logie wood kelsey dickov"],
 /* 9 */ ["Назови игрока сборной Англии, который когда-либо играл за Арсенал","P:adams seaman wright saka rice cole campbell walcott wilshere dixon winterburn keown bould parlour platt merson smith thomas rocastle sansom anderson rix woodcock ball kennedy radford george storey hapgood bastin drake mercer hulme jack baker eastham upson jeffers bentley gibbs jenkinson oxlade welbeck sterling white ramsdale smithrowe lewisskelly madueke eze hollins talbot sunderland kidd richardson marwood"],
-/* 10 */ ["Назови чемпиона мира или Европы, который когда-либо играл за Арсенал (турниры до 2024 года)","P:henry vieira petit pires wiltord anelka giroud ozil podolski mertesacker mustafi fabregas cazorla raya merino zubimendi cedric jorginho jensen gilberto martinez ball eastham"],
+/* 10 */ ["Назови чемпиона мира или Европы, который когда-либо играл за Арсенал (турниры до 2024 года)","P:henry vieira petit pires wiltord anelka ~silvestre giroud ozil podolski mertesacker mustafi fabregas cazorla raya merino zubimendi cedric jorginho jensen gilberto martinez ball eastham"],
 /* 11 */ ["Назови вратаря, игравшего за Арсенал в официальных матчах","P:seaman lehmann raya cech szczesny leno ramsdale martinez fabianski almunia ospina mannone manninger lukic jennings bwilson kelsey swindin rimmer wood bartram miller taylor rwright shaaban stack ryan turner runarsson kepa"],
 /* 12 */ ["Назови главного тренера Арсенала с 1919 года (исполняющие обязанности тоже считаются)","P:wenger:90 arteta:60 graham:25 emery:25 chapman:18 rioch:8 mee:6 neill:5 howe:5 ljungberg:6 houston:3 ricepat:3 allison:3 whittaker:2 bwright:2 knighton:1 shaw:1 crayston:1 swindin:1 burtenshaw:1"],
 /* 13 */ ["Назови игрока стартового состава Арсенала в победных финалах Кубка Англии 1998, 2002 или 2003","P:henry vieira bergkamp seaman adams pires overmars anelka petit ljungberg parlour campbell cole lauren dixon winterburn keown wiltord gilberto luzhny wreh"],
@@ -975,7 +975,7 @@ function buildList(q){
  if(s.startsWith("L:")){const L=s.slice(2).toLowerCase();return Object.keys(PL).filter(k=>!PL[k].m&&!(PL[k].n&&L==="m")&&L.includes(base(PL[k].sur)[0])).map(k=>pEntry(k))}
  const tag=s.slice(0,2),body=s.slice(2);
  if(tag==="P:"||tag==="C:"||tag==="S:"||tag==="Y:")return body.trim().split(/\s+/).map(t=>{const [k,w]=t.split(":");
-  if(tag==="P:")return pEntry(k,w);if(tag==="C:")return cEntry(CL,k,w,"c:");if(tag==="S:")return cEntry(ST,k,w,"s:");
+  if(tag==="P:"){if(k[0]==="~"){const e=pEntry(k.slice(1),w);e.keys=[];e.dead=true;return e}return pEntry(k,w)}if(tag==="C:")return cEntry(CL,k,w,"c:");if(tag==="S:")return cEntry(ST,k,w,"s:");
   return Object.assign(mkEntry("!"+k,[],w),{key:"y:"+k})});
  return s.split(";").map(e=>{const [d,a,w]=e.split("~");return Object.assign(mkEntry(d,a.split(","),w),{key:"i:"+d})});
 }
@@ -1015,8 +1015,9 @@ const points=s=>Math.max(5,Math.min(100,Math.round(100-30*Math.log10(Math.max(s,
 let cnt={};
 /* ответ хранится как индекс в списке вариантов */
 /* очки фиксированы: зависят только от ответа, а не от того, что ответили другие */
-function stats(d,q){const L=ans(d,q),W=L.reduce((x,a)=>x+a.w,0);return L.map((a,i)=>({k:i,d:a.d,s:a.w/W}))}
-function shareOf(d,q,a){return Number.isInteger(a)&&a>=0?stats(d,q)[a].s:0}
+/* «мёртвые» ответы остаются в списке, чтобы не сдвигать номера в сохранённых ответах, но не считаются */
+function stats(d,q){const L=ans(d,q),W=L.reduce((x,a)=>x+(a.dead?0:a.w),0);return L.map((a,i)=>({k:i,d:a.d,s:a.w/W})).filter(x=>!L[x.k].dead)}
+function shareOf(d,q,a){return Number.isInteger(a)&&a>=0?(stats(d,q).find(x=>x.k===a)||{s:0}).s:0}
 const PTS={};
 /* «сырая» редкость: самый популярный ответ — как раньше, самые редкие — 95 */
 function rawList(d,q){
@@ -1029,7 +1030,7 @@ function rawList(d,q){
 const KANON={"1": "Джастин Хойт", "40": "Олдем", "200": "Штефан Мальц", "9": "Брайан Марвуд", "53": "Вулверхэмптон", "2": "Реми Гард", "12": "Стив Бертеншоу", "16": "Колин Пейтс", "201": "Перси Сэндс", "21": "Кристофер Рех", "70": "Лофтус Роуд", "52": "Дерби Каунти", "10": "Джордж Истэм", "49": "Барнсли", "3": "Альберто Мендес", "29": "Маруан Шамах", "43": "Миллуолл", "97": "Каба Диавара", "19": "Денис Суарес", "75": "Кардифф", "202": "Дэйв Боуэн", "13": "Кристофер Рех", "68": "Оуквелл", "81": "1930", "30": "Микаэль Сильвестр", "93": "Джимми Эшкрофт", "203": "Ли Харпер", "91": "Джо Шоу", "5": "Хуан", "45": "Олдем", "27": "Ричард Райт", "56": "Уиган", "204": "Джейсон Кроу", "17": "Иэн Юр", "67": "Ипсвич", "6": "Квинси Овусу-Абейе", "58": "Вулверхэмптон", "205": "Санчес Уотт", "24": "Пак Чу Ён", "76": "Тун", "60": "Норвич", "8": "Джордж Вуд", "89": "Пол Вассен", "206": "Ронни Рук", "22": "Виллиан", "63": "Норвич", "98": "Давид Гронден", "14": "Лукаш Фабьяньский", "61": "Хаддерсфилд", "20": "Штефан Лихтштайнер", "11": "Алан Миллер", "74": "Портман Роуд", "92": "Деннис Эванс", "4": "Томас Айсфельд", "41": "Брэдфорд", "207": "Пол Лидерсен", "15": "Бобби Гулд", "51": "Уотфорд", "79": "Лаваль", "33": "Арман Траоре", "95": "Джермейн Пеннант", "208": "Джулиан Грей", "25": "Винс Бартрам", "90": "Сигурдур Йонссон", "55": "Вест Бромвич", "18": "Роан Рикеттс", "99": "Гленн Хелдер", "209": "Мартин Анга", "7": "Рами Шаабан", "71": "Джей-Джей-Би Стэдиум", "26": "Константинос Мавропанос", "94": "Даг Лишман", "210": "Дэнни Карбассиун", "32": "Филипп Сендерос", "42": "Блэкпул", "59": "Кардифф", "31": "Крис Киуомья", "23": "Стюарт Тейлор", "211": "Стафис Тавларидис", "28": "Паоло Верначча", "69": "Рибок Стэдиум", "64": "Вест Бромвич", "82": "Рунар Алекс Рунарссон", "101": "Иэн Селли", "34": "Ким Чельстрём", "86": "Пабло Мари", "100": "Джо Бейкер", "46": "Суиндон", "35": "Джоэл Кэмпбелл", "77": "Стевнет", "212": "Нико Йеннарис", "87": "Лукас Перес", "72": "Хоторнс", "80": "Нью-Инглэнд Революшн", "37": "Маркиньос", "83": "Бернли", "213": "Огужан Озьякуп", "36": "Мэтью Райан", "88": "Дзюнъити Инамото", "73": "Кэрроу Роуд", "39": "Рахим Стерлинг", "96": "Алекс Сонг", "85": "Уотфорд", "38": "Фабио Виейра", "78": "Азербайджан"};
 function ptsList(d,q){
  const k=d+"-"+q;if(PTS[k])return PTS[k];
- const st=stats(d,q),n=st.length,ord=st.slice().sort((a,b)=>b.s-a.s||a.k-b.k),P=new Array(n);
+ const st=stats(d,q),n=st.length,ord=st.slice().sort((a,b)=>b.s-a.s||a.k-b.k),P=new Array(ans(d,q).length).fill(0);
  const kn=KANON[PLAN[d-1][q]];let ki=ord.findIndex(x=>x.d===kn);if(ki<0)ki=n-1;
  const kx=ord.splice(ki,1)[0];P[kx.k]=100;
  ord.forEach((x,r)=>{P[x.k]=TIERS[Math.min(3,Math.floor(r*4/(n-1)))].pts});
