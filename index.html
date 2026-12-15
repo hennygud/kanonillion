@@ -847,7 +847,7 @@ const QS=[
 /* 18 */ ["Назови игрока, который играл и за Арсенал, и за Ливерпуль или Тоттенхэм","P:campbell adebayor gallas jennings toure oxlade anelka sterling pennant kennedy thomas benayoun carter young robertson jenkins brownl ricketts bentley"],
 /* 19 */ ["Назови игрока, который играл и за Арсенал, и за «Барселону» или «Реал Мадрид»","P:henry fabregas ozil overmars petit hleb song vermaelen aubameyang vanbronckhorst bellerin sanchez silvinho szczesny dsuarez anelka baptista ceballos odegaard reyes diarra kepa suker"],
 /* 20 */ ["Назови игрока, который играл и за Арсенал, и за «Ювентус», «Милан», «Интер», «Рому» или «Наполи»","P:henry vieira bergkamp kanu ramsey giroud szczesny sanchez mkhitaryan flamini senderos podolski cedric lichtsteiner bendtner brady platt cole gervinho calafiori jorginho ospina"],
-/* 21 */ ["Назови игрока, забивавшего за Арсенал в АПЛ при Арсене Венгере","P:henry vanpersie bergkamp pires wright anelka overmars kanu wiltord ljungberg vieira petit parlour adams keown gilberto edu reyes campbell toure lauren cole fabregas hleb adebayor walcott rosicky eduardo bendtner arshavin nasri vermaelen gallas song diaby flamini ramsey wilshere sagna koscielny mertesacker giroud podolski cazorla ozil sanchez oxlade welbeck gibbs monreal bellerin iwobi lacazette aubameyang xhaka mustafi mkhitaryan merson platt wreh silvinho suker winterburn dixon"],
+/* 21 */ ["Назови игрока, забивавшего за Арсенал в АПЛ при Арсене Венгере","P:henry vanpersie bergkamp pires wright anelka overmars kanu wiltord ljungberg vieira petit parlour adams keown gilberto edu reyes campbell toure lauren cole fabregas hleb adebayor walcott rosicky eduardo bendtner arshavin nasri vermaelen gallas song diaby flamini ramsey wilshere sagna koscielny mertesacker giroud podolski cazorla ozil sanchez oxlade welbeck gibbs monreal bellerin iwobi lacazette aubameyang xhaka mustafi mkhitaryan merson platt wreh silvinho suker winterburn dixon perez"],
 /* 22 */ ["Назови игрока, забивавшего за Арсенал в АПЛ при Микеле Артете (сезоны 2019/20–2024/25)","P:saka martinelli odegaard havertz trossard jesus rice gabriel saliba white nketiah lacazette aubameyang smithrowe pepe partey xhaka merino calafiori nwaneri lewisskelly nelson willian ozil"],
 /* 23 */ ["Назови игрока, перешедшего из Арсенала напрямую в другой клуб АПЛ (2000–2025, без аренд)","P:cole adebayor toure nasri clichy sagna vanpersie sanchez giroud oxlade walcott wilshere ramsdale smithrowe nketiah iwobi chambers martinez leno willock gibbs upson bentley senderos fabianski seaman pennant welbeck holding jeffers hoyte taylor rwright kanu lauren chamakh"],
 /* 24 */ ["Назови игрока Арсенала, игравшего под номером 7 (с 2000), 8 (с 1993), 9 (с 1993), 10 (с 1995) или 14 (с 1999)","P:henry bergkamp saka odegaard pires rosicky sanchez mkhitaryan wright ljungberg nasri arteta ramsey ceballos gallas vanpersie wilshere ozil smithrowe eze walcott aubameyang nketiah gyokeres smith merson anelka suker jeffers reyes baptista eduardo park podolski perez lacazette jesus kcampbell"],
@@ -1037,8 +1037,10 @@ function ptsList(d,q){
 }
 const ptsOf=(d,q,a)=>{if(!Number.isInteger(a)||a<0)return 0;const P=ptsList(d,q);return a<P.length?P[a]:0};
 /* пересчитать очки дня по ответам */
-function rescore(d,v){if(!v||!Array.isArray(v.a))return 0;const a=v.a.slice(0,NQ);v.p=a.map((x,q)=>ptsOf(+d,q,x));v.s=v.p.reduce((x,y)=>x+y,0);return v.s}
-const dayScore=(d,v)=>{if(!v||!Array.isArray(v.a))return 0;let t=0;v.a.slice(0,NQ).forEach((x,q)=>t+=ptsOf(+d,q,x));return t};
+/* неверные ответы, сохранённые текстом, перепроверяем по обновлённому списку */
+const fixA=(d,q,a)=>{if(typeof a==="string"&&a.length>2){const i=findAns(ans(+d,q),a.slice(2));if(i>=0)return i}return a};
+function rescore(d,v){if(!v||!Array.isArray(v.a))return 0;const a=v.a.slice(0,NQ).map((x,q)=>fixA(d,q,x));v.a=a.concat(v.a.slice(NQ));v.p=a.map((x,q)=>ptsOf(+d,q,x));v.s=v.p.reduce((x,y)=>x+y,0);return v.s}
+const dayScore=(d,v)=>{if(!v||!Array.isArray(v.a))return 0;let t=0;v.a.slice(0,NQ).forEach((x,q)=>t+=ptsOf(+d,q,fixA(d,q,x)));return t};
 const ansName=(d,q,a)=>typeof a==="number"?(a>=0?ans(d,q)[a].d:"мимо"):String(a).slice(2);
 
 /* ---------- дни ---------- */
