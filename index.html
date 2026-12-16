@@ -960,7 +960,7 @@ const QS=[
 /* 26 */ ["Назови игрока, игравшего за Арсенал при Унаи Эмери (2018–2019)","P:aubameyang lacazette ozil xhaka torreira guendouzi ramsey leno cech bellerin sokratis mustafi koscielny holding monreal kolasinac lichtsteiner maitland jenkinson mavropanos elneny mkhitaryan iwobi welbeck smithrowe nketiah willock saka martinez pepe ceballos tierney luiz martinelli chambers nelson"],
 /* 27 */ ["Назови игрока, сыгравшего за Арсенал в АПЛ в чемпионском сезоне 1997/98, 2001/02 или 2003/04","P:henry vieira bergkamp pires campbell lehmann cole ljungberg gilberto toure lauren parlour edu reyes kanu wiltord keown cygan clichy aliadiere bentley hoyte seaman dixon winterburn adams bould petit overmars wright anelka platt manninger grimandi garde hughes upson wreh boamorte vanbronckhorst luzhny taylor rwright jeffers stepanovs"],
 /* 28 */ ["Назови воспитанника академии Арсенала, сыгравшего за основной состав","P:saka smithrowe nketiah nwaneri lewisskelly willock maitland wilshere gibbs cole parlour adams keown merson rocastle thomas hayes davis oleary brady stapleton hoyte bentley iwobi akpom frimpong fabregas bellerin szczesny selley hillier hughes vernazza nelson balogun"],
-/* 29 */ ["Назови игрока, забивавшего за Арсенал в Лиге чемпионов (по сезон 2025/26 включительно)","P:henry vanpersie pires ljungberg fabregas gilberto edu adebayor walcott bendtner arshavin eduardo ramsey chamakh gervinho podolski giroud ozil sanchez welbeck saka havertz trossard martinelli jesus odegaard rice merino gabriel nwaneri bergkamp nasri oxlade wilshere diaby kanu wiltord overmars rosicky perez keown parlour hleb campbell koscielny vieira gyokeres madueke eze timber cole lauren gallas vermaelen baptista reyes toure silvinho"],
+/* 29 */ ["Назови игрока, забивавшего за Арсенал в Лиге чемпионов (по сезон 2025/26 включительно)","P:henry vanpersie pires ljungberg fabregas gilberto edu adebayor walcott bendtner arshavin eduardo ramsey chamakh gervinho podolski giroud ozil sanchez welbeck saka havertz trossard martinelli jesus odegaard rice merino gabriel nwaneri bergkamp nasri oxlade wilshere diaby kanu wiltord overmars rosicky perez keown parlour hleb campbell koscielny vieira gyokeres madueke eze timber cole lauren gallas vermaelen baptista reyes toure silvinho sanogo@85"],
 /* 30 */ ["Назови игрока, забивавшего за Арсенал «Тоттенхэму» в АПЛ (до 2025 года)","P:henry pires vieira adebayor vanpersie walcott sagna rosicky gallas silvestre bendtner mertesacker podolski giroud cazorla lauren ljungberg sanchez mustafi lacazette aubameyang partey xhaka jesus saka odegaard gibbs fabregas smithrowe havertz gabriel trossard"],
 /* 31 */ ["Назови игрока, которого Арсенал купил у клуба АПЛ (с 1992 по 2025 год)","P:rice havertz white raya jesus zinchenko trossard eze madueke kepa jorginho luiz willian cech gallas campbell welbeck mkhitaryan arteta keown cedric chambers norgaard debuchy silvestre jeffers rwright kiwomya"],
 /* 32 */ ["Назови игрока, сыгравшего за Арсенал в сезоне 2005/06 — последнем на «Хайбери»","P:henry lehmann almunia eboue lauren toure campbell senderos cole clichy gilberto fabregas flamini hleb ljungberg pires reyes vanpersie bergkamp adebayor diaby song cygan"],
@@ -1080,6 +1080,8 @@ function buildList(q){
  if(s.startsWith("L:")){const L=s.slice(2).toLowerCase();return Object.keys(PL).filter(k=>!PL[k].m&&!(PL[k].n&&L==="m")&&L.includes(base(PL[k].sur)[0])).map(k=>pEntry(k))}
  const tag=s.slice(0,2),body=s.slice(2);
  if(tag==="P:"||tag==="C:"||tag==="S:"||tag==="Y:")return body.trim().split(/\s+/).map(t=>{const [k,w]=t.split(":");
+  /* key@85 — поздний ответ: добавлен после начала дня, фиксированные очки, не сдвигает редкость остальных */
+  if(tag==="P:"&&k.includes("@")){const [kk,fp]=k.split("@");return Object.assign(pEntry(kk,1),{ex:true,fix:XPTS.includes(+fp)?+fp:30})}
   if(tag==="P:"){if(k[0]==="~"){const e=pEntry(k.slice(1),w);e.keys=[];e.dead=true;return e}return pEntry(k,w)}if(tag==="C:"){if(k[0]==="~"){const e=cEntry(CL,k.slice(1),w,"c:");e.keys=[];e.dead=true;return e}return cEntry(CL,k,w,"c:")}if(tag==="S:")return cEntry(ST,k,w,"s:");
   return Object.assign(mkEntry("!"+k,[],w),{key:"y:"+k})});
  return s.split(";").map(e=>{const [d,a,w]=e.split("~");return Object.assign(mkEntry(d,a.split(","),w),{key:"i:"+d})});
@@ -1118,7 +1120,7 @@ function withExtra(B,X){
 }
 function ans(d,q){const k=d+"-"+q;return cache[k]||(cache[k]=withExtra(buildList(qobj(d,q)),EXTRA[qidOf(d,q)]))}
 /* засчитано вручную до появления админки: id вопроса → {id игрока: номер ответа} */
-const GRANTS={21:{"5ca9c9RjHYbe4p3OzgGNgHAJ6h13":68}};
+const GRANTS={21:{"5ca9c9RjHYbe4p3OzgGNgHAJ6h13":68},29:{"MZHzmIif9gM9RSlRFPS1GEoM26k1":58}};
 function grantOf(d,q,u){const X=EXTRA[qidOf(+d,q)],G=GRANTS[qidOf(+d,q)];let g=X&&X.g&&u?X.g[u]:undefined;if(g===undefined&&G&&u)g=G[u];return Number.isInteger(g)&&g>=0&&g<ans(+d,q).length?g:-1}
 const promptOf=(d,q)=>qobj(d,q).t;
 function findAns(list,input){
