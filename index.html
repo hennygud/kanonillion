@@ -1122,7 +1122,7 @@ function ans(d,q){const k=d+"-"+q;return cache[k]||(cache[k]=withExtra(buildList
 /* засчитано вручную до появления админки: id вопроса → {id игрока: номер ответа} */
 const GRANTS={21:{"5ca9c9RjHYbe4p3OzgGNgHAJ6h13":68},29:{"MZHzmIif9gM9RSlRFPS1GEoM26k1":58}};
 /* замена уже засчитанного ответа по решению создателя: id вопроса → {id игрока: номер ответа} */
-const SWAPS={29:{"5ca9c9RjHYbe4p3OzgGNgHAJ6h13":58}};
+const SWAPS={29:{"5ca9c9RjHYbe4p3OzgGNgHAJ6h13":58},75:{"MZHzmIif9gM9RSlRFPS1GEoM26k1":14}};
 function grantOf(d,q,u){const X=EXTRA[qidOf(+d,q)],G=GRANTS[qidOf(+d,q)];let g=X&&X.g&&u?X.g[u]:undefined;if(g===undefined&&G&&u)g=G[u];return Number.isInteger(g)&&g>=0&&g<ans(+d,q).length?g:-1}
 const promptOf=(d,q)=>qobj(d,q).t;
 function findAns(list,input){
