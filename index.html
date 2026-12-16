@@ -1170,7 +1170,7 @@ const ptsOf=(d,q,a)=>{if(!Number.isInteger(a)||a<0)return 0;const P=ptsList(d,q)
 /* пересчитать очки дня по ответам */
 /* неверные ответы, сохранённые текстом, перепроверяем по обновлённому списку */
 /* u — id игрока: ответ «мимо» засчитывается, если создатель одобрил его заявку */
-const fixA=(d,q,a,u)=>{const sw=u&&SWAPS[qidOf(+d,q)];if(sw&&Number.isInteger(sw[u])&&sw[u]<ans(+d,q).length)return sw[u];if(typeof a==="string"&&a.length>2){const i=findAns(ans(+d,q),a.slice(2));if(i>=0)return i}if(a===-1&&u){const g=grantOf(d,q,u);if(g>=0)return g}return a};
+const fixA=(d,q,a,u)=>{const X=u&&EXTRA[qidOf(+d,q)],xs=X&&X.s&&X.s[u];if(Number.isInteger(xs)&&xs>=0&&xs<ans(+d,q).length)return xs;if(xs===-1)return -1;const sw=u&&SWAPS[qidOf(+d,q)];if(sw&&Number.isInteger(sw[u])&&sw[u]<ans(+d,q).length)return sw[u];if(typeof a==="string"&&a.length>2){const i=findAns(ans(+d,q),a.slice(2));if(i>=0)return i}if(a===-1&&u){const g=grantOf(d,q,u);if(g>=0)return g}return a};
 function rescore(d,v,u){if(!v||!Array.isArray(v.a))return 0;const a=v.a.slice(0,NQ).map((x,q)=>fixA(d,q,x,u));v.a=a.concat(v.a.slice(NQ));v.p=a.map((x,q)=>ptsOf(+d,q,x));v.s=v.p.reduce((x,y)=>x+y,0);return v.s}
 const dayScore=(d,v,u)=>{if(!v||!Array.isArray(v.a))return 0;let t=0;v.a.slice(0,NQ).forEach((x,q)=>t+=ptsOf(+d,q,fixA(d,q,x,u)));return t};
 const ansName=(d,q,a)=>typeof a==="number"?(a>=0?ans(d,q)[a].d:"мимо"):String(a).slice(2);
@@ -1944,7 +1944,25 @@ function manualHTML(){
   h+=`</table>`}
  const kl=(Array.isArray(X.kill)?X.kill:[]).filter(i=>L[i]);
  if(kl.length)h+=`<h3 style="margin-top:14px">Убранные ответы</h3><table>${kl.map(i=>`<tr><td>${esc(L[i].d)}</td><td><button class="btn alt sm" data-x="unkill" data-i="${i}">Вернуть</button></td></tr>`).join("")}</table>`;
+ h+=swapHTML(d,q);
  return h+allHTML(d,q,-1)+`</div>`;
+}
+/* засчитать или заменить ответ конкретному игроку */
+function swapHTML(d,q){
+ const qid=qidOf(d,q),L=ans(d,q),P=ptsList(d,q),X=EXTRA[qid]||{},S=X.s||{};
+ const ps=Object.values(players).filter(p=>p&&p.days&&p.days[d]&&Array.isArray(p.days[d].a)&&q<p.days[d].a.length)
+  .sort((a,b)=>String(a.nick||"").localeCompare(String(b.nick||"")));
+ const cur=u=>{const p=players[u];const a=fixA(d,q,p.days[d].a[q],u);return Number.isInteger(a)&&a>=0&&L[a]?`«${esc(L[a].d)}» · ${P[a]}`:"мимо"};
+ let h=`<h3 style="margin-top:14px">Засчитать или заменить ответ игроку</h3>`;
+ if(!ps.length)return h+`<p class="meta">Этот вопрос ещё никто не сыграл.</p>`;
+ const sel=$("swP_"+qid)?$("swP_"+qid).value:ps[0].u;
+ h+=`<div class="two"><div><label>Игрок</label><select class="fi" id="swP_${qid}">${ps.map(p=>`<option value="${esc(p.u)}" ${p.u===sel?"selected":""}>${esc(String(p.nick||"Игрок").slice(0,24))}${p.league?" · "+esc(p.league):""}</option>`).join("")}</select></div>
+  <div><label>Сейчас засчитано</label><p id="swCur_${qid}" style="margin:8px 0">${players[sel]?cur(sel):""}</p></div></div>
+  <div class="two"><div><label>Новый ответ</label><select class="fi" id="swA_${qid}"><option value="-2">— выбери —</option><option value="-1">мимо (0 очков)</option>${L.map((a,k)=>a.dead||a.kill?"":`<option value="${k}">${esc(a.d)} · ${P[k]}</option>`).join("")}</select></div>
+  <div><label>&nbsp;</label><button class="btn" data-x="swap">Засчитать</button></div></div>`;
+ const ch=Object.keys(S).filter(u=>players[u]);
+ if(ch.length)h+=`<table>${ch.map(u=>`<tr><td>${esc(String(players[u].nick||"Игрок"))}</td><td>${S[u]>=0&&L[S[u]]?"«"+esc(L[S[u]].d)+"» · "+P[S[u]]:"мимо"}</td><td><button class="btn alt sm" data-x="unswap" data-u="${esc(u)}">Отменить</button></td></tr>`).join("")}</table>`;
+ return h;
 }
 function admRender(){
  const box=$("adm");if(!box)return;
@@ -1992,14 +2010,17 @@ document.addEventListener("click",async e=>{
    await admAddAnswer(d,q,{d:nm,al,p,by:"",t:Date.now()},null);$("mN_"+qid).value="";$("mA_"+qid).value="";return say(`Добавлен ответ «${nm}» (${p} очк.)`,true)}
   if(x==="xsave"){const j=+b.dataset.j,p=+$("xp_"+qid+"_"+j).value;await A.editExtra(qid,v=>{if(v.add[j])v.add[j].p=p;return v},baseN(d,q));return say("Очки обновлены",true)}
   if(x==="xoff"){const j=+b.dataset.j;await A.editExtra(qid,v=>{if(v.add[j])v.add[j].off=!v.add[j].off;return v},baseN(d,q));return say("Готово",true)}
+  if(x==="swap"){const u=$("swP_"+qid).value,k=+$("swA_"+qid).value;if(k<-1||!players[u])return say("Выбери игрока и ответ",false);
+   await A.editExtra(qid,v=>{v.s[u]=k;return v},baseN(d,q));return say(`Игроку ${players[u].nick||""}: ${k>=0?"«"+ans(d,q)[k].d+"»":"мимо"}`,true)}
+  if(x==="unswap"){const u=b.dataset.u;await A.editExtra(qid,v=>{delete v.s[u];return v},baseN(d,q));return say("Замена отменена",true)}
   if(x==="unkill"){const i=+b.dataset.i;await A.editExtra(qid,v=>{v.kill=v.kill.filter(z=>z!==i);return v},baseN(d,q));return say("Ответ возвращён",true)}
  }catch(err){console.warn(err);b.disabled=false;say("Ошибка: "+(err.code||err.message||err),false)}
 });
-document.addEventListener("change",e=>{if(!e.target.closest||!e.target.closest("#adm"))return;if(e.target.id==="mD"){ADM.selD=+e.target.value;ADM.selQ=0;admRender()}else if(e.target.id==="mQ"){ADM.selQ=+e.target.value;admRender()}});
+document.addEventListener("change",e=>{if(!e.target.closest||!e.target.closest("#adm"))return;if(e.target.id==="mD"){ADM.selD=+e.target.value;ADM.selQ=0;admRender()}else if(e.target.id==="mQ"){ADM.selQ=+e.target.value;admRender()}else if(e.target.id.startsWith("swP_"))admRender()});
 const admHash=()=>{if(location.hash==="#admin")admOpen()};
 window.addEventListener("hashchange",admHash);admHash();
 
-window.__scene=scene;window.__kanon={KANON,rawList,PLAN,ans,findAns,qobj,ALLQ,PL,stats,points,ptsOf,ptsList,NDAYS,NQ,applyExtras,withExtra,grantOf,buildList};
+window.__scene=scene;window.__kanon={KANON,rawList,PLAN,ans,findAns,qobj,ALLQ,PL,stats,points,ptsOf,ptsList,NDAYS,NQ,applyExtras,withExtra,grantOf,buildList,fixA,swapHTML};
 }
 </script>
 <script type="module">
@@ -2035,7 +2056,7 @@ if(cfg&&cfg.apiKey)window.kanonAdminApi=async()=>{
   reports:(all,cb,err)=>F.onSnapshot(all?F.query(F.collection(db,"reports"),F.orderBy("t","desc"),F.limit(300)):F.query(F.collection(db,"reports"),F.where("st","==","new"),F.limit(300)),qs=>cb(qs.docs.map(d=>Object.assign({},d.data(),{id:d.id}))),err),
   setReport:(id,st)=>F.updateDoc(F.doc(db,"reports",id),{st}),
   editExtra:(qid,fn,n)=>F.runTransaction(db,async tx=>{const r=F.doc(db,"extras",String(qid)),s=await tx.get(r),v=s.exists()?s.data():{};
-   const o={n:Number.isInteger(v.n)?v.n:n,add:Array.isArray(v.add)?v.add:[],kill:Array.isArray(v.kill)?v.kill:[],g:v.g&&typeof v.g==="object"?v.g:{}};tx.set(r,fn(o))})
+   const o={n:Number.isInteger(v.n)?v.n:n,add:Array.isArray(v.add)?v.add:[],kill:Array.isArray(v.kill)?v.kill:[],g:v.g&&typeof v.g==="object"?v.g:{},s:v.s&&typeof v.s==="object"?v.s:{}};tx.set(r,fn(o))})
  };
 };
 </script>
