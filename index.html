@@ -1803,9 +1803,22 @@ function resolve(a){
  D.a.push(a);D.p.push(pts);D.s=D.p.reduce((x,y)=>x+y,0);D.cur=null;if(D.a.length>=NQ)D.done=true;
  store();cur.res={a,pts,tier,share};renderCard();
  if(a!==-1){const nm=ansName(d,q,a);COMM.say("t"+tier,{a:nm,A:nm.toUpperCase()})}else COMM.say("post");
- const go=()=>{if(!cur)return;cur.state="reveal";renderCard();renderDays();renderLeague();const b=$("nextBtn");if(b)b.focus({preventScroll:true})};
+ const moved=showScene();
+ const go=()=>{if(!cur)return;cur.state="reveal";renderCard();renderDays();renderLeague();const b=$("nextBtn");if(b){b.focus({preventScroll:true});if(moved)setTimeout(()=>{const r=b.getBoundingClientRect();if(r.bottom>innerHeight-8)scrollTo({top:scrollY+r.bottom-innerHeight+24,behavior:RMQ?"auto":"smooth"})},60)}};
  if(a!==-1)scene.goal(tier,go,pts);else scene.post(go);
  scene.setScore(D.s);
+}
+/* на телефоне стадион часто уходит за край экрана (поле ввода + клавиатура): перед анимацией закрываем клавиатуру и показываем сцену целиком */
+const RMQ=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function showScene(){
+ const sc=$("scene");if(!sc)return false;
+ const r=sc.getBoundingClientRect(),vh=(window.visualViewport&&visualViewport.height)||innerHeight;
+ const ae=document.activeElement;const typing=ae&&ae.id==="inp";
+ if(r.top>=0&&r.bottom<=vh)return false;
+ if(typing)ae.blur();
+ const top=scrollY+r.top-8;
+ setTimeout(()=>scrollTo({top:Math.max(0,top),behavior:RMQ?"auto":"smooth"}),typing?120:0);
+ return true;
 }
 function afterReveal(){const d=cur.d;if(S.days[d].done){cur=null;scene.reset();renderAll();const s=S.days[d].s;SFX.end();COMM.say(s>=400?"endHi":s>=200?"endMid":"endLo",{s})}else nextQ(d)}
 
